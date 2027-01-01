@@ -292,6 +292,53 @@ dialog .primary{background:var(--red)}
 .month-heading h1{line-height:1}
 .cover-owner,.sheet h2,.sheet h3,.mini-title,.month-links a,.week-box h2,dialog h2{font-family:var(--sans)}
 .rule{display:none}
+
+/* Writing desk: compact controls, warm ivory paper, responsive full screen. */
+:root{--paper:#fffdf4;--tool-ink:#632b32}
+.annual-cell,.month-day:not(.weekend):not(.outside):not(.holiday),.week-box:not(.inactive){background-color:var(--paper)}
+.month-links a:nth-child(even),.six-months .mini-month:nth-child(3n+2){background:var(--paper)}
+.sheet.weekly-page{background-color:#fff9f1}
+.turn-back{background:#fff8eb}
+#app:fullscreen{width:100%;height:100%;background:#f1dce2}
+#app.immersive #stage{padding:2px max(2px,env(safe-area-inset-right)) max(2px,env(safe-area-inset-bottom)) max(2px,env(safe-area-inset-left))}
+#app.immersive .toolbar{min-height:46px;padding-top:max(3px,env(safe-area-inset-top));padding-bottom:3px}
+.toolbar .tool-icon,.inkbar .tool-icon{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.toolbar #fullscreen{min-width:34px}
+.toolbar #undo{min-width:34px}
+.inkdesk{position:relative;z-index:25;flex:none;background:var(--paper);border-bottom:1px solid #ebc5ce}
+.inkbar{min-height:49px;display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;padding:5px 10px;color:var(--ink)}
+.inkbar button,.inkpanel button{border:0;background:transparent;color:var(--ink);border-radius:8px;cursor:pointer;min-height:38px;min-width:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600}
+.inkbar button:hover,.inkpanel button:hover{background:#f8dce5}
+.inkbar button[aria-pressed=true],.inkpanel button[aria-pressed=true]{background:#f8dce5;color:var(--red);box-shadow:inset 0 0 0 1px #dc4f7c77}
+.inkbar button:disabled{opacity:.34}
+.inkbar .sep{height:26px;width:1px;background:#ebc5ce;margin:0 2px}
+.inkbar .swatch,.inkpanel .swatch{width:32px;height:32px;min-width:32px;min-height:32px;border-radius:50%;background:var(--swatch);border:2px solid var(--paper);box-shadow:0 0 0 1px #a86b6b44;padding:0}
+.inkbar .swatch[aria-pressed=true],.inkpanel .swatch[aria-pressed=true]{background:var(--swatch);box-shadow:0 0 0 2px var(--red)}
+.inkbar .custom-swatch,.inkpanel .custom-swatch{background:conic-gradient(#f66387,#f3a649,#e6d55a,#71c994,#6c9fe5,#a97bdd,#f66387);position:relative}
+.custom-swatch:after{content:"";width:15px;height:15px;background:var(--tool-ink);border:2px solid var(--paper);border-radius:50%}
+.inkpanel{position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(450px,calc(100vw - 16px));background:var(--paper);border:1px solid #e8b5c4;border-radius:18px;padding:15px 17px;box-shadow:0 10px 35px #632b3233;max-height:calc(100dvh - 120px);overflow:auto;touch-action:pan-y}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.panel-head strong{font-size:19px;color:var(--red)}
+.panel-head button{font-size:24px;line-height:1;min-height:32px;min-width:32px}
+.nib-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.nib-grid button{flex-direction:column;gap:4px;min-height:84px;font-size:12px;line-height:1.05;padding:5px 2px}
+.nib-grid svg{width:33px;height:48px;display:block}
+.stroke-preview{width:100%;height:37px;display:block;margin:8px 0 2px;border-radius:8px;background:#f8dce53d}
+.ink-setting{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:15px}
+.ink-setting range,.ink-setting input[type=range]{flex:1;min-width:0;accent-color:var(--rose)}
+.ink-setting input[type=checkbox]{width:20px;height:20px;accent-color:var(--rose)}
+.ink-setting output{min-width:32px;text-align:right;font-variant-numeric:tabular-nums}
+.swatches{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.color-gradient{position:relative;height:115px;border-radius:8px;background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent),hsl(var(--hue,0) 100% 50%);touch-action:none;cursor:crosshair;border:1px solid #d9b9b6}
+.color-cursor{position:absolute;width:15px;height:15px;border:2px solid white;box-shadow:0 0 0 1px #222;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.hue-range{width:100%;appearance:none;background:linear-gradient(to right,red,#ff0,#0f0,#0ff,#00f,#f0f,red);height:12px;border-radius:12px;margin:12px 0}
+.hue-range::-webkit-slider-thumb{appearance:none;width:21px;height:21px;border-radius:50%;background:#fff;border:2px solid #632b32}
+.hue-range::-moz-range-thumb{width:19px;height:19px;border-radius:50%;background:#fff;border:2px solid #632b32}
+.color-value{display:flex;align-items:center;gap:10px;font-size:14px}
+.color-value input{width:42px;height:32px;border:0;background:none;padding:0}
+.sheet.writing #ink{touch-action:none}
+@media(max-width:600px){.toolbar{gap:2px;padding-inline:5px}.toolbar-group{gap:0}.toolbar button{min-width:30px;padding:4px 5px}.toolbar #fullscreen,.toolbar #undo{min-width:30px}.toolbar #customize{font-size:11px}.inkbar{gap:4px;padding:4px}.inkbar button{min-width:33px;min-height:35px;font-size:13px}.inkbar .swatch{min-width:25px;min-height:25px;width:25px;height:25px}.inkbar .sep{margin:0}.inkbar .quick-extra{display:none}.inkpanel{padding:12px}.inkpanel .swatch{width:29px;height:29px;min-width:29px;min-height:29px}}
+
 </style>
 </head>
 <body>
@@ -299,8 +346,28 @@ dialog .primary{background:var(--red)}
 <header class="toolbar" aria-label="Navegação do caderno">
  <div class="toolbar-group"><button id="home" aria-label="Ir para a capa" title="Capa">Capa</button><button id="menu" aria-label="Abrir menu">Menu</button></div>
  <div class="toolbar-group"><button id="prev" class="nav-arrow" aria-label="Página anterior">‹</button><span id="counter" class="page-count" aria-live="polite"></span><button id="next" class="nav-arrow" aria-label="Próxima página">›</button></div>
- <div class="toolbar-group"><button id="customize" aria-label="Personalizar capa">Editar capa</button><button id="sound" class="sound-toggle" aria-label="Desativar som de página" aria-pressed="true" title="Som de página">🔊</button><button id="pen" class="pen-toggle" aria-label="Ativar caneta" aria-pressed="false" title="Caneta">✎</button><button id="undo" hidden aria-label="Desfazer último traço">Desfazer</button></div>
+ <div class="toolbar-group"><button id="customize" aria-label="Personalizar capa">Editar capa</button><button id="sound" class="sound-toggle" aria-label="Desativar som de página" aria-pressed="true" title="Som de página">🔊</button><button id="pen" class="pen-toggle" aria-label="Ativar caneta" aria-pressed="false" title="Caneta"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4-1 12-12-4-4L4 15zM13 6l5 5"/></svg></button><button id="undo" hidden aria-label="Desfazer último traço" title="Desfazer"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 3 10l5 5M3 10h11a6 6 0 0 1 0 12"/></svg></button><button id="fullscreen" aria-label="Tela cheia" aria-pressed="false" title="Tela cheia"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button></div>
 </header>
+
+<section id="inkdesk" class="inkdesk" hidden aria-label="Ferramentas de escrita">
+ <div class="inkbar">
+  <button id="penSettings" aria-expanded="false" aria-controls="inkpanel" title="Pontas e espessura"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4-1 12-12-4-4L4 15zM13 6l5 5"/></svg><span id="toolName">Caneta</span> ▾</button>
+  <button id="eraser" aria-pressed="false" title="Borracha" aria-label="Borracha"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 15 10-11a2 2 0 0 1 3 0l5 5a2 2 0 0 1 0 3l-8 8H8zM8 10l9 9M14 20h7"/></svg></button>
+  <span class="sep"></span><div class="swatches" id="quickColors"></div>
+  <button id="customColor" class="swatch custom-swatch" aria-label="Escolher qualquer cor" title="Escolher qualquer cor"></button>
+  <span class="sep"></span><button id="straightQuick" aria-pressed="false" title="Endireitar linhas" aria-label="Endireitar linhas"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 19 16-14M4 19h.01M20 5h.01"/></svg></button>
+  <button id="redo" aria-label="Refazer último traço" title="Refazer"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 5 5 5-5 5m5-5H10a6 6 0 0 0 0 12"/></svg></button>
+ </div>
+ <div id="inkpanel" class="inkpanel" hidden>
+  <div class="panel-head"><strong id="panelTitle">Estojo</strong><button id="closeTools" title="Fechar" aria-label="Fechar ferramentas">×</button></div>
+  <div id="nibGrid" class="nib-grid"></div>
+  <canvas id="strokePreview" class="stroke-preview" width="400" height="46" aria-label="Amostra da espessura"></canvas>
+  <label class="ink-setting"><span>Espessura</span><input id="inkWidth" type="range" min="1" max="30" step="0.5" value="3"><output id="widthValue">3</output></label>
+  <label class="ink-setting"><span>Endireitar as linhas</span><input id="straight" type="checkbox"></label>
+  <div id="inkColors"><div class="swatches" id="allColors"></div>
+  <div id="gradientPicker" hidden><div class="color-gradient" id="colorPlane" role="slider" aria-label="Saturação e luminosidade, use as setas" tabindex="0"><span id="colorCursor" class="color-cursor"></span></div><input class="hue-range" id="hue" type="range" min="0" max="360" value="0" aria-label="Matiz"><div class="color-value"><input id="nativeColor" type="color" value="#632b32" aria-label="Cor personalizada"><span id="hexValue"></span></div></div></div>
+ </div>
+</section>
 <main id="stage" aria-label="Caderno"><div id="frame"><article id="sheet" class="sheet" aria-label="Página"></article></div></main>
 </div>
 <dialog id="coverDialog"><form id="coverForm">
@@ -513,31 +580,122 @@ function route(){let id=location.hash.slice(1);const old=id.match(/^dia-2027-(\d
 window.addEventListener('hashchange',route);
 $('sound').onclick=()=>{soundEnabled=!soundEnabled;$('sound').textContent=soundEnabled?'🔊':'🔇';$('sound').setAttribute('aria-pressed',String(soundEnabled));$('sound').setAttribute('aria-label',soundEnabled?'Desativar som de página':'Ativar som de página');};
 $('home').onclick=()=>go(0);$('menu').onclick=()=>go(1);$('prev').onclick=()=>go(index-1,true);$('next').onclick=()=>go(index+1,true);
-document.addEventListener('keydown',e=>{if($('coverDialog').open||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft')go(index-1,true);if(e.key==='ArrowRight')go(index+1,true);});
+document.addEventListener('keydown',e=>{if($('coverDialog').open||!toolPanel.hidden&&toolDesk.contains(e.target)||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft')go(index-1,true);if(e.key==='ArrowRight')go(index+1,true);});
 new ResizeObserver(fit).observe(stage);
 $('customize').onclick=()=>{$('coverTitle').value=cover.title;$('coverOwner').value=cover.owner;$('coverColor').value=cover.color;$('coverFile').value='';$('titleFontFile').value='';$('coverDialog').showModal();};
 $('cancel').onclick=()=>$('coverDialog').close();
 $('removePhoto').onclick=()=>{if(cover.photo)URL.revokeObjectURL(cover.photo);cover.photo=null;render();$('coverFile').value='';};
 $('coverForm').onsubmit=async e=>{e.preventDefault();const fontFile=$('titleFontFile').files[0];if(fontFile){try{const face=new FontFace('Aniyah Selecionada',await fontFile.arrayBuffer());await face.load();if(titleFont)document.fonts.delete(titleFont);titleFont=face;document.fonts.add(face);document.documentElement.style.setProperty('--script','"Aniyah Selecionada", "Aniyah local", Allura, cursive');}catch{alert('Não foi possível carregar a fonte escolhida.');return;}}cover.title=$('coverTitle').value.trim()||'Planner 2027';cover.owner=$('coverOwner').value.trim();cover.color=$('coverColor').value;const f=$('coverFile').files[0];if(f&&f.type.startsWith('image/')){if(cover.photo)URL.revokeObjectURL(cover.photo);cover.photo=URL.createObjectURL(f);} $('coverDialog').close();render();};
-function point(e){const r=sheet.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height,w:2.8};}
-function dab(p){ctx.fillStyle='#632b32';ctx.beginPath();ctx.arc(p.x,p.y,p.w/2,0,Math.PI*2);ctx.fill();}
-function seg(a,b){ctx.strokeStyle='#632b32';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=(a.w+b.w)/2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
-function redraw(){if(!ctx)return;ctx.clearRect(0,0,W,H);for(const s of notes.get(pages[index].id)||[]){if(!s.length)continue;dab(s[0]);for(let i=1;i<s.length;i++)seg(s[i-1],s[i]);}}
-function updateUndo(){$('undo').disabled=!notes.get(pages[index].id)?.length;}
+
+const penTypes=[
+ {id:'fountain',label:'Pena fina',size:3.2,tip:'M10 5 19 1 22 11 16 29 7 30 5 20Z'},
+ {id:'calligraphy',label:'Pena larga',size:6,tip:'M6 5 22 1 24 13 17 29 6 29 3 17Z'},
+ {id:'ballpoint',label:'Esferográfica',size:2.8,tip:'M13 1 19 20 18 29 8 29 7 20Z'},
+ {id:'pencil',label:'Lápis',size:3.6,tip:'M13 1 22 24 4 24Z'},
+ {id:'brush',label:'Pincel',size:9,tip:'M13 0C23 13 24 20 17 29H8C1 21 8 10 13 0Z'}
+], palette=['#25212a','#632b32','#dc4f7c','#c42b34','#fc8a2d','#fce9ab','#9e9820','#23877d','#27659e','#7355a5','#ad8676'];
+const widths=Object.fromEntries(penTypes.map(p=>[p.id,p.size]));widths.eraser=16;
+let tool='ballpoint',lastPen='ballpoint',inkColor='#25212a',straightLines=false,showGradient=false,colorHSV={h:0,s:0,v:.15};
+const undone=new Map(),toolDesk=$('inkdesk'),toolPanel=$('inkpanel'),preview=$('strokePreview').getContext('2d');
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+function iconNib(p){return '<svg viewBox="0 0 28 49" aria-hidden="true"><path d="'+p.tip+'" fill="'+(p.id==='pencil'?'#e5be91':p.id==='brush'?'#a34c61':'#e5d9d2')+'" stroke="#a46a75" stroke-width="1"/>'+((p.id==='fountain'||p.id==='calligraphy')?'<circle cx="13" cy="17" r="1.8" fill="#a46a75"/><path d="M13 17 16 5" stroke="#a46a75"/>':p.id==='pencil'?'<path d="M13 1 9 12h8Z" fill="#50302d"/>':'')+'<rect x="5" y="28" width="16" height="19" rx="3" fill="var(--tool-ink)" stroke="#a46a7544"/></svg>'}
+$('nibGrid').innerHTML=penTypes.map(p=>'<button type="button" data-tool="'+p.id+'" aria-pressed="false">'+iconNib(p)+'<span>'+p.label+'</span></button>').join('');
+function makeSwatches(parent,colors){parent.innerHTML=colors.map((c,i)=>'<button type="button" class="swatch '+(i>3?'quick-extra':'')+'" style="--swatch:'+c+'" data-color="'+c+'" aria-label="Cor '+c+'" title="'+c+'" aria-pressed="false"></button>').join('');}
+makeSwatches($('quickColors'),[palette[0],palette[2],palette[3],palette[6],palette[8]]);makeSwatches($('allColors'),palette);
+$('allColors').insertAdjacentHTML('beforeend','<button type="button" id="gradientToggle" class="swatch custom-swatch" aria-label="Mais cores" title="Mais cores"></button>');
+function setTool(id){tool=id;if(id!=='eraser')lastPen=id;syncTools();}
+function setColor(c){inkColor=c.toLowerCase();if(tool==='eraser')tool=lastPen;syncTools();}
+function openTools(gradient=false){if(!writeMode)return;toolPanel.hidden=false;$('penSettings').setAttribute('aria-expanded','true');if(gradient){showGradient=true;colorHSV=hexToHSV(inkColor);}syncTools();}
+function closeTools(){toolPanel.hidden=true;$('penSettings').setAttribute('aria-expanded','false');showGradient=false;$('gradientPicker').hidden=true;}
+function syncTools(){
+ document.documentElement.style.setProperty('--tool-ink',inkColor);
+ const isErase=tool==='eraser',name=penTypes.find(p=>p.id===tool)?.label||'Borracha';
+ $('toolName').textContent=name;$('panelTitle').textContent=isErase?'Borracha':'Estojo';$('eraser').setAttribute('aria-pressed',String(isErase));
+ $('penSettings').setAttribute('aria-pressed',String(!isErase));
+ $('inkWidth').max=isErase?64:30;$('inkWidth').min=isErase?4:1;$('inkWidth').value=widths[tool];$('widthValue').value=String(widths[tool]);
+ $('straight').checked=straightLines;$('straightQuick').setAttribute('aria-pressed',String(straightLines));
+ $('inkColors').hidden=isErase;$('gradientPicker').hidden=!showGradient;$('nibGrid').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tool===tool)));
+ toolDesk.querySelectorAll('[data-color]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.color===inkColor&&!isErase)));
+ $('nativeColor').value=inkColor;$('hexValue').textContent=inkColor.toUpperCase();
+ $('hue').value=colorHSV.h;$('colorPlane').style.setProperty('--hue',colorHSV.h);
+ $('colorCursor').style.left=(colorHSV.s*100)+'%';$('colorCursor').style.top=((1-colorHSV.v)*100)+'%';
+ $('colorPlane').setAttribute('aria-valuemin','0');$('colorPlane').setAttribute('aria-valuemax','100');$('colorPlane').setAttribute('aria-valuenow',String(Math.round(colorHSV.v*100)));
+ drawPreview();updateUndo();
+}
+function hsvToHex({h,s,v}){const k=n=>(n+h/60)%6,f=n=>v-v*s*Math.max(0,Math.min(k(n),4-k(n),1));return '#'+[f(5),f(3),f(1)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('');}
+function hexToHSV(hex){const [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255),v=Math.max(r,g,b),d=v-Math.min(r,g,b);let h=!d?0:v===r?60*((g-b)/d%6):v===g?60*((b-r)/d+2):60*((r-g)/d+4);return{h:(h+360)%360,s:v?d/v:0,v};}
+function updateGradient(){setColor(hsvToHex(colorHSV));}
+function planeAt(e){const r=$('colorPlane').getBoundingClientRect();colorHSV.s=clamp((e.clientX-r.left)/r.width,0,1);colorHSV.v=1-clamp((e.clientY-r.top)/r.height,0,1);updateGradient();}
+$('colorPlane').addEventListener('pointerdown',e=>{e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);planeAt(e);});
+$('colorPlane').addEventListener('pointermove',e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))planeAt(e);});
+$('colorPlane').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();e.stopPropagation();if(e.key==='ArrowLeft')colorHSV.s=clamp(colorHSV.s-.025,0,1);if(e.key==='ArrowRight')colorHSV.s=clamp(colorHSV.s+.025,0,1);if(e.key==='ArrowUp')colorHSV.v=clamp(colorHSV.v+.025,0,1);if(e.key==='ArrowDown')colorHSV.v=clamp(colorHSV.v-.025,0,1);updateGradient();});
+$('hue').oninput=e=>{colorHSV.h=+e.target.value;updateGradient();};
+$('nativeColor').oninput=e=>{colorHSV=hexToHSV(e.target.value);setColor(e.target.value);};
+toolDesk.addEventListener('click',e=>{const b=e.target.closest('button[data-tool],button[data-color]');if(!b)return;if(b.dataset.tool)setTool(b.dataset.tool);else{colorHSV=hexToHSV(b.dataset.color);setColor(b.dataset.color);}});
+$('penSettings').onclick=()=>toolPanel.hidden?openTools():closeTools();
+$('closeTools').onclick=closeTools;
+$('eraser').onclick=()=>{if(tool==='eraser'){toolPanel.hidden?openTools():closeTools();}else{setTool('eraser');closeTools();}};
+$('customColor').onclick=()=>{if(tool==='eraser')setTool(lastPen);openTools(true);};
+$('gradientToggle').onclick=()=>{showGradient=!showGradient;colorHSV=hexToHSV(inkColor);syncTools();};
+$('inkWidth').oninput=e=>{widths[tool]=+e.target.value;syncTools();};
+function setStraight(v){straightLines=v;syncTools();}
+$('straight').onchange=e=>setStraight(e.target.checked);
+$('straightQuick').onclick=()=>setStraight(!straightLines);
+document.addEventListener('pointerdown',e=>{if(!toolDesk.contains(e.target)&&!toolPanel.hidden)closeTools();},true);
+function point(e,previous){
+ const r=sheet.getBoundingClientRect(),x=clamp((e.clientX-r.left)*W/r.width,0,W),y=clamp((e.clientY-r.top)*H/r.height,0,H);
+ const pressure=e.pointerType==='pen'?clamp(e.pressure>0?e.pressure:previous?.pressure??.35,.03,1):.55;
+ return{x,y,pressure:previous?previous.pressure*.25+pressure*.75:pressure,tiltX:e.tiltX||0,tiltY:e.tiltY||0};
+}
+function strokeSize(s,p){const n=clamp(p.pressure??.55,.03,1);switch(s.tool){case'fountain':return s.size*(.25+1.25*n);case'calligraphy':return s.size*(.45+.9*n);case'ballpoint':return s.size*(.72+.56*n);case'pencil':return s.size*(.45+.8*n)*(1+Math.min(.65,Math.hypot(p.tiltX||0,p.tiltY||0)/125));case'brush':return s.size*(.15+1.85*n);default:return s.size;}}
+const noise=(a,b)=>{const n=Math.sin(a*127.1+b*311.7)*43758.5453;return n-Math.floor(n);};
+function stamp(c,s,p){
+ const w=strokeSize(s,p);c.globalCompositeOperation=s.tool==='eraser'?'destination-out':'source-over';c.fillStyle=s.color;
+ if(s.tool==='pencil'){
+  c.globalAlpha=.18+.37*(p.pressure??.55);
+  const n=Math.max(7,Math.ceil(w*4));for(let i=0;i<n;i++){const a=noise(p.x+i,p.y)*Math.PI*2,r=Math.sqrt(noise(p.y+i,p.x))*w*.58;c.beginPath();c.arc(p.x+Math.cos(a)*r,p.y+Math.sin(a)*r,Math.max(.25,w*.075),0,Math.PI*2);c.fill();}
+ }else{
+  c.globalAlpha=s.tool==='brush'?.72:1;c.beginPath();
+  const flat=s.tool==='calligraphy'?.28:s.tool==='fountain'?.63:s.tool==='brush'?.74:1;
+  c.ellipse(p.x,p.y,Math.max(.2,w/2),Math.max(.2,w*flat/2),s.tool==='calligraphy'?-Math.PI/4:-.22,0,2*Math.PI);c.fill();
+ }
+ c.globalAlpha=1;c.globalCompositeOperation='source-over';
+}
+function segment(c,s,a,b){
+ const distance=Math.hypot(b.x-a.x,b.y-a.y),spacing=Math.max(.35,Math.min(1.4,Math.min(strokeSize(s,a),strokeSize(s,b))*.24)),count=Math.min(4000,Math.max(1,Math.ceil(distance/spacing)));
+ for(let i=1;i<=count;i++){const t=i/count;stamp(c,s,{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,pressure:a.pressure+(b.pressure-a.pressure)*t,tiltX:a.tiltX+(b.tiltX-a.tiltX)*t,tiltY:a.tiltY+(b.tiltY-a.tiltY)*t});}
+}
+function drawStroke(c,s){if(!s.points.length)return;stamp(c,s,s.points[0]);for(let i=1;i<s.points.length;i++)segment(c,s,s.points[i-1],s.points[i]);}
+function drawPreview(){if(!preview)return;preview.clearRect(0,0,400,46);if(tool==='eraser'){preview.strokeStyle='#ab7b83';preview.setLineDash([3,3]);preview.beginPath();preview.arc(200,23,Math.min(21,widths.eraser/2),0,Math.PI*2);preview.stroke();preview.setLineDash([]);return;}const s={tool,color:inkColor,size:widths[tool],points:[]};for(let x=12;x<=388;x+=3){const t=(x-12)/376;s.points.push({x,y:23+9*Math.sin(t*Math.PI*3),pressure:.2+.75*Math.sin(t*Math.PI),tiltX:0,tiltY:0});}drawStroke(preview,s);}
+function redraw(){if(!ctx)return;ctx.clearRect(0,0,W,H);for(const s of notes.get(pages[index].id)||[])drawStroke(ctx,s);}
+function updateUndo(){$('undo').disabled=!notes.get(pages[index].id)?.length;$('redo').disabled=!undone.get(pages[index].id)?.length;}
 function syncPenMode(){
  const writable=isWritable(pages[index]),enabled=writable&&writeMode;
- sheet.classList.toggle('writing',enabled);
+ sheet.classList.toggle('writing',enabled);toolDesk.hidden=!enabled;if(!enabled)closeTools();
  $('pen').disabled=!writable;$('pen').setAttribute('aria-pressed',String(enabled));
- $('pen').setAttribute('aria-label',enabled?'Desativar caneta':'Ativar caneta');
- $('pen').title=enabled?'Caneta ativa · toque para navegar':'Ativar caneta';
+ $('pen').setAttribute('aria-label',enabled?'Sair do modo de escrita':'Ativar modo de escrita');
+ $('pen').title=enabled?'Escrita ativa · toque para navegar':'Ativar escrita';
+ syncTools();
 }
-$('pen').onclick=()=>{if(!isWritable(pages[index]))return;active=null;swipe=null;writeMode=!writeMode;syncPenMode();};
+$('pen').onclick=()=>{if(!isWritable(pages[index]))return;active=null;swipe=null;writeMode=!writeMode;syncPenMode();fit();};
+function addPoint(e,final=false){const s=active.stroke,prev=s.points[s.points.length-1],p=point(e,prev);if(Math.hypot(p.x-prev.x,p.y-prev.y)<.04&&!final)return;if(final&&Math.hypot(p.x-prev.x,p.y-prev.y)<.3)return;
+ if(s.straight){const start=s.points[0];s.points=[start,p];redraw();}
+ else {if(!final){p.x=prev.x+(p.x-prev.x)*.76;p.y=prev.y+(p.y-prev.y)*.76;}segment(ctx,s,prev,p);s.points.push(p);}
+}
 sheet.addEventListener('pointerdown',e=>{
- if(!canvas||!writeMode||active||e.button!==0||!e.isPrimary)return;
- e.preventDefault();const p=point(e),s=[p];notes.get(pages[index].id).push(s);active={id:e.pointerId,stroke:s};sheet.setPointerCapture(e.pointerId);dab(p);updateUndo();
+ if(!canvas||!writeMode||active||!e.isPrimary||(e.button!==0&&!(e.pointerType==='pen'&&e.button===5)))return;
+ e.preventDefault();const current=e.pointerType==='pen'&&e.button===5?'eraser':tool;
+ const s={tool:current,color:inkColor,size:widths[current],straight:straightLines&&current!=='eraser',points:[point(e)]};
+ notes.get(pages[index].id).push(s);undone.delete(pages[index].id);active={id:e.pointerId,stroke:s};sheet.setPointerCapture(e.pointerId);stamp(ctx,s,s.points[0]);updateUndo();
 });
-sheet.addEventListener('pointermove',e=>{if(!active||active.id!==e.pointerId||!ctx)return;e.preventDefault();const samples=e.getCoalescedEvents?.()||[];for(const sample of samples.length?samples:[e]){const p=point(sample),s=active.stroke;seg(s[s.length-1],p);s.push(p);}});
-for(const event of ['pointerup','pointercancel','lostpointercapture'])sheet.addEventListener(event,e=>{if(active?.id===e.pointerId)active=null;});
+sheet.addEventListener('pointermove',e=>{if(!active||active.id!==e.pointerId||!ctx)return;e.preventDefault();const samples=e.getCoalescedEvents?.()||[];for(const sample of samples.length?samples:[e])addPoint(sample);});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])sheet.addEventListener(event,e=>{if(active?.id===e.pointerId){if(event==='pointerup')addPoint(e,true);active=null;}});
+$('redo').onclick=()=>{const s=undone.get(pages[index].id)?.pop();if(s){notes.get(pages[index].id).push(s);redraw();updateUndo();}};
+const app=$('app');
+function syncFullscreen(){const on=document.fullscreenElement===app||document.webkitFullscreenElement===app;app.classList.toggle('immersive',on);$('fullscreen').setAttribute('aria-pressed',String(on));$('fullscreen').title=on?'Sair da tela cheia':'Tela cheia';$('fullscreen').setAttribute('aria-label',$('fullscreen').title);fit();}
+$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement||document.webkitFullscreenElement){const exit=document.exitFullscreen||document.webkitExitFullscreen;await exit.call(document);}else{const enter=app.requestFullscreen||app.webkitRequestFullscreen;if(!enter)throw Error('unsupported');await enter.call(app);}syncFullscreen();}catch{alert('Este navegador não permitiu a tela cheia. Tente abrir no Chrome ou Samsung Internet, ou adicionar o Planner à tela inicial.');}};
+document.addEventListener('fullscreenchange',syncFullscreen);document.addEventListener('webkitfullscreenchange',syncFullscreen);
+
 stage.addEventListener('dragstart',e=>e.preventDefault());
 stage.addEventListener('pointerdown',e=>{
  if(writeMode||swipe||!e.isPrimary||e.button!==0)return;
@@ -562,7 +720,7 @@ stage.addEventListener('pointerup',e=>{
 });
 for(const event of ['pointercancel','lostpointercapture'])stage.addEventListener(event,e=>{if(swipe?.id===e.pointerId&&e.target===stage)swipe=null;else if(event==='pointercancel'&&swipe?.id===e.pointerId)swipe=null;});
 stage.addEventListener('click',e=>{if(performance.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation();}},true);
-$('undo').onclick=()=>{active=null;notes.get(pages[index].id)?.pop();redraw();updateUndo();};
+$('undo').onclick=()=>{active=null;const id=pages[index].id,s=notes.get(id)?.pop();if(s){if(!undone.has(id))undone.set(id,[]);undone.get(id).push(s);redraw();updateUndo();}};
 route();
 </script>
 </body>
