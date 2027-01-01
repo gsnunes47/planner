@@ -581,6 +581,37 @@ dialog .primary{background:var(--red)}
 .sheet .month-weekdays{font-size:12px;letter-spacing:.12em}
 .sheet .month-tabs a{font-size:10px;letter-spacing:.12em}
 
+
+/* About-me sheet: compact profile, portrait, favourites and personal lists. */
+.sheet:has(>.about-body){gap:13px}
+.about-body{display:grid;grid-template-rows:276px minmax(0,1fr) 148px;gap:13px;flex:1;min-height:0}
+.about-profile{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;min-height:0}
+.about-fields{display:flex;flex-direction:column;min-width:0;gap:3px}
+.about-field{flex:1;min-height:0;display:flex;align-items:center;gap:9px}
+.about-field>span:first-child{flex:none;font-size:14px;padding:4px 7px 2px;border-radius:7px;background:var(--tint-rose);color:var(--caps-ink);white-space:nowrap}
+.about-field:nth-child(4n+2)>span:first-child{background:var(--tint-vanilla)}
+.about-field:nth-child(4n+3)>span:first-child{background:var(--tint-red)}
+.about-field:nth-child(4n+4)>span:first-child{background:var(--tint-orange)}
+.about-field .about-line{flex:1;min-width:0;height:75%;border-bottom:1px solid var(--edge-rose)}
+.about-portrait{display:flex;flex-direction:column;min-height:0;padding:12px 12px 9px;border:1px solid var(--edge-rose);border-radius:17px;background:var(--tint-rose);position:relative;gap:8px}
+.about-portrait::before{content:"";position:absolute;width:75px;height:19px;top:-8px;left:50%;transform:translateX(-50%) rotate(-4deg);background:repeating-linear-gradient(90deg,#f4b9ce 0 9px,#fce3eb 9px 18px);border-radius:4px;z-index:2;pointer-events:none}
+.about-portrait .photo-slot{flex:1;background:var(--paper);border:1px solid var(--edge-rose);border-radius:12px}
+.about-caption{text-align:center;font-size:13px;color:var(--caps-ink)}
+.about-top{min-height:0;display:flex;flex-direction:column;gap:6px}
+.sheet .about-top>h2,.sheet .about-card h2,.sheet .about-preference h2{font-family:var(--sans);font-weight:400!important;text-transform:uppercase;letter-spacing:.15em;color:var(--caps-ink);font-size:16px;line-height:1.12}
+.sheet .about-top>h2{text-align:center;font-size:21px;letter-spacing:.18em}
+.about-top-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:8px;flex:1;min-height:0}
+.about-card,.about-preference{display:flex;flex-direction:column;min-height:0;gap:4px;background:var(--tint-rose);border:1px solid var(--edge-rose);border-radius:13px;padding:8px 10px}
+.about-card:nth-child(4n+2),.about-preference:nth-child(2){background:var(--tint-vanilla);border-color:var(--edge-vanilla)}
+.about-card:nth-child(4n+3){background:var(--tint-red);border-color:var(--edge-red)}
+.about-card:nth-child(4n+4){background:var(--tint-orange);border-color:var(--edge-orange)}
+.about-entry{display:flex;align-items:center;gap:6px;flex:1;min-height:0}
+.about-entry b{font-size:12px;color:var(--rose);line-height:1;flex:none;font-family:Georgia,serif}
+.about-entry i{align-self:stretch;flex:1;border-bottom:1px solid #d8a3af;min-width:0}
+.about-preferences{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0}
+.about-preference{padding:10px 12px}
+.about-preference:nth-child(2) .about-entry b{color:var(--red)}
+
 </style>
 </head>
 <body>
@@ -646,12 +677,12 @@ const holidays={
  '12-25':['Natal',false]
 };
 const pages=[],add=(id,title,type,extra={})=>pages.push({id,title,type,...extra});
-add('capa','Capa','cover');add('menu','Menu','index');add('calendario-1','Calendário · Janeiro a junho','calendar',{start:0});add('calendario-2','Calendário · Julho a dezembro','calendar',{start:6});add('metas','Metas','goals');
+add('capa','Capa','cover');add('menu','Menu','index');add('sobre-mim','Sobre mim','about');add('calendario-1','Calendário · Janeiro a junho','calendar',{start:0});add('calendario-2','Calendário · Julho a dezembro','calendar',{start:6});add('metas','Metas','goals');
 add('neste-ano','Neste ano eu preciso','intentions');add('desejos','Lista de desejos','wish');add('anotacoes','Anotações','notes');add('leituras','Livros','log',{cols:['Livro','Lido','Avaliação']});add('filmes','Filmes','log',{cols:['Filme','Avaliação']});add('series','Séries / Animes','log',{cols:['Série / Anime','Avaliação']});add('cursos','Cursos','log',{cols:['Curso','Concluído','Avaliação']});
 add('anual','Planejamento anual','annual');
 for(let m=0;m<12;m++){add(monthID(m),MONTHS[m],'monthly',{m});add('comissoes-'+pad(m+1),MONTHS[m]+' · Comissões','commissions',{m});add('nails-'+pad(m+1),MONTHS[m]+' · Nails do mês','nails',{m});add('ideias-'+pad(m+1),MONTHS[m]+' · Ideias de desenhos','drawing',{m});for(let w=0;w<weeksIn(m);w++)add(weekID(m,w),MONTHS[m]+' · Semana '+(w+1),'weekly',{m,w});add('dump-'+pad(m+1),MONTHS[m]+' · Dump','dump',{m});}
 add('carta-2028-1','Carta para 2028','letter');add('carta-2028-2','Carta para 2028','letter');
-const patternFor=p=>['index','goals','notes','intentions','wish','log','commissions','nails','drawing'].includes(p.type)?'spiral':null;
+const patternFor=p=>['index','about','goals','notes','intentions','wish','log','commissions','nails','drawing'].includes(p.type)?'spiral':null;
 const byId=new Map(pages.map((p,i)=>[p.id,i])),notes=new Map(),cover={title:'Planner 2027',owner:'',color:'#f8dce5',photo:null};let index=0,active=null,writeMode=false,canvas=null,ctx=null,swipe=null,suppressClickUntil=0,turnDirection=0,turnCorner=1,turnLayer=null,turnFrame=0,soundEnabled=true,audioContext=null,paperBuffer=null,titleFont=null;
 const sheet=$('sheet'),stage=$('stage'),frame=$('frame');
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -762,16 +793,24 @@ sheet.addEventListener('click',e=>{
 document.addEventListener('paste',e=>{
  if(writeMode)return;
  if(pages[index].type==='dump'){const images=[...(e.clipboardData?.items||[])].filter(i=>i.kind==='file'&&i.type.startsWith('image/')).map(i=>i.getAsFile()).filter(Boolean);if(images.length){e.preventDefault();addDumpPhotos(pages[index].id,images);}return;}
- if(!['nails','drawing','calendar','monthly'].includes(pages[index].type))return;
+ if(!['about','nails','drawing','calendar','monthly'].includes(pages[index].type))return;
  const file=[...(e.clipboardData?.items||[])].find(i=>i.kind==='file'&&i.type.startsWith('image/'))?.getAsFile();if(!file)return;
  const slots=[...sheet.querySelectorAll('[data-photo-slot]')],slot=document.activeElement?.closest('[data-photo-slot]')||slots.find(s=>!s.querySelector('img'));if(!slot)return;
  e.preventDefault();addCreativePhoto(pages[index].id,slot.dataset.photoSlot,file);
 });
 
+function aboutPage(p){
+ const fields=['Nome','Idade','Cor favorita','Comida favorita','Música favorita','Matéria favorita','Filme / série favorito','Animal favorito'];
+ const cats=['Cores','Pessoas','Assuntos','Comidas','Lugares','Hobbies','Músicas','Animais','Flores'];
+ const rows=(n,mark)=>Array.from({length:n},()=>'<div class="about-entry"><b aria-hidden="true">'+mark+'</b><i></i></div>').join('');
+ return header('Sobre mim')+'<div class="about-body"><section class="about-profile"><div class="about-fields">'+fields.map(label=>'<div class="about-field"><span>'+label+'</span><span class="about-line"></span></div>').join('')+'</div><div class="about-portrait">'+photoSlot(p,'portrait','Adicionar foto ou autorretrato')+'<p class="about-caption">Minha foto ou autorretrato</p></div></section><section class="about-top"><h2>Meu Top 3</h2><div class="about-top-grid">'+cats.map(label=>'<section class="about-card"><h2>'+label+'</h2>'+rows(3,'♥')+'</section>').join('')+'</div></section><div class="about-preferences"><section class="about-preference"><h2>Likes</h2>'+rows(5,'♥')+'</section><section class="about-preference"><h2>Dislikes</h2>'+rows(5,'♡')+'</section></div></div>';
+}
+
 function renderHTML(p){
  switch(p.type){
  case 'cover':return `<div class="cover-inner"><h1>${escapeHTML(cover.title).replace(/\s+(2027)$/,'<span class="cover-year">$1</span>')}</h1><p class="cover-owner">${escapeHTML(cover.owner)}</p></div>`;
- case 'index':return header('Menu')+`<div class="page-body"><section class="index-group"><h2>Ano</h2><div class="index-links">${indexItem('calendario-1','Janeiro – Junho')}${indexItem('calendario-2','Julho – Dezembro')}${indexItem('anual','Planejamento anual')}</div></section><section class="index-group"><h2>Caderno</h2><div class="index-links">${['metas','neste-ano','desejos','anotacoes','leituras','filmes','series','cursos','carta-2028-1'].map(id=>indexItem(id,pages[byId.get(id)].title)).join('')}</div></section><section class="index-group"><h2>Meses</h2><div class="month-links">${MONTHS.map((m,i)=>link(monthID(i),m)).join('')}</div></section></div>`;
+ case 'index':return header('Menu')+`<div class="page-body"><section class="index-group"><h2>Ano</h2><div class="index-links">${indexItem('calendario-1','Janeiro – Junho')}${indexItem('calendario-2','Julho – Dezembro')}${indexItem('anual','Planejamento anual')}</div></section><section class="index-group"><h2>Caderno</h2><div class="index-links">${['sobre-mim','metas','neste-ano','desejos','anotacoes','leituras','filmes','series','cursos','carta-2028-1'].map(id=>indexItem(id,pages[byId.get(id)].title)).join('')}</div></section><section class="index-group"><h2>Meses</h2><div class="month-links">${MONTHS.map((m,i)=>link(monthID(i),m)).join('')}</div></section></div>`;
+ case 'about':return aboutPage(p);
  case 'calendar':return header('Calendário 2027')+`<div class="six-months">${Array.from({length:6},(_,i)=>mini(i+p.start)).join('')}</div>`;
  case 'annual':return `<header class="page-header annual-header"><h1>Planejamento anual</h1></header><div class="annual-grid">${MONTHS.map((name,m)=>`<section class="annual-cell"><h2>${link(monthID(m),name)}</h2></section>`).join('')}</div>`;
  case 'intentions':return header('Neste ano eu preciso')+`<div class="page-body"><div class="two-col intention-top">${box('Valorizar',checkRows(10))}${box('Desapegar',checkRows(10))}</div>${box('Começar','<div class="two-col">'+checkRows(5)+checkRows(5)+'</div>','intention-bottom')}</div>`;
@@ -788,7 +827,7 @@ function renderHTML(p){
  case 'weekly':return weeklyPage(p.m,p.w);
  }
 }
-function isWritable(p){return ['annual','intentions','wish','notes','goals','log','monthly','weekly','letter','commissions','nails','drawing','dump'].includes(p.type)}
+function isWritable(p){return ['about','annual','intentions','wish','notes','goals','log','monthly','weekly','letter','commissions','nails','drawing','dump'].includes(p.type)}
 function fit(){
  const style=getComputedStyle(stage),w=stage.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),h=stage.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
  const scale=Math.max(.01,Math.min(w/W,h/H));frame.style.width=W*scale+'px';frame.style.height=H*scale+'px';sheet.style.transform='scale('+scale+')';
