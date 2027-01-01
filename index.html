@@ -469,6 +469,67 @@ dialog .primary{background:var(--red)}
 .review-opinions h2{font-size:13px;color:var(--red);margin:2px 0 0}
 .review-opinions .lined{background:repeating-linear-gradient(transparent 0 25px,#e9c8d1 25px 26px)}
 
+
+/* Alternating stationery tints, derived from the five-color palette. */
+:root{
+ --tint-rose:#f9e1e9;--band-rose:#f3bdcf;--edge-rose:#d998ad;
+ --tint-vanilla:#fff3cf;--band-vanilla:#fce9ab;--edge-vanilla:#e6ca83;
+ --tint-red:#f9e5e1;--band-red:#efc0ba;--edge-red:#dc9a93;
+ --tint-orange:#fff0df;--band-orange:#fbd4b1;--edge-orange:#e8b68a;
+}
+.review-card:nth-child(4n+1),.annual-cell:nth-child(4n+1),.six-months .mini-month:nth-child(4n+1),.week-box:nth-child(4n+1),.commission-stat:nth-child(4n+1){--field-bg:var(--tint-rose);--field-band:var(--band-rose);--field-edge:var(--edge-rose)}
+.review-card:nth-child(4n+2),.annual-cell:nth-child(4n+2),.six-months .mini-month:nth-child(4n+2),.week-box:nth-child(4n+2),.commission-stat:nth-child(4n+2){--field-bg:var(--tint-vanilla);--field-band:var(--band-vanilla);--field-edge:var(--edge-vanilla)}
+.review-card:nth-child(4n+3),.annual-cell:nth-child(4n+3),.six-months .mini-month:nth-child(4n+3),.week-box:nth-child(4n+3),.commission-stat:nth-child(4n+3){--field-bg:var(--tint-red);--field-band:var(--band-red);--field-edge:var(--edge-red)}
+.review-card:nth-child(4n+4),.annual-cell:nth-child(4n+4),.six-months .mini-month:nth-child(4n+4),.week-box:nth-child(4n+4),.commission-stat:nth-child(4n+4){--field-bg:var(--tint-orange);--field-band:var(--band-orange);--field-edge:var(--edge-orange)}
+.review-card{background:var(--field-bg,var(--paper));border-color:var(--field-edge,#e1a5b7)}
+.review-title-line,.review-check i{border-color:var(--field-edge,#d99bac)}
+.review-opinions .lined{background:repeating-linear-gradient(transparent 0 25px,var(--field-edge,#e9c8d1) 25px 26px)}
+.review-rating,.review-stars span{color:var(--olive)}
+.course-list{grid-template-rows:repeat(2,minmax(0,1fr));gap:20px}
+.course-list .review-card{padding:16px;gap:16px}
+.course-list .review-top{grid-template-columns:minmax(0,1fr) 227px 111px;gap:9px}
+.course-list .review-title{font-size:15px}
+.course-list .review-title-line{height:34px}
+.course-list .review-status{grid-template-columns:1.25fr 1fr 1fr}.course-list .review-check{font-size:11px}
+.course-list .review-check i{width:18px;height:18px}
+.course-list .review-opinions h2{font-size:20px;margin:0 0 5px}
+.course-list .review-opinions .lined{background:repeating-linear-gradient(transparent 0 31px,var(--field-edge,#e9c8d1) 31px 32px)}
+.two-col>.box:nth-child(1),.quarter-grid .box:nth-child(1){background:var(--tint-rose);border-color:var(--edge-rose)}
+.two-col>.box:nth-child(2),.quarter-grid .box:nth-child(2){background:var(--tint-vanilla);border-color:var(--edge-vanilla)}
+.box.intention-bottom{background:var(--tint-red);border-color:var(--edge-red)}
+.annual-cell:nth-child(n){background:var(--field-bg);border-color:var(--field-edge)}
+.annual-cell:nth-child(n) h2{background:var(--field-band)}
+.six-months .mini-month:nth-child(n){background:var(--field-bg)}
+.week-box:not(.inactive):not(.holiday){border-color:var(--field-edge);background-color:var(--field-bg)}
+.week-box:not(.inactive):not(.holiday) h2{background:var(--field-band)}
+.week-box:not(.inactive):not(.holiday) .check-row{border-color:var(--field-edge)}
+.month-links a:nth-child(odd){background:var(--tint-rose);border-color:var(--edge-rose)}
+.month-links a:nth-child(even){background:var(--tint-vanilla);border-color:var(--edge-vanilla)}
+.index-links a:nth-child(4n+1){background:var(--tint-rose)}
+.index-links a:nth-child(4n+2){background:var(--tint-vanilla)}
+.index-links a:nth-child(4n+3){background:var(--tint-red)}
+.index-links a:nth-child(4n+4){background:var(--tint-orange)}
+.month-bottom .box:first-child{background:var(--tint-vanilla);border-color:var(--edge-vanilla)}
+.month-day:not(.outside):not(.holiday):not(.weekend):nth-child(7n+3) .date-link,.month-day:not(.outside):not(.holiday):not(.weekend):nth-child(7n+5) .date-link{background:var(--band-vanilla);color:var(--ink)}
+.month-day:not(.outside):not(.holiday):not(.weekend):nth-child(7n+4) .date-link{background:var(--band-red)}
+.month-day:not(.outside):not(.holiday):not(.weekend) .date-link.today{background:var(--red);color:white}
+.commission-stat:nth-child(n) h2{background:var(--field-band);border-color:var(--field-edge)}
+.commission-stat:nth-child(n) .commission-value{background:var(--field-bg)}
+.commission-table th:nth-child(4n+1){background:var(--band-rose)}
+.commission-table th:nth-child(4n+2){background:var(--band-vanilla)}
+.commission-table th:nth-child(4n+3){background:var(--band-red)}
+.commission-table th:nth-child(4n+4){background:var(--band-orange)}
+.commission-table tbody tr:nth-child(4n+2) td{background:var(--tint-rose)}
+.commission-table tbody tr:nth-child(4n+4) td{background:var(--tint-vanilla)}
+.goals-row:nth-child(even){background:#fce9ab27;border-radius:5px}
+.drawing-row:nth-child(odd) .drawing-box{background:var(--tint-rose);border-color:var(--edge-rose)}
+.drawing-row:nth-child(even) .drawing-box{background:var(--tint-vanilla);border-color:var(--edge-vanilla)}
+.drawing-row:nth-child(odd) .drawing-details{--drawing-line:var(--edge-vanilla)}
+.drawing-row:nth-child(even) .drawing-details{--drawing-line:var(--edge-rose)}
+.drawing-observations{background:repeating-linear-gradient(transparent 0 33px,var(--drawing-line,#e9c8d1) 33px 34px)}
+.finished-observations{background:var(--tint-vanilla);border-color:var(--edge-vanilla)}
+.finished-observations .lined{background:repeating-linear-gradient(transparent 0 34px,var(--edge-vanilla) 34px 35px)}
+
 </style>
 </head>
 <body>
@@ -607,9 +668,9 @@ function scallopFrame(color,wide=false){
  return '<svg class="scallop-shape" viewBox="0 0 600 760" preserveAspectRatio="none" aria-hidden="true"><path d="'+d+'" fill="'+color+'"/></svg>';
 }
 function reviewPage(p){
- const book=p.id==='leituras',labels=book?['Quero ler','Lendo','Lido']:['Quero ver','Vendo','Visto'];
- const row='<section class="review-card"><div class="review-top"><div class="review-title"><span>Título</span><div class="review-title-line"></div></div><div class="review-status">'+labels.map(t=>'<span class="review-check">'+t+'<i></i></span>').join('')+'</div><div class="review-rating">Avaliação<div class="review-stars" aria-label="Cinco estrelas para pintar">'+Array.from({length:5},()=>'<span>☆</span>').join('')+'</div></div></div><div class="review-opinions"><h2>Opiniões</h2><div class="lined"></div></div></section>';
- return header(p.title)+'<div class="review-list">'+row.repeat(5)+'</div>';
+ const book=p.id==='leituras',course=p.id==='cursos',labels=course?['Quero estudar','Estudando','Concluído']:book?['Quero ler','Lendo','Lido']:['Quero ver','Vendo','Visto'];
+ const row='<section class="review-card"><div class="review-top"><div class="review-title"><span>Título</span><div class="review-title-line"></div></div><div class="review-status">'+labels.map(t=>'<span class="review-check">'+t+'<i></i></span>').join('')+'</div><div class="review-rating">Avaliação<div class="review-stars" aria-label="Cinco estrelas para pintar">'+Array.from({length:5},()=>'<span>☆</span>').join('')+'</div></div></div><div class="review-opinions"><h2>'+(course?'O que eu aprendi':'Opiniões')+'</h2><div class="lined"></div></div></section>';
+ return header(p.title)+'<div class="review-list'+(course?' course-list':'')+'">'+row.repeat(course?2:5)+'</div>';
 }
 
 function nailsPage(p){
@@ -665,7 +726,7 @@ function renderHTML(p){
  case 'wish':return header('Lista de desejos')+`<div class="page-body"><div class="two-col">${box('Quero',checkRows(10))}${box('Preciso',checkRows(10))}</div></div>`;
  case 'goals':return header(p.title)+`<div class="page-body"><div class="goals-list">${Array.from({length:10},()=>'<div class="goals-row"><span class="check-mark"></span></div>').join('')}</div></div>`;
  case 'notes':return header(p.title)+'<div class="page-body"><div class="lined"></div></div>';
- case 'log':if(p.id!=='cursos')return reviewPage(p);return header(p.title)+`<div class="page-body"><table class="log-table"><thead><tr>${p.cols.map(c=>'<th>'+c+'</th>').join('')}</tr></thead><tbody>${Array.from({length:10},()=>'<tr>'+p.cols.map(()=>'<td></td>').join('')+'</tr>').join('')}</tbody></table></div>`;
+ case 'log':return reviewPage(p);
  case 'letter':return '<header class="page-header letter-header"><h1>Carta para 2028</h1></header>';
  case 'commissions':return commissionPage(p.m);
  case 'nails':return nailsPage(p);
