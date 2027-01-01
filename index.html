@@ -416,7 +416,7 @@ const holidays={
 };
 const pages=[],add=(id,title,type,extra={})=>pages.push({id,title,type,...extra});
 add('capa','Capa','cover');add('menu','Menu','index');add('calendario-1','Calendário · Janeiro a junho','calendar',{start:0});add('calendario-2','Calendário · Julho a dezembro','calendar',{start:6});
-add('neste-ano','Neste ano eu preciso','intentions');add('desejos','Lista de desejos','wish');add('anotacoes','Anotações','notes');add('leituras','Leituras','log',{cols:['Livro','Lido','Avaliação']});add('filmes','Filmes','log',{cols:['Filme','Avaliação']});add('series','Séries','log',{cols:['Série','Avaliação']});
+add('neste-ano','Neste ano eu preciso','intentions');add('desejos','Lista de desejos','wish');add('anotacoes','Anotações','notes');add('ideias','Ideias','notes');add('leituras','Leituras','log',{cols:['Livro','Lido','Avaliação']});add('filmes','Filmes','log',{cols:['Filme','Avaliação']});add('series','Séries','log',{cols:['Série','Avaliação']});
 add('anual','Planejamento anual','annual');
 for(let m=0;m<12;m++){add(monthID(m),MONTHS[m],'monthly',{m});for(let w=0;w<weeksIn(m);w++)add(weekID(m,w),MONTHS[m]+' · Semana '+(w+1),'weekly',{m,w});}
 add('carta-2028-1','Carta para 2028','letter');add('carta-2028-2','Carta para 2028','letter');
@@ -456,12 +456,12 @@ function indexItem(id,label){return link(id,escapeHTML(label)+'<small>'+ (byId.g
 function renderHTML(p){
  switch(p.type){
  case 'cover':return `<div class="cover-inner"><h1>${escapeHTML(cover.title).replace(/\s+(2027)$/,'<span class="cover-year">$1</span>')}</h1><p class="cover-owner">${escapeHTML(cover.owner)}</p></div>`;
- case 'index':return header('Menu')+`<div class="page-body"><section class="index-group"><h2>Ano</h2><div class="index-links">${indexItem('calendario-1','Janeiro – Junho')}${indexItem('calendario-2','Julho – Dezembro')}${indexItem('anual','Planejamento anual')}</div></section><section class="index-group"><h2>Caderno</h2><div class="index-links">${['neste-ano','desejos','anotacoes','leituras','filmes','series','carta-2028-1'].map(id=>indexItem(id,pages[byId.get(id)].title)).join('')}</div></section><section class="index-group"><h2>Meses</h2><div class="month-links">${MONTHS.map((m,i)=>link(monthID(i),m)).join('')}</div></section></div>`;
+ case 'index':return header('Menu')+`<div class="page-body"><section class="index-group"><h2>Ano</h2><div class="index-links">${indexItem('calendario-1','Janeiro – Junho')}${indexItem('calendario-2','Julho – Dezembro')}${indexItem('anual','Planejamento anual')}</div></section><section class="index-group"><h2>Caderno</h2><div class="index-links">${['neste-ano','desejos','anotacoes','ideias','leituras','filmes','series','carta-2028-1'].map(id=>indexItem(id,pages[byId.get(id)].title)).join('')}</div></section><section class="index-group"><h2>Meses</h2><div class="month-links">${MONTHS.map((m,i)=>link(monthID(i),m)).join('')}</div></section></div>`;
  case 'calendar':return header('Calendário 2027')+`<div class="six-months">${Array.from({length:6},(_,i)=>mini(i+p.start)).join('')}</div>`;
  case 'annual':return `<header class="page-header annual-header"><h1>Planejamento anual</h1></header><div class="annual-grid">${MONTHS.map((name,m)=>`<section class="annual-cell"><h2>${link(monthID(m),name)}</h2></section>`).join('')}</div>`;
  case 'intentions':return header('Neste ano eu preciso')+`<div class="page-body"><div class="two-col intention-top">${box('Valorizar',checkRows(10))}${box('Desapegar',checkRows(10))}</div>${box('Começar','<div class="two-col">'+checkRows(6)+checkRows(6)+'</div>','intention-bottom')}</div>`;
  case 'wish':return header('Lista de desejos')+`<div class="page-body"><div class="two-col">${box('Quero',checkRows(18))}${box('Preciso',checkRows(18))}</div></div>`;
- case 'notes':return header('Anotações')+'<div class="page-body"><div class="lined"></div></div>';
+ case 'notes':return header(p.title)+'<div class="page-body"><div class="lined"></div></div>';
  case 'log':return header(p.title)+`<div class="page-body"><table class="log-table"><thead><tr>${p.cols.map(c=>'<th>'+c+'</th>').join('')}</tr></thead><tbody>${Array.from({length:23},()=>'<tr>'+p.cols.map(()=>'<td></td>').join('')+'</tr>').join('')}</tbody></table></div>`;
  case 'letter':return '<header class="page-header letter-header"><h1>Carta para 2028</h1></header>';
  case 'monthly':return monthlyPage(p.m);
