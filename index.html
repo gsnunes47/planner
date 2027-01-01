@@ -546,7 +546,7 @@ dialog .primary{background:var(--red)}
 .letter-layout{position:relative;z-index:1;display:flex;flex-direction:column;flex:1;min-height:0;gap:20px}
 .letter-layout .letter-header h1{font-size:85px}
 .letter-address{display:flex;flex-direction:column;gap:12px;width:76%;color:var(--red)}
-.letter-address-row,.letter-greeting,.letter-signature{display:flex;align-items:baseline;gap:12px;font-size:20px}
+.letter-address-row,.letter-greeting{display:flex;align-items:baseline;gap:12px;font-size:20px}
 .letter-address-row>span:first-child{width:49px;flex:none}
 .letter-blank{flex:1;min-width:0;height:25px;border-bottom:1px solid var(--edge-rose)}
 .letter-greeting{color:var(--red);margin-top:7px}
@@ -554,9 +554,6 @@ dialog .primary{background:var(--red)}
 .letter-lines{display:flex;flex:1;min-height:0;flex-direction:column}
 .letter-lines>span{flex:1;min-height:0;border-bottom:1px solid var(--edge-rose)}
 .letter-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;min-height:94px}
-.letter-signature{flex:1;flex-direction:column;align-items:stretch;gap:7px;text-align:center;font-size:16px;color:var(--red)}
-.letter-signature .letter-blank{flex:none;height:35px}
-.letter-stamp{width:94px;height:94px;flex:none;border:1.5px dashed var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);font-size:13px}
 
 </style>
 </head>
@@ -756,7 +753,7 @@ function renderHTML(p){
  case 'goals':return header(p.title)+`<div class="page-body"><div class="goals-list">${Array.from({length:10},()=>'<div class="goals-row"><span class="check-mark"></span></div>').join('')}</div></div>`;
  case 'notes':return header(p.title)+'<div class="page-body"><div class="lined"></div></div>';
  case 'log':return reviewPage(p);
- case 'letter':return '<div class="letter-layout"><header class="page-header letter-header"><h1>Carta</h1></header><div class="letter-address"><div class="letter-address-row"><span>De:</span><span class="letter-blank"></span></div><div class="letter-address-row"><span>Para:</span><span class="letter-blank"></span></div></div><div class="letter-greeting"><span>Minha querida,</span><span class="letter-blank"></span></div><div class="letter-lines" aria-label="Linhas para escrever a carta">'+'<span></span>'.repeat(16)+'</div><footer class="letter-footer"><div class="letter-signature"><span class="letter-blank"></span><span>Assinatura</span></div><div class="letter-stamp">Carimbo</div></footer></div>';
+ case 'letter':return p.id==='carta-2028-2'?'<div class="letter-layout"><div class="letter-lines" aria-label="Linhas para continuar a carta">'+'<span></span>'.repeat(26)+'</div></div>':'<div class="letter-layout"><header class="page-header letter-header"><h1>Carta</h1></header><div class="letter-address"><div class="letter-address-row"><span>De:</span><span class="letter-blank"></span></div><div class="letter-address-row"><span>Para:</span><span class="letter-blank"></span></div></div><div class="letter-greeting"><span>Minha querida,</span><span class="letter-blank"></span></div><div class="letter-lines" aria-label="Linhas para escrever a carta">'+'<span></span>'.repeat(16)+'</div><footer class="letter-footer" aria-hidden="true"></footer></div>';
  case 'commissions':return commissionPage(p.m);
  case 'nails':return nailsPage(p);
  case 'drawing':return drawingPage(p);
