@@ -275,6 +275,11 @@ dialog .primary{background:var(--red)}
 @keyframes turn-leaf{0%{transform:rotateY(0deg)}85%{opacity:1}100%{transform:rotateY(var(--turn-angle));opacity:0}}
 @keyframes turn-shade{0%{opacity:0}42%{opacity:.8}100%{opacity:.22}}
 @keyframes turn-cast{0%,100%{opacity:0}30%{opacity:.85}75%{opacity:.35}}
+/* Capa limpa, com foto inteira e sem moldura. */
+.sheet.cover{padding:0;box-shadow:none}
+.cover-inner,.cover.has-photo .cover-inner{background:transparent;padding:0;border-radius:0}
+.cover-photo{opacity:1}
+.cover-open,.cover-open:hover{background:transparent;border:0;padding:11px 30px}
 </style>
 </head>
 <body>
@@ -360,7 +365,7 @@ function weeklyPage(m,w){
 function indexItem(id,label){return link(id,escapeHTML(label)+'<small>'+ (byId.get(id)+1) +'</small>');}
 function renderHTML(p){
  switch(p.type){
- case 'cover':return `<div class="cover-border"></div><div class="cover-inner"><span class="cover-mark" aria-hidden="true">✿</span><h1>${escapeHTML(cover.title).replace(/\s+(2027)$/,'<span class="cover-year">$1</span>')}</h1><p class="cover-owner">${escapeHTML(cover.owner)}</p>${link('menu','Abrir planner','class="cover-open"')}</div>`;
+ case 'cover':return `<div class="cover-inner"><h1>${escapeHTML(cover.title).replace(/\s+(2027)$/,'<span class="cover-year">$1</span>')}</h1><p class="cover-owner">${escapeHTML(cover.owner)}</p>${link('menu','Abrir planner','class="cover-open"')}</div>`;
  case 'index':return header('Menu')+`<div class="page-body"><section class="index-group"><h2>Ano</h2><div class="index-links">${indexItem('calendario-1','Janeiro – Junho')}${indexItem('calendario-2','Julho – Dezembro')}${indexItem('anual','Planejamento anual')}</div></section><section class="index-group"><h2>Caderno</h2><div class="index-links">${['neste-ano','desejos','anotacoes','leituras','filmes','series','carta-2028-1'].map(id=>indexItem(id,pages[byId.get(id)].title)).join('')}</div></section><section class="index-group"><h2>Meses</h2><div class="month-links">${MONTHS.map((m,i)=>link(monthID(i),m)).join('')}</div></section></div>`;
  case 'calendar':return header('Calendário 2027')+`<div class="six-months">${Array.from({length:6},(_,i)=>mini(i+p.start)).join('')}</div>`;
  case 'annual':return `<header class="page-header annual-header"><h1>Planejamento anual</h1></header><div class="annual-grid">${MONTHS.map((name,m)=>`<section class="annual-cell"><h2>${link(monthID(m),name)}</h2></section>`).join('')}</div>`;
