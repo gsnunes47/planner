@@ -1,10 +1,11 @@
-# Planner
+# Planner 2027
 
-Protótipo de planner mensal para tablet, feito em HTML, CSS e JavaScript puro.
+Caderno digital folheável em HTML, CSS e JavaScript puro, publicado no GitHub Pages.
 
-Abra `index.html` no navegador. Para publicar no GitHub Pages, selecione a branch principal e a pasta raiz em Settings → Pages.
+- Capa personalizável, menu, calendários semestrais com links, planejamento trimestral, intenções, desejos, anotações, leituras, filmes, séries e controle de humor.
+- 12 divisórias mensais, 12 planejamentos de mês e 365 páginas diárias.
+- Navegação com setas, teclado e links internos; URLs com hash compatíveis com GitHub Pages.
+- Canvas de escrita com pressão de caneta, rejeição de toque após detectar uma caneta e desfazer.
+- Capa e traços ficam somente na memória da aba. Não há persistência, backend ou upload de fotos.
 
-- Calendário mensal em português, com seletor de mês/ano e botão Hoje.
-- Página de desenho de cada dia, usando Pointer Events, pressão da caneta e canvas em alta resolução.
-- Os desenhos ficam apenas na memória da aba. Não há armazenamento local, backend ou sincronização. Ao recarregar ou fechar a aba, o conteúdo é perdido.
-- Ao detectar uma caneta, o canvas ignora toques para reduzir marcas da palma da mão. O comportamento exato depende do navegador e do dispositivo.
+A primeira versão permanece em `/calendario-antigo/`.
