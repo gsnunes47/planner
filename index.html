@@ -421,6 +421,53 @@ dialog .primary{background:var(--red)}
 .monthly-page .month-bottom{height:107px}
 .monthly-page .month-bottom .box h2{font-size:20px}
 
+
+/* Rounded stationery details and borderless art spaces. */
+.six-months .mini-art,.monthly-page .month-art,.inspo-slot{border:0;background:transparent;box-shadow:none}
+.six-months .mini-art,.monthly-page .month-art,.inspo-slot{border-radius:10px}
+.monthly-page .month-art{height:270px;flex-basis:270px}
+.box,.mini-month,.index-links a,.month-links a:nth-child(n),.annual-cell,.commission-summary,.drawing-box{border-radius:11px}
+.annual-grid{border:0;gap:6px}
+.annual-cell{border:1px solid var(--rose);overflow:hidden}
+.annual-cell h2{border-radius:9px 9px 0 0}
+.month-matrix{border:0;gap:3px}
+.month-day{border:1px solid #d9a0b1;border-radius:8px}
+.month-day .date-link,.week-box h2{border-radius:6px}
+.goals-row .check-mark,.week-box .check-mark,.commission-check i{border-radius:4px}
+.commission-summary{overflow:hidden}
+.commission-table,.log-table{border-collapse:separate;border-spacing:0;border:1px solid #e3aebd;border-radius:11px;overflow:hidden}
+.commission-table th,.commission-table td,.log-table th,.log-table td{border:0;border-right:1px solid #e3aebd;border-bottom:1px solid #e3aebd}
+.commission-table tr>*:last-child,.log-table tr>*:last-child{border-right:0}
+.commission-table tbody tr:last-child td,.log-table tbody tr:last-child td{border-bottom:0}
+.dump-header h1{font-size:96px;line-height:1}
+.dump-frame,.nail-frame{background:transparent;position:relative;isolation:isolate}
+.dump-frame::before,.nail-frame::before{display:none}
+.scallop-shape{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
+.dump-frame{margin:1px;padding:24px}
+.dump-area{border:0;border-radius:13px;background:var(--paper)}
+.finished-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:18px;flex:1;min-height:0}
+.finished-observations{border:1px solid #d5839a;border-radius:12px;padding:13px;min-height:0}
+.finished-observations h3{font-size:19px;text-align:center;margin:0 0 9px}
+.finished-observations .lined{background:repeating-linear-gradient(transparent 0 34px,#e9c8d1 34px 35px)}
+.finished-photo{display:flex;flex-direction:column;min-height:0;gap:6px}
+.finished-photo .creative-sub{font-size:20px;text-align:center;margin:0}
+.finished-photo .nail-frame{flex:1;margin:0;padding:10px;grid-template-columns:24px minmax(0,1fr) 24px;grid-template-rows:24px minmax(0,1fr) 24px}
+.nail-frame .photo-slot{background:var(--paper);border:0;border-radius:10px}
+.review-list{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:12px;flex:1;min-height:0}
+.review-card{display:flex;flex-direction:column;gap:6px;min-height:0;padding:10px 12px;border:1px solid #e1a5b7;border-radius:12px;background:var(--paper)}
+.review-top{display:grid;grid-template-columns:minmax(0,1fr) 184px 111px;gap:8px;align-items:end}
+.review-title{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--red)}
+.review-title-line{height:27px;border-bottom:1px solid #d99bac}
+.review-status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;align-items:end}
+.review-check{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;font-size:11px;text-align:center;line-height:1.05;color:var(--ink);white-space:nowrap}
+.review-check i{display:block;height:16px;width:16px;border:1.4px solid #c97d93;border-radius:4px;margin:0 0 4px}
+.review-rating{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--red)}
+.review-stars{height:31px;display:flex;align-items:center;justify-content:center;gap:0}
+.review-stars span{font:400 22px/1 Georgia,serif!important;color:#bc5270}
+.review-opinions{display:flex;flex-direction:column;flex:1;min-height:0;gap:0}
+.review-opinions h2{font-size:13px;color:var(--red);margin:2px 0 0}
+.review-opinions .lined{background:repeating-linear-gradient(transparent 0 25px,#e9c8d1 25px 26px)}
+
 </style>
 </head>
 <body>
@@ -487,7 +534,7 @@ const holidays={
 };
 const pages=[],add=(id,title,type,extra={})=>pages.push({id,title,type,...extra});
 add('capa','Capa','cover');add('menu','Menu','index');add('calendario-1','Calendário · Janeiro a junho','calendar',{start:0});add('calendario-2','Calendário · Julho a dezembro','calendar',{start:6});add('metas','Metas','goals');
-add('neste-ano','Neste ano eu preciso','intentions');add('desejos','Lista de desejos','wish');add('anotacoes','Anotações','notes');add('leituras','Leituras','log',{cols:['Livro','Lido','Avaliação']});add('filmes','Filmes','log',{cols:['Filme','Avaliação']});add('series','Séries / Animes','log',{cols:['Série / Anime','Avaliação']});add('cursos','Cursos','log',{cols:['Curso','Concluído','Avaliação']});
+add('neste-ano','Neste ano eu preciso','intentions');add('desejos','Lista de desejos','wish');add('anotacoes','Anotações','notes');add('leituras','Livros','log',{cols:['Livro','Lido','Avaliação']});add('filmes','Filmes','log',{cols:['Filme','Avaliação']});add('series','Séries / Animes','log',{cols:['Série / Anime','Avaliação']});add('cursos','Cursos','log',{cols:['Curso','Concluído','Avaliação']});
 add('anual','Planejamento anual','annual');
 for(let m=0;m<12;m++){add(monthID(m),MONTHS[m],'monthly',{m});add('comissoes-'+pad(m+1),MONTHS[m]+' · Comissões','commissions',{m});add('nails-'+pad(m+1),MONTHS[m]+' · Nails do mês','nails',{m});add('ideias-'+pad(m+1),MONTHS[m]+' · Ideias de desenhos','drawing',{m});for(let w=0;w<weeksIn(m);w++)add(weekID(m,w),MONTHS[m]+' · Semana '+(w+1),'weekly',{m,w});add('dump-'+pad(m+1),MONTHS[m]+' · Dump','dump',{m});}
 add('carta-2028-1','Carta para 2028','letter');add('carta-2028-2','Carta para 2028','letter');
@@ -538,9 +585,35 @@ function photoSlot(p,key,label,classes=''){
  return '<button type="button" class="photo-slot '+classes+'" data-photo-slot="'+key+'" aria-label="'+label+'" title="'+label+'">'+(src?'<img alt="" src="'+src+'">':'')+'</button>';
 }
 function ornaments(cls,count){return '<div class="frame-deco '+cls+'" aria-hidden="true">'+Array.from({length:count},(_,i)=>'<span>'+(i%2?'★':'♥')+'</span>').join('')+'</div>';}
+
+function scallopFrame(color,wide=false){
+ const w=600,h=760,r=30,edge=14,farX=w-edge,farY=h-edge;
+ let d='M '+r+' '+edge;
+ const edgeWave=(x,y,dx,dy,n,nx,ny)=>{
+  for(let i=0;i<n;i++){
+   const a=x+dx*i/n,b=y+dy*i/n,stepX=dx/n,stepY=dy/n;
+   d+=' C '+(a+stepX*.20+nx)+' '+(b+stepY*.20+ny)+' '+(a+stepX*.80+nx)+' '+(b+stepY*.80+ny)+' '+(a+stepX)+' '+(b+stepY);
+  }
+ };
+ edgeWave(r,edge,w-2*r,0,wide?13:10,0,-12);
+ d+=' Q '+farX+' '+edge+' '+farX+' '+r;
+ edgeWave(farX,r,0,h-2*r,14,12,0);
+ d+=' Q '+farX+' '+farY+' '+(w-r)+' '+farY;
+ edgeWave(w-r,farY,-(w-2*r),0,wide?13:10,0,12);
+ d+=' Q '+edge+' '+farY+' '+edge+' '+(h-r);
+ edgeWave(edge,h-r,0,-(h-2*r),14,-12,0);
+ d+=' Q '+edge+' '+edge+' '+r+' '+edge+' Z';
+ return '<svg class="scallop-shape" viewBox="0 0 600 760" preserveAspectRatio="none" aria-hidden="true"><path d="'+d+'" fill="'+color+'"/></svg>';
+}
+function reviewPage(p){
+ const book=p.id==='leituras',labels=book?['Quero ler','Lendo','Lido']:['Quero ver','Vendo','Visto'];
+ const row='<section class="review-card"><div class="review-top"><div class="review-title"><span>Título</span><div class="review-title-line"></div></div><div class="review-status">'+labels.map(t=>'<span class="review-check">'+t+'<i></i></span>').join('')+'</div><div class="review-rating">Avaliação<div class="review-stars" aria-label="Cinco estrelas para pintar">'+Array.from({length:5},()=>'<span>☆</span>').join('')+'</div></div></div><div class="review-opinions"><h2>Opiniões</h2><div class="lined"></div></div></section>';
+ return header(p.title)+'<div class="review-list">'+row.repeat(5)+'</div>';
+}
+
 function nailsPage(p){
- const frames='<div class="nail-frame">'+ornaments('top',17)+ornaments('side',5)+photoSlot(p,'finished0','Adicionar foto da unha pronta')+ornaments('side',5)+ornaments('bottom',17)+'</div><section class="finished-observations"><h3>Observações</h3><div class="lined"></div></section>';
- return creativeHeader('Nails do mês',p.m)+'<div class="creative-body"><section><h2 class="creative-sub">Inspirações</h2><div class="inspo-grid">'+Array.from({length:4},(_,i)=>photoSlot(p,'inspiration'+i,'Adicionar referência de unha '+(i+1),'inspo-slot')).join('')+'</div></section><section><h2 class="creative-sub">Observações</h2><div class="nails-observations"></div></section><section class="nails-finished"><h2 class="creative-sub">Unhas prontas!</h2><div class="finished-grid">'+frames+'</div></section></div>';
+ const frames='<section class="finished-observations"><h3>Observações</h3><div class="lined"></div></section><section class="finished-photo"><h2 class="creative-sub">Unhas prontas!</h2><div class="nail-frame">'+scallopFrame('#ffc5d0')+ornaments('top',9)+ornaments('side',11)+photoSlot(p,'finished0','Adicionar foto da unha pronta')+ornaments('side',11)+ornaments('bottom',9)+'</div></section>';
+ return creativeHeader('Nails do mês',p.m)+'<div class="creative-body"><section><h2 class="creative-sub">Inspirações</h2><div class="inspo-grid">'+Array.from({length:4},(_,i)=>photoSlot(p,'inspiration'+i,'Adicionar referência de unha '+(i+1),'inspo-slot')).join('')+'</div></section><section class="finished-grid">'+frames+'</section></div>';
 }
 function drawingPage(p){
  return creativeHeader('Ideias de desenhos',p.m)+'<div class="drawing-grid">'+Array.from({length:3},(_,i)=>'<section class="drawing-row"><div class="drawing-box">'+photoSlot(p,'drawing'+i,'Adicionar desenho '+(i+1))+'</div><div class="drawing-details"><h2>Referências</h2>'+photoSlot(p,'reference'+i,'Adicionar referência do desenho '+(i+1),'drawing-reference')+'<h2>Observações</h2><div class="drawing-observations"></div></div></section>').join('')+'</div>';
@@ -551,11 +624,11 @@ function dumpCollage(pageId){
  const photos=dumpPhotos.get(pageId)||[],cols=photos.length<=1?1:photos.length<=6?2:Math.ceil(Math.sqrt(photos.length)),rows=Math.max(1,Math.ceil(photos.length/cols));
  return '<button type="button" class="dump-area" data-dump-photo aria-label="Adicionar fotos ao Dump" title="Adicionar fotos ao Dump" style="--dump-cols:'+cols+';--dump-rows:'+rows+'">'+photos.map(src=>'<img alt="" src="'+src+'">').join('')+'</button>';
 }
-function dumpPage(p){return creativeHeader('Dump',p.m)+'<div class="dump-frame">'+dumpCollage(p.id)+'</div>';}
+function dumpPage(p){return creativeHeader('Dump',p.m).replace('creative-header','creative-header dump-header')+'<div class="dump-frame">'+scallopFrame('#f4c5d4',true)+dumpCollage(p.id)+'</div>';}
 function addDumpPhotos(pageId,files){
  const urls=Array.from(files||[]).filter(f=>f.type.startsWith('image/')).map(f=>URL.createObjectURL(f));if(!urls.length)return;
  dumpPhotos.set(pageId,[...(dumpPhotos.get(pageId)||[]),...urls]);
- if(pages[index].id===pageId){const frame=sheet.querySelector('.dump-frame');if(frame)frame.innerHTML=dumpCollage(pageId);}
+ if(pages[index].id===pageId){const frame=sheet.querySelector('.dump-frame');if(frame){const area=frame.querySelector('.dump-area');if(area)area.outerHTML=dumpCollage(pageId);}}
 }
 
 function addCreativePhoto(pageId,key,file){
@@ -591,7 +664,7 @@ function renderHTML(p){
  case 'wish':return header('Lista de desejos')+`<div class="page-body"><div class="two-col">${box('Quero',checkRows(10))}${box('Preciso',checkRows(10))}</div></div>`;
  case 'goals':return header(p.title)+`<div class="page-body"><div class="goals-list">${Array.from({length:10},()=>'<div class="goals-row"><span class="check-mark"></span></div>').join('')}</div></div>`;
  case 'notes':return header(p.title)+'<div class="page-body"><div class="lined"></div></div>';
- case 'log':return header(p.title)+`<div class="page-body"><table class="log-table"><thead><tr>${p.cols.map(c=>'<th>'+c+'</th>').join('')}</tr></thead><tbody>${Array.from({length:10},()=>'<tr>'+p.cols.map(()=>'<td></td>').join('')+'</tr>').join('')}</tbody></table></div>`;
+ case 'log':if(p.id!=='cursos')return reviewPage(p);return header(p.title)+`<div class="page-body"><table class="log-table"><thead><tr>${p.cols.map(c=>'<th>'+c+'</th>').join('')}</tr></thead><tbody>${Array.from({length:10},()=>'<tr>'+p.cols.map(()=>'<td></td>').join('')+'</tr>').join('')}</tbody></table></div>`;
  case 'letter':return '<header class="page-header letter-header"><h1>Carta para 2028</h1></header>';
  case 'commissions':return commissionPage(p.m);
  case 'nails':return nailsPage(p);
