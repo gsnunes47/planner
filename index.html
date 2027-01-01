@@ -294,6 +294,8 @@ dialog .primary{background:var(--red)}
 .rule{display:none}
 
 /* Writing desk: compact controls, warm ivory paper, responsive full screen. */
+#fullscreenNotice{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:40;background:#632b32;color:white;padding:10px 15px;border-radius:9px;max-width:90%;width:max-content;font-size:14px;box-shadow:0 2px 12px #632b3244;pointer-events:none}
+#app.immersive .sheet:not(.cover){box-shadow:none}
 :root{--paper:#fffdf4;--tool-ink:#632b32}
 .annual-cell,.month-day:not(.weekend):not(.outside):not(.holiday),.week-box:not(.inactive){background-color:var(--paper)}
 .month-links a:nth-child(even),.six-months .mini-month:nth-child(3n+2){background:var(--paper)}
@@ -368,7 +370,7 @@ dialog .primary{background:var(--red)}
   <div id="gradientPicker" hidden><div class="color-gradient" id="colorPlane" role="slider" aria-label="Saturação e luminosidade, use as setas" tabindex="0"><span id="colorCursor" class="color-cursor"></span></div><input class="hue-range" id="hue" type="range" min="0" max="360" value="0" aria-label="Matiz"><div class="color-value"><input id="nativeColor" type="color" value="#632b32" aria-label="Cor personalizada"><span id="hexValue"></span></div></div></div>
  </div>
 </section>
-<main id="stage" aria-label="Caderno"><div id="frame"><article id="sheet" class="sheet" aria-label="Página"></article></div></main>
+<main id="stage" aria-label="Caderno"><div id="frame"><article id="sheet" class="sheet" aria-label="Página"></article></div><div id="fullscreenNotice" role="status" hidden></div></main>
 </div>
 <dialog id="coverDialog"><form id="coverForm">
 <h2>Minha capa</h2>
@@ -691,11 +693,11 @@ sheet.addEventListener('pointerdown',e=>{
 sheet.addEventListener('pointermove',e=>{if(!active||active.id!==e.pointerId||!ctx)return;e.preventDefault();const samples=e.getCoalescedEvents?.()||[];for(const sample of samples.length?samples:[e])addPoint(sample);});
 for(const event of ['pointerup','pointercancel','lostpointercapture'])sheet.addEventListener(event,e=>{if(active?.id===e.pointerId){if(event==='pointerup')addPoint(e,true);active=null;}});
 $('redo').onclick=()=>{const s=undone.get(pages[index].id)?.pop();if(s){notes.get(pages[index].id).push(s);redraw();updateUndo();}};
-const app=$('app');
-function syncFullscreen(){const on=document.fullscreenElement===app||document.webkitFullscreenElement===app;app.classList.toggle('immersive',on);$('fullscreen').setAttribute('aria-pressed',String(on));$('fullscreen').title=on?'Sair da tela cheia':'Tela cheia';$('fullscreen').setAttribute('aria-label',$('fullscreen').title);fit();}
-$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement||document.webkitFullscreenElement){const exit=document.exitFullscreen||document.webkitExitFullscreen;await exit.call(document);}else{const enter=app.requestFullscreen||app.webkitRequestFullscreen;if(!enter)throw Error('unsupported');await enter.call(app);}syncFullscreen();}catch{alert('Este navegador não permitiu a tela cheia. Tente abrir no Chrome ou Samsung Internet, ou adicionar o Planner à tela inicial.');}};
+const app=$('app');let immersiveFallback=false,noticeTimer;
+function syncFullscreen(){const on=document.fullscreenElement===app||document.webkitFullscreenElement===app||immersiveFallback;app.classList.toggle('immersive',on);$('fullscreen').setAttribute('aria-pressed',String(on));$('fullscreen').title=on?'Sair da tela cheia':'Tela cheia';$('fullscreen').setAttribute('aria-label',$('fullscreen').title);fit();}
+function notifyFullscreen(){const el=$('fullscreenNotice');el.textContent='Modo ampliado ativo. Para ocultar as barras do navegador, use o Planner no Chrome ou Samsung Internet.';el.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>el.hidden=true,5000);}
+$('fullscreen').onclick=async()=>{try{if(immersiveFallback){immersiveFallback=false;}else if(document.fullscreenElement||document.webkitFullscreenElement){const exit=document.exitFullscreen||document.webkitExitFullscreen;await exit.call(document);}else{const enter=app.requestFullscreen||app.webkitRequestFullscreen;if(!enter)throw Error('unsupported');await enter.call(app);}syncFullscreen();}catch{immersiveFallback=true;syncFullscreen();notifyFullscreen();}};
 document.addEventListener('fullscreenchange',syncFullscreen);document.addEventListener('webkitfullscreenchange',syncFullscreen);
-
 stage.addEventListener('dragstart',e=>e.preventDefault());
 stage.addEventListener('pointerdown',e=>{
  if(writeMode||swipe||!e.isPrimary||e.button!==0)return;
