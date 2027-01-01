@@ -247,6 +247,17 @@ dialog .primary{background:var(--red)}
 .annual-cell h2{font-weight:600;font-size:19px}
 .week-box h2{font-weight:600}
 .letter-header{text-align:center}
+/* Modo de leitura e escrita */
+#stage{touch-action:none;user-select:none;-webkit-user-select:none}
+.sheet.writable{cursor:default;touch-action:none}
+.sheet.writing{cursor:crosshair}
+.sheet.writing #ink{pointer-events:auto;z-index:6}
+.toolbar .pen-toggle{font-size:25px;font-family:system-ui,sans-serif;line-height:1;min-width:38px}
+.toolbar .pen-toggle[aria-pressed="true"]{background:var(--red);color:white}
+.month-day.holiday{background:#9e982029}
+.month-day.holiday .date-link,.mini-grid a.holiday{background:var(--olive);color:#282708!important}
+.month-day.holiday .holiday-name,.week-box.holiday .holiday-name{color:#625d0e}
+.week-box.holiday h2{background:#9e982038;color:#625d0e}
 </style>
 </head>
 <body>
@@ -254,7 +265,7 @@ dialog .primary{background:var(--red)}
 <header class="toolbar" aria-label="Navegação do caderno">
  <div class="toolbar-group"><button id="home" aria-label="Ir para a capa" title="Capa">Capa</button><button id="menu" aria-label="Abrir menu">Menu</button></div>
  <div class="toolbar-group"><button id="prev" class="nav-arrow" aria-label="Página anterior">‹</button><span id="counter" class="page-count" aria-live="polite"></span><button id="next" class="nav-arrow" aria-label="Próxima página">›</button></div>
- <div class="toolbar-group"><button id="customize" aria-label="Personalizar capa">Editar capa</button><button id="undo" hidden aria-label="Desfazer último traço">Desfazer</button></div>
+ <div class="toolbar-group"><button id="customize" aria-label="Personalizar capa">Editar capa</button><button id="pen" class="pen-toggle" aria-label="Ativar caneta" aria-pressed="false" title="Caneta">✎</button><button id="undo" hidden aria-label="Desfazer último traço">Desfazer</button></div>
 </header>
 <main id="stage" aria-label="Caderno"><div id="frame"><article id="sheet" class="sheet" aria-label="Página"></article></div></main>
 </div>
@@ -297,7 +308,7 @@ add('neste-ano','Neste ano eu preciso','intentions');add('desejos','Lista de des
 add('anual','Planejamento anual','annual');
 for(let m=0;m<12;m++){add(monthID(m),MONTHS[m],'monthly',{m});for(let w=0;w<weeksIn(m);w++)add(weekID(m,w),MONTHS[m]+' · Semana '+(w+1),'weekly',{m,w});}
 add('carta-2028-1','Carta para 2028','letter');add('carta-2028-2','Carta para 2028','letter');
-const byId=new Map(pages.map((p,i)=>[p.id,i])),notes=new Map(),cover={title:'Planner 2027',owner:'',color:'#f8dce5',photo:null};let index=0,active=null,penSeen=false,canvas=null,ctx=null;
+const byId=new Map(pages.map((p,i)=>[p.id,i])),notes=new Map(),cover={title:'Planner 2027',owner:'',color:'#f8dce5',photo:null};let index=0,active=null,writeMode=false,canvas=null,ctx=null,swipe=null,suppressClickUntil=0,turnDirection=0;
 const sheet=$('sheet'),stage=$('stage'),frame=$('frame');
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=(id,label,extra='')=>`<a href="#${id}" ${extra}>${label}</a>`;
@@ -306,7 +317,7 @@ const box=(title,body='',classes='')=>`<section class="box ${classes}"><h2>${tit
 const checkRows=n=>'<div class="checklist">'+Array.from({length:n},()=>'<div class="check-row"><span class="check-mark"></span></div>').join('')+'</div>';
 function mini(m){
  const start=monthOffset(m),today=new Date(),cells=DAYS.map(d=>'<span class="weekday">'+d+'</span>');
- for(let i=0;i<42;i++){const d=i-start+1;if(d<1||d>daysIn(m)){cells.push('<span></span>');continue;}const current=today.getFullYear()===YEAR&&today.getMonth()===m&&today.getDate()===d;cells.push(link(weekForDay(m,d),d,`class="${current?'current':''}" aria-label="${fullDate.format(new Date(YEAR,m,d))}"`));}
+ for(let i=0;i<42;i++){const d=i-start+1;if(d<1||d>daysIn(m)){cells.push('<span></span>');continue;}const current=today.getFullYear()===YEAR&&today.getMonth()===m&&today.getDate()===d,holiday=holidays[dateKey(m,d)];cells.push(link(weekForDay(m,d),d,`class="${current?'current':''}${holiday&&!holiday[1]?' holiday':''}" aria-label="${fullDate.format(new Date(YEAR,m,d))}"`));}
  return `<section class="mini-month">${link(monthID(m),MONTHS[m],'class="mini-title"')}<div class="mini-grid">${cells.join('')}</div></section>`;
 }
 function monthlyPage(m){
@@ -324,7 +335,7 @@ function weeklyPage(m,w){
  const first=w*7-monthOffset(m)+1,start=Math.max(1,first),end=Math.min(daysIn(m),first+6),cells=[];
  for(let i=0;i<7;i++){
   const d=first+i,valid=d>=1&&d<=daysIn(m),date=new Date(YEAR,m,d),holiday=valid?holidays[dateKey(m,d)]:null;
-  cells.push(`<section class="week-box${valid?'':' inactive'}"><h2>${WEEKDAYS[i]}<span>${pad(date.getDate())}/${pad(date.getMonth()+1)}</span></h2>${valid?(holiday?`<span class="holiday-name">${holiday[0]}${holiday[1]?' · facultativo':''}</span>`:'')+checkRows(5):''}</section>`);
+  cells.push(`<section class="week-box${valid?'':' inactive'}${holiday?(holiday[1]?' optional':' holiday'):''}"><h2>${WEEKDAYS[i]}<span>${pad(date.getDate())}/${pad(date.getMonth()+1)}</span></h2>${valid?(holiday?`<span class="holiday-name">${holiday[0]}${holiday[1]?' · facultativo':''}</span>`:'')+checkRows(5):''}</section>`);
  }
  cells.push('<section class="week-box"><h2>Anotações</h2><div class="lined"></div></section>');
  return `<header class="week-header"><h1>Planejamento semanal</h1><p>${pad(start)}–${pad(end)} de ${link(monthID(m),MONTHS[m])} · ${YEAR}</p></header><div class="week-grid">${cells.join('')}</div>`;
@@ -352,17 +363,18 @@ function fit(){
  if(canvas){const ratio=Math.max(1,Math.min(3,(window.devicePixelRatio||1)*scale));const cw=Math.round(W*ratio),ch=Math.round(H*ratio);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;ctx.setTransform(cw/W,0,0,ch/H,0,0);redraw();}}
 }
 function render(){
- active=null;const p=pages[index];sheet.className='sheet'+(isWritable(p)?' writable':'')+(p.type==='cover'?' cover':['annual','monthly','weekly'].includes(p.type)?' '+p.type+'-page':'');
+ active=null;swipe=null;const p=pages[index];if(!isWritable(p))writeMode=false;sheet.className='sheet'+(isWritable(p)?' writable':'')+(p.type==='cover'?' cover':['annual','monthly','weekly'].includes(p.type)?' '+p.type+'-page':'');
  sheet.setAttribute('aria-label',p.title);sheet.style.background='';sheet.innerHTML=renderHTML(p);
  if(p.type==='cover'){sheet.style.background=cover.color;if(cover.photo){const img=document.createElement('img');img.src=cover.photo;img.alt='';img.className='cover-photo';sheet.prepend(img);sheet.classList.add('has-photo');}}
  canvas=null;ctx=null;
  if(isWritable(p)){canvas=document.createElement('canvas');canvas.id='ink';canvas.setAttribute('aria-label','Área de escrita');sheet.append(canvas);ctx=canvas.getContext('2d');if(!notes.has(p.id))notes.set(p.id,[]);}
  $('counter').textContent=(index+1)+' / '+pages.length;$('prev').disabled=index===0;$('next').disabled=index===pages.length-1;$('customize').hidden=p.type!=='cover';$('undo').hidden=!isWritable(p);$('undo').disabled=!notes.get(p.id)?.length;
- document.title=p.type==='cover'?'Planner 2027':p.title+' · Planner 2027';fit();if(canvas)redraw();
+ document.title=p.type==='cover'?'Planner 2027':p.title+' · Planner 2027';syncPenMode();fit();if(canvas)redraw();
+ if(turnDirection&&!matchMedia('(prefers-reduced-motion: reduce)').matches){frame.animate([{transform:`translateX(${turnDirection*45}px)`,opacity:.65},{transform:'translateX(0)',opacity:1}],{duration:210,easing:'ease-out'});}turnDirection=0;
 }
-function go(i){
+function go(i,animate=false){
  if(i<0||i>=pages.length||i===index)return;
- location.hash=pages[i].id;
+ turnDirection=animate?Math.sign(i-index):0;location.hash=pages[i].id;
 }
 function route(){let id=location.hash.slice(1);const old=id.match(/^dia-2027-(\d{2})-(\d{2})$/);if(old){const m=Number(old[1])-1,d=Number(old[2]);if(m>=0&&m<12&&d>=1&&d<=daysIn(m))id=weekForDay(m,d);}if(/^anual-[1-4]$/.test(id))id='anual';if(/^mes-\d{2}-capa$/.test(id))id=id.replace('-capa','');index=byId.get(id)??0;render();}
 window.addEventListener('hashchange',route);
@@ -373,20 +385,48 @@ $('customize').onclick=()=>{$('coverTitle').value=cover.title;$('coverOwner').va
 $('cancel').onclick=()=>$('coverDialog').close();
 $('removePhoto').onclick=()=>{if(cover.photo)URL.revokeObjectURL(cover.photo);cover.photo=null;render();$('coverFile').value='';};
 $('coverForm').onsubmit=e=>{e.preventDefault();cover.title=$('coverTitle').value.trim()||'Planner 2027';cover.owner=$('coverOwner').value.trim();cover.color=$('coverColor').value;const f=$('coverFile').files[0];if(f&&f.type.startsWith('image/')){if(cover.photo)URL.revokeObjectURL(cover.photo);cover.photo=URL.createObjectURL(f);} $('coverDialog').close();render();};
-function point(e){const r=sheet.getBoundingClientRect(),p=e.pointerType==='pen'?(e.pressure>0?e.pressure:.35):.5;return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height,w:1.0+p*3.6};}
+function point(e){const r=sheet.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height,w:2.8};}
 function dab(p){ctx.fillStyle='#632b32';ctx.beginPath();ctx.arc(p.x,p.y,p.w/2,0,Math.PI*2);ctx.fill();}
 function seg(a,b){ctx.strokeStyle='#632b32';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=(a.w+b.w)/2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
 function redraw(){if(!ctx)return;ctx.clearRect(0,0,W,H);for(const s of notes.get(pages[index].id)||[]){if(!s.length)continue;dab(s[0]);for(let i=1;i<s.length;i++)seg(s[i-1],s[i]);}}
 function updateUndo(){$('undo').disabled=!notes.get(pages[index].id)?.length;}
-sheet.addEventListener('pointerover',e=>{if(e.pointerType==='pen')penSeen=true;});
+function syncPenMode(){
+ const writable=isWritable(pages[index]),enabled=writable&&writeMode;
+ sheet.classList.toggle('writing',enabled);
+ $('pen').disabled=!writable;$('pen').setAttribute('aria-pressed',String(enabled));
+ $('pen').setAttribute('aria-label',enabled?'Desativar caneta':'Ativar caneta');
+ $('pen').title=enabled?'Caneta ativa · toque para navegar':'Ativar caneta';
+}
+$('pen').onclick=()=>{if(!isWritable(pages[index]))return;active=null;swipe=null;writeMode=!writeMode;syncPenMode();};
 sheet.addEventListener('pointerdown',e=>{
- if(!canvas||e.target.closest('a,button,input'))return;
- if(e.pointerType==='pen'){penSeen=true;if(active?.type==='touch'){const list=notes.get(pages[index].id),i=list.indexOf(active.stroke);if(i>=0)list.splice(i,1);active=null;redraw();}}
- if(active||e.pointerType==='touch'&&penSeen||e.pointerType==='mouse'&&e.button!==0)return;
- e.preventDefault();const p=point(e),s=[p];notes.get(pages[index].id).push(s);active={id:e.pointerId,type:e.pointerType,stroke:s};sheet.setPointerCapture(e.pointerId);dab(p);updateUndo();
+ if(!canvas||!writeMode||active||e.button!==0||!e.isPrimary)return;
+ e.preventDefault();const p=point(e),s=[p];notes.get(pages[index].id).push(s);active={id:e.pointerId,stroke:s};sheet.setPointerCapture(e.pointerId);dab(p);updateUndo();
 });
 sheet.addEventListener('pointermove',e=>{if(!active||active.id!==e.pointerId||!ctx)return;e.preventDefault();const samples=e.getCoalescedEvents?.()||[];for(const sample of samples.length?samples:[e]){const p=point(sample),s=active.stroke;seg(s[s.length-1],p);s.push(p);}});
 for(const event of ['pointerup','pointercancel','lostpointercapture'])sheet.addEventListener(event,e=>{if(active?.id===e.pointerId)active=null;});
+stage.addEventListener('pointerdown',e=>{
+ if(writeMode||swipe||!e.isPrimary||e.button!==0)return;
+ suppressClickUntil=0;swipe={id:e.pointerId,x:e.clientX,y:e.clientY,captured:false};
+});
+stage.addEventListener('pointermove',e=>{
+ if(!swipe||swipe.id!==e.pointerId)return;
+ const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;
+ if(!swipe.captured&&Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.2){
+   swipe.captured=true;stage.setPointerCapture(e.pointerId);
+ }
+ if(swipe.captured)e.preventDefault();
+});
+stage.addEventListener('pointerup',e=>{
+ if(!swipe||swipe.id!==e.pointerId)return;
+ const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y,captured=swipe.captured;
+ swipe=null;
+ const threshold=Math.max(45,Math.min(90,stage.clientWidth*.12));
+ if(Math.abs(dx)>=threshold&&Math.abs(dx)>Math.abs(dy)*1.3){
+   suppressClickUntil=performance.now()+450;e.preventDefault();go(index+(dx<0?1:-1),true);
+ }else if(captured){suppressClickUntil=performance.now()+450;}
+});
+for(const event of ['pointercancel','lostpointercapture'])stage.addEventListener(event,e=>{if(swipe?.id===e.pointerId&&e.target===stage)swipe=null;else if(event==='pointercancel'&&swipe?.id===e.pointerId)swipe=null;});
+stage.addEventListener('click',e=>{if(performance.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation();}},true);
 $('undo').onclick=()=>{active=null;notes.get(pages[index].id)?.pop();redraw();updateUndo();};
 route();
 </script>
