@@ -633,7 +633,7 @@ add('neste-ano','Neste ano eu preciso','intentions');add('desejos','Lista de des
 add('anual','Planejamento anual','annual');
 for(let m=0;m<12;m++){add(monthID(m),MONTHS[m],'monthly',{m});add('comissoes-'+pad(m+1),MONTHS[m]+' · Comissões','commissions',{m});add('nails-'+pad(m+1),MONTHS[m]+' · Nails do mês','nails',{m});add('ideias-'+pad(m+1),MONTHS[m]+' · Ideias de desenhos','drawing',{m});for(let w=0;w<weeksIn(m);w++)add(weekID(m,w),MONTHS[m]+' · Semana '+(w+1),'weekly',{m,w});add('dump-'+pad(m+1),MONTHS[m]+' · Dump','dump',{m});}
 add('carta-2028-1','Carta para 2028','letter');add('carta-2028-2','Carta para 2028','letter');
-const patternFor=p=>['index','goals','notes'].includes(p.type)?'spiral':['intentions','wish','log','commissions','nails','drawing'].includes(p.type)?'dots':null;
+const patternFor=p=>['index','goals','notes','intentions','wish','log','commissions','nails','drawing'].includes(p.type)?'spiral':null;
 // Temporary adjacent comparison sheets; keep original IDs and links intact.
 for(let i=pages.length-1;i>=0;i--){const p=pages[i];if(patternFor(p))pages.splice(i+1,0,{...p,id:p.id+'-margem',sourceId:p.id,marginOnly:true});}
 const byId=new Map(pages.map((p,i)=>[p.id,i])),notes=new Map(),cover={title:'Planner 2027',owner:'',color:'#f8dce5',photo:null};let index=0,active=null,writeMode=false,canvas=null,ctx=null,swipe=null,suppressClickUntil=0,turnDirection=0,turnCorner=1,turnLayer=null,turnFrame=0,soundEnabled=true,audioContext=null,paperBuffer=null,titleFont=null;
