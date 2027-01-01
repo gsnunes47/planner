@@ -640,8 +640,6 @@ dialog .primary{background:var(--red)}
 .commission-table th:nth-child(4){background:var(--band-vanilla)}
 .commission-table tbody tr:nth-child(4n+2) td{background:var(--tint-olive)}
 .commission-table tbody tr:nth-child(4n+4) td{background:var(--tint-orange)}
-.goals-row:nth-child(4n+2){background:var(--tint-olive)}
-.goals-row:nth-child(4n+4){background:var(--tint-orange)}
 .drawing-row:nth-child(odd) .drawing-box{background:var(--tint-olive);border-color:var(--edge-olive)}
 .drawing-row:nth-child(even) .drawing-box{background:var(--tint-orange);border-color:var(--edge-orange)}
 .drawing-row:nth-child(odd) .drawing-details{--drawing-line:var(--edge-orange)}
@@ -663,6 +661,11 @@ dialog .primary{background:var(--red)}
 
 /* Flat review cards: retain tinted fills and writing guides, without outer strokes. */
 .review-card{border:0;box-shadow:none}
+
+/* Flat cards throughout: leave writing rules, checkboxes and decorative frames intact. */
+.sheet :is(.box,.mini-month,.annual-cell,.month-day,.week-box,.drawing-box,.finished-observations,.review-card,.about-card,.about-preference,.index-links a,.month-links a){border:0;box-shadow:none}
+.sheet .commission-table{border:0;box-shadow:none}
+
 </style>
 </head>
 <body>
