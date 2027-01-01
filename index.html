@@ -612,6 +612,50 @@ dialog .primary{background:var(--red)}
 .about-preference{padding:10px 12px}
 .about-preference:nth-child(2) .about-entry b{color:var(--red)}
 
+
+/* A fuller use of all five stationery colours; writing surfaces remain light. */
+:root{--tint-olive:#eef0d3;--band-olive:#d8dc9b;--edge-olive:#a9ae63;--tint-orange:#ffead5;--band-orange:#ffca95;--edge-orange:#e9a86b}
+.review-card:nth-child(5n+1),.annual-cell:nth-child(5n+1),.six-months .mini-month:nth-child(5n+1),.week-box:nth-child(5n+1){--field-bg:var(--tint-rose);--field-band:var(--band-rose);--field-edge:var(--edge-rose)}
+.review-card:nth-child(5n+2),.annual-cell:nth-child(5n+2),.six-months .mini-month:nth-child(5n+2),.week-box:nth-child(5n+2){--field-bg:var(--tint-olive);--field-band:var(--band-olive);--field-edge:var(--edge-olive)}
+.review-card:nth-child(5n+3),.annual-cell:nth-child(5n+3),.six-months .mini-month:nth-child(5n+3),.week-box:nth-child(5n+3){--field-bg:var(--tint-orange);--field-band:var(--band-orange);--field-edge:var(--edge-orange)}
+.review-card:nth-child(5n+4),.annual-cell:nth-child(5n+4),.six-months .mini-month:nth-child(5n+4),.week-box:nth-child(5n+4){--field-bg:var(--tint-vanilla);--field-band:var(--band-vanilla);--field-edge:var(--edge-vanilla)}
+.review-card:nth-child(5n+5),.annual-cell:nth-child(5n+5),.six-months .mini-month:nth-child(5n+5),.week-box:nth-child(5n+5){--field-bg:var(--tint-red);--field-band:var(--band-red);--field-edge:var(--edge-red)}
+.course-list .review-card:nth-child(1){--field-bg:var(--tint-olive);--field-band:var(--band-olive);--field-edge:var(--edge-olive)}
+.course-list .review-card:nth-child(2){--field-bg:var(--tint-orange);--field-band:var(--band-orange);--field-edge:var(--edge-orange)}
+.two-col>.box:nth-child(1){background:var(--tint-olive);border-color:var(--edge-olive)}
+.two-col>.box:nth-child(2){background:var(--tint-orange);border-color:var(--edge-orange)}
+.month-links a:nth-child(odd){background:var(--tint-olive);border-color:var(--edge-olive)}
+.month-links a:nth-child(even){background:var(--tint-orange);border-color:var(--edge-orange)}
+.index-links a:nth-child(5n+1){background:var(--tint-rose)}
+.index-links a:nth-child(5n+2){background:var(--tint-olive)}
+.index-links a:nth-child(5n+3){background:var(--tint-orange)}
+.index-links a:nth-child(5n+4){background:var(--tint-vanilla)}
+.index-links a:nth-child(5n+5){background:var(--tint-red)}
+.month-bottom .box:first-child{background:var(--tint-olive);border-color:var(--edge-olive)}
+.month-day:not(.outside):not(.holiday):not(.weekend):nth-child(7n+3) .date-link,.month-day:not(.outside):not(.holiday):not(.weekend):nth-child(7n+5) .date-link{background:var(--band-orange);color:var(--ink)}
+.month-day:not(.outside):not(.holiday):not(.weekend) .date-link.today{background:var(--red);color:white}
+.commission-table th:nth-child(1),.commission-table th:nth-child(5){background:var(--band-rose)}
+.commission-table th:nth-child(2),.commission-table th:nth-child(6){background:var(--band-olive)}
+.commission-table th:nth-child(3){background:var(--band-orange)}
+.commission-table th:nth-child(4){background:var(--band-vanilla)}
+.commission-table tbody tr:nth-child(4n+2) td{background:var(--tint-olive)}
+.commission-table tbody tr:nth-child(4n+4) td{background:var(--tint-orange)}
+.goals-row:nth-child(4n+2){background:var(--tint-olive)}
+.goals-row:nth-child(4n+4){background:var(--tint-orange)}
+.drawing-row:nth-child(odd) .drawing-box{background:var(--tint-olive);border-color:var(--edge-olive)}
+.drawing-row:nth-child(even) .drawing-box{background:var(--tint-orange);border-color:var(--edge-orange)}
+.drawing-row:nth-child(odd) .drawing-details{--drawing-line:var(--edge-orange)}
+.drawing-row:nth-child(even) .drawing-details{--drawing-line:var(--edge-olive)}
+.finished-observations{background:var(--tint-olive);border-color:var(--edge-olive)}
+.finished-observations .lined{background:repeating-linear-gradient(transparent 0 34px,var(--edge-olive) 34px 35px)}
+.about-field:nth-child(5n+1)>span:first-child{background:var(--tint-rose)}.about-card:nth-child(5n+1){background:var(--tint-rose);border-color:var(--edge-rose)}
+.about-field:nth-child(5n+2)>span:first-child{background:var(--tint-olive)}.about-card:nth-child(5n+2){background:var(--tint-olive);border-color:var(--edge-olive)}
+.about-field:nth-child(5n+3)>span:first-child{background:var(--tint-orange)}.about-card:nth-child(5n+3){background:var(--tint-orange);border-color:var(--edge-orange)}
+.about-field:nth-child(5n+4)>span:first-child{background:var(--tint-vanilla)}.about-card:nth-child(5n+4){background:var(--tint-vanilla);border-color:var(--edge-vanilla)}
+.about-field:nth-child(5n+5)>span:first-child{background:var(--tint-red)}.about-card:nth-child(5n+5){background:var(--tint-red);border-color:var(--edge-red)}
+.about-preference:first-child{background:var(--tint-olive);border-color:var(--edge-olive)}
+.about-preference:nth-child(2){background:var(--tint-orange);border-color:var(--edge-orange)}
+
 </style>
 </head>
 <body>
