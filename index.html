@@ -394,12 +394,12 @@ dialog .primary{background:var(--red)}
 'use strict';
 const $=id=>document.getElementById(id), YEAR=2027,W=720,H=1000;
 const MONTHS=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-const DAYS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
-const WEEKDAYS=['Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado','Domingo'];
+const DAYS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const WEEKDAYS=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
 const fullDate=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const pad=n=>String(n).padStart(2,'0'),monthID=m=>`mes-${pad(m+1)}`,dayID=(m,d)=>`dia-${YEAR}-${pad(m+1)}-${pad(d)}`,weekID=(m,w)=>`semana-${pad(m+1)}-${w+1}`;
 const daysIn=m=>new Date(YEAR,m+1,0).getDate();
-const monthOffset=m=>(new Date(YEAR,m,1).getDay()+6)%7;
+const monthOffset=m=>new Date(YEAR,m,1).getDay();
 const weeksIn=m=>Math.ceil((daysIn(m)+monthOffset(m))/7);
 const weekForDay=(m,d)=>weekID(m,Math.floor((d+monthOffset(m)-1)/7));
 const dateKey=(m,d)=>pad(m+1)+'-'+pad(d);
@@ -437,7 +437,7 @@ function monthlyPage(m){
  const tabs=MONTHS.map((name,i)=>link(monthID(i),name.slice(0,3),`aria-label="${name}" ${i===m?'class="active" aria-current="page"':''}`)).join('');
  const cells=[],today=new Date();
  for(let i=0;i<weeksIn(m)*7;i++){
-  const d=i-monthOffset(m)+1,weekend=i%7>=5?' weekend':'';
+  const d=i-monthOffset(m)+1,weekend=(i%7===0||i%7===6)?' weekend':'';
   if(d<1||d>daysIn(m)){const outside=new Date(YEAR,m,d);cells.push(`<div class="month-day outside${weekend}"><span class="outside-num">${outside.getDate()}</span></div>`);continue;}
   const holiday=holidays[dateKey(m,d)],current=today.getFullYear()===YEAR&&today.getMonth()===m&&today.getDate()===d;
   cells.push(`<div class="month-day${weekend}${holiday?(holiday[1]?' optional':' holiday'):''}">${link(weekForDay(m,d),pad(d),`class="date-link${current?' today':''}" aria-label="${fullDate.format(new Date(YEAR,m,d))}, abrir semana"`)}${holiday?`<span class="holiday-name">${holiday[0]}${holiday[1]?'*':''}</span>`:''}</div>`);
