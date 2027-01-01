@@ -161,6 +161,61 @@ dialog{background:var(--paper);border-color:#e8b7c6}
 dialog h2{font:400 34px/1 var(--serif);color:var(--red)}
 dialog input:not([type=file]){background:#fff4f7;border-color:#e9b9c8}
 dialog .primary{background:var(--red)}
+/* Folhas anual, mensal e semanal */
+.sheet.annual-page{gap:21px;padding:58px 48px 42px}
+.sheet.annual-page:before{content:"";position:absolute;top:0;left:0;right:0;height:22px;background:repeating-linear-gradient(90deg,#f9e4e8 0 12px,#fff6f6 12px 24px,#dc4f7c80 24px 25px,#fce9ab70 25px 37px)}
+.annual-header{text-align:center;gap:7px}
+.annual-header h1{font:400 70px/.94 var(--serif);letter-spacing:6px;text-transform:uppercase;color:var(--red)}
+.annual-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));flex:1;min-height:0;border-top:1px solid var(--rose);border-left:1px solid var(--rose)}
+.annual-cell{min-height:0;border-right:1px solid var(--rose);border-bottom:1px solid var(--rose);background:#fffdf9}
+.annual-cell h2{font:400 21px/1.2 var(--serif);text-align:center;letter-spacing:1px;text-transform:uppercase;background:#f9dce5;padding:9px 3px;color:var(--red)}
+.annual-cell:nth-child(3n+2) h2{background:#fce7ee}
+.annual-cell:nth-child(3n+3) h2{background:#fff0f3}
+.sheet.monthly-page{padding:38px 36px 39px;gap:14px}
+.month-heading{display:grid;grid-template-columns:1fr 266px;align-items:end;gap:18px}
+.month-heading h1{font:italic 75px/.94 var(--serif);color:var(--red);letter-spacing:-3px}
+.month-heading .script-sub{font:400 31px/1 var(--script);color:var(--rose);margin-top:2px}
+.month-tabs{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #db9bad;border-left:1px solid #db9bad}
+.month-tabs a{font:500 13px/1 var(--sans);text-transform:uppercase;padding:8px 2px;border-right:1px solid #db9bad;border-bottom:1px solid #db9bad;text-align:center;color:var(--red)}
+.month-tabs a.active{background:var(--rose);color:white}
+.month-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;color:#a54761;font:600 13px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em}
+.month-matrix{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(var(--month-rows),minmax(0,1fr));flex:1;min-height:0;border-top:1px solid #cf8da0;border-left:1px solid #cf8da0}
+.month-day{min-width:0;min-height:0;border-right:1px solid #cf8da0;border-bottom:1px solid #cf8da0;background:#fffdfb;display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding:5px}
+.month-day.weekend{background:#fce9ef}
+.month-day.outside{background:#f8eff2}
+.month-day.holiday{background:#f9dce5}
+.month-day .date-link{display:grid;place-items:center;width:30px;height:27px;border-radius:2px;font:600 16px/1 var(--sans);background:#f5c3d3;color:#922e49;text-decoration:none}
+.month-day .date-link.today{background:var(--red);color:#fff}
+.month-day .date-link:hover{background:var(--rose);color:white}
+.month-day.holiday .date-link{background:var(--red);color:#fff}
+.month-day .holiday-name{font-size:12px;line-height:1.16;font-weight:600;color:var(--red);align-self:stretch;text-align:left;overflow-wrap:anywhere}
+.month-day.optional .holiday-name{color:#a24b61;font-weight:500}
+.month-day .outside-num{font-size:15px;color:#b88e98}
+.month-bottom{display:grid;grid-template-columns:1fr 1fr;gap:17px;height:182px;flex:none}
+.month-bottom .box{gap:5px;padding:11px 13px}
+.month-bottom .box:first-child{background:#f8d6e1}
+.month-bottom .box:last-child{background:#fff8fa}
+.month-bottom .box h2{font:400 32px/1 var(--script);color:var(--red)}
+.month-bottom .checklist{gap:1px}
+.month-bottom .check-row{min-height:16px}
+.month-bottom .check-mark{width:13px;height:13px}
+.month-legend{font-size:11px;color:#a2475c;display:flex;gap:12px;justify-content:space-between;line-height:1.1}
+.sheet.weekly-page{padding:35px 32px 35px;gap:17px;background-color:#fff8f7;background-image:linear-gradient(90deg,#dc4f7c16 50%,transparent 50%),linear-gradient(#dc4f7c16 50%,transparent 50%);background-size:40px 40px}
+.week-header{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;flex:none}
+.week-header h1{font:400 68px/.92 var(--script);color:var(--red)}
+.week-header p{font:italic 25px/1.1 var(--serif);color:#a34056}
+.week-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,minmax(0,1fr));gap:15px 17px;flex:1;min-height:0}
+.week-box{display:flex;flex-direction:column;min-height:0;gap:6px;border:1.5px solid #d5839a;border-radius:12px;background:#fffaf8;padding:12px 15px}
+.week-box h2{display:flex;justify-content:space-between;align-items:center;gap:5px;font:italic 26px/1.05 var(--serif);color:var(--red);padding:3px 9px;background:#f8dce5;border-radius:6px}
+.week-box h2 span{font:500 15px/1 var(--sans);font-variant-numeric:tabular-nums}
+.week-box .checklist{gap:0}
+.week-box .check-row{min-height:12px;border-color:#e9c4cd}
+.week-box .check-mark{width:13px;height:13px;border-radius:2px}
+.week-box .check-row:nth-child(4n+1){background:transparent}
+.week-box.inactive{background:#f8edf0;border-color:#e6c2cc;opacity:.66}
+.week-box.inactive h2{background:#f2e5e9;color:#95616f}
+.week-box .holiday-name{font-size:11px;line-height:1.1;color:var(--red);font-weight:600}
+.week-box .lined{background:repeating-linear-gradient(to bottom,transparent 0,transparent 24px,#e9c8d1 24px,#e9c8d1 25px)}
 </style>
 </head>
 <body>
@@ -184,15 +239,32 @@ dialog .primary{background:var(--red)}
 'use strict';
 const $=id=>document.getElementById(id), YEAR=2027,W=720,H=1000;
 const MONTHS=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-const DAYS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const DAYS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+const WEEKDAYS=['Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado','Domingo'];
 const fullDate=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-const pad=n=>String(n).padStart(2,'0'),dayID=(m,d)=>`dia-${YEAR}-${pad(m+1)}-${pad(d)}`,monthID=m=>`mes-${pad(m+1)}`;
+const pad=n=>String(n).padStart(2,'0'),monthID=m=>`mes-${pad(m+1)}`,dayID=(m,d)=>`dia-${YEAR}-${pad(m+1)}-${pad(d)}`,weekID=(m,w)=>`semana-${pad(m+1)}-${w+1}`;
 const daysIn=m=>new Date(YEAR,m+1,0).getDate();
+const monthOffset=m=>(new Date(YEAR,m,1).getDay()+6)%7;
+const weeksIn=m=>Math.ceil((daysIn(m)+monthOffset(m))/7);
+const weekForDay=(m,d)=>weekID(m,Math.floor((d+monthOffset(m)-1)/7));
+const dateKey=(m,d)=>pad(m+1)+'-'+pad(d);
+// Feriados nacionais, estaduais e municipais em São Paulo: Decreto 65.814/26.
+// Carnaval e Cinzas assinalados separadamente como pontos facultativos.
+const holidays={
+ '01-01':['Ano-Novo',false], '01-25':['Aniversário de SP',false],
+ '02-08':['Carnaval',true], '02-09':['Carnaval',true], '02-10':['Quarta de Cinzas',true],
+ '03-26':['Paixão de Cristo',false], '04-21':['Tiradentes',false],
+ '05-01':['Dia do Trabalho',false], '05-27':['Corpus Christi',false],
+ '07-09':['Data Magna de SP',false], '09-07':['Independência',false],
+ '10-12':['N. Sra. Aparecida',false], '11-02':['Finados',false],
+ '11-15':['Proclamação da República',false], '11-20':['Consciência Negra',false],
+ '12-25':['Natal',false]
+};
 const pages=[],add=(id,title,type,extra={})=>pages.push({id,title,type,...extra});
 add('capa','Capa','cover');add('menu','Menu','index');add('calendario-1','Calendário · Janeiro a junho','calendar',{start:0});add('calendario-2','Calendário · Julho a dezembro','calendar',{start:6});
-for(let q=0;q<4;q++)add('anual-'+(q+1),'Planejamento anual · '+(q+1)+'º trimestre','quarter',{q});
-add('neste-ano','Neste ano eu preciso','intentions');add('desejos','Lista de desejos','wish');add('anotacoes','Anotações','notes');add('leituras','Leituras','log',{cols:['Livro','Lido','Praticado','Avaliação']});add('filmes','Filmes','log',{cols:['Filme','Avaliação']});add('series','Séries','log',{cols:['Série','Temporadas','Avaliação']});add('humor','Controle de humor','mood');
-for(let m=0;m<12;m++){add(monthID(m)+'-capa',MONTHS[m]+' · abertura','divider',{m});add(monthID(m),MONTHS[m],'monthly',{m});for(let d=1;d<=daysIn(m);d++)add(dayID(m,d),fullDate.format(new Date(YEAR,m,d)),'daily',{m,d});}
+add('neste-ano','Neste ano eu preciso','intentions');add('desejos','Lista de desejos','wish');add('anotacoes','Anotações','notes');add('leituras','Leituras','log',{cols:['Livro','Lido','Praticado','Avaliação']});add('filmes','Filmes','log',{cols:['Filme','Avaliação']});add('series','Séries','log',{cols:['Série','Temporadas','Avaliação']});
+add('anual','Planejamento anual','annual');
+for(let m=0;m<12;m++){add(monthID(m),MONTHS[m],'monthly',{m});for(let w=0;w<weeksIn(m);w++)add(weekID(m,w),MONTHS[m]+' · Semana '+(w+1),'weekly',{m,w});}
 const byId=new Map(pages.map((p,i)=>[p.id,i])),notes=new Map(),cover={title:'Planner 2027',owner:'',color:'#f8dce5',photo:null};let index=0,active=null,penSeen=false,canvas=null,ctx=null;
 const sheet=$('sheet'),stage=$('stage'),frame=$('frame');
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -201,35 +273,53 @@ const header=(title,kicker='')=>`<header class="page-header">${kicker?'<p class=
 const box=(title,body='',classes='')=>`<section class="box ${classes}"><h2>${title}</h2>${body}</section>`;
 const checkRows=n=>'<div class="checklist">'+Array.from({length:n},()=>'<div class="check-row"><span class="check-mark"></span></div>').join('')+'</div>';
 function mini(m){
- const start=new Date(YEAR,m,1).getDay(),today=new Date(),cells=DAYS.map(d=>'<span class="weekday">'+d+'</span>');
- for(let i=0;i<42;i++){const d=i-start+1;if(d<1||d>daysIn(m)){cells.push('<span></span>');continue;}const id=dayID(m,d),classes=[today.getFullYear()===YEAR&&today.getMonth()===m&&today.getDate()===d?'current':'',notes.get(id)?.length?'inked':''].join(' ');cells.push(link(id,d,`class="${classes}" aria-label="${fullDate.format(new Date(YEAR,m,d))}"`));}
+ const start=monthOffset(m),today=new Date(),cells=DAYS.map(d=>'<span class="weekday">'+d+'</span>');
+ for(let i=0;i<42;i++){const d=i-start+1;if(d<1||d>daysIn(m)){cells.push('<span></span>');continue;}const current=today.getFullYear()===YEAR&&today.getMonth()===m&&today.getDate()===d;cells.push(link(weekForDay(m,d),d,`class="${current?'current':''}" aria-label="${fullDate.format(new Date(YEAR,m,d))}"`));}
  return `<section class="mini-month">${link(monthID(m),MONTHS[m],'class="mini-title"')}<div class="mini-grid">${cells.join('')}</div></section>`;
+}
+function monthlyPage(m){
+ const tabs=MONTHS.map((name,i)=>link(monthID(i),name.slice(0,3),i===m?'class="active" aria-current="page"':'')).join('');
+ const cells=[],today=new Date();
+ for(let i=0;i<weeksIn(m)*7;i++){
+  const d=i-monthOffset(m)+1,weekend=i%7>=5?' weekend':'';
+  if(d<1||d>daysIn(m)){const outside=new Date(YEAR,m,d);cells.push(`<div class="month-day outside${weekend}"><span class="outside-num">${outside.getDate()}</span></div>`);continue;}
+  const holiday=holidays[dateKey(m,d)],current=today.getFullYear()===YEAR&&today.getMonth()===m&&today.getDate()===d;
+  cells.push(`<div class="month-day${weekend}${holiday?(holiday[1]?' optional':' holiday'):''}">${link(weekForDay(m,d),pad(d),`class="date-link${current?' today':''}" aria-label="${fullDate.format(new Date(YEAR,m,d))}, abrir semana"`)}${holiday?`<span class="holiday-name">${holiday[0]}${holiday[1]?'*':''}</span>`:''}</div>`);
+ }
+ return `<div class="month-heading"><div><h1>${MONTHS[m]}</h1><p class="script-sub">Planejamento mensal</p></div><nav class="month-tabs" aria-label="Meses">${tabs}</nav></div><div class="month-weekdays">${DAYS.map(d=>'<span>'+d+'</span>').join('')}</div><div class="month-matrix" style="--month-rows:${weeksIn(m)}">${cells.join('')}</div><div class="month-bottom">${box('Anotações')}${box('A fazer',checkRows(5))}</div><div class="month-legend"><span>Feriados nacionais e de São Paulo (capital)</span><span>* Ponto facultativo</span></div>`;
+}
+function weeklyPage(m,w){
+ const first=w*7-monthOffset(m)+1,start=Math.max(1,first),end=Math.min(daysIn(m),first+6),cells=[];
+ for(let i=0;i<7;i++){
+  const d=first+i,valid=d>=1&&d<=daysIn(m),date=new Date(YEAR,m,d),holiday=valid?holidays[dateKey(m,d)]:null;
+  cells.push(`<section class="week-box${valid?'':' inactive'}"><h2>${WEEKDAYS[i]}<span>${pad(date.getDate())}/${pad(date.getMonth()+1)}</span></h2>${valid?(holiday?`<span class="holiday-name">${holiday[0]}${holiday[1]?' · facultativo':''}</span>`:'')+checkRows(5):''}</section>`);
+ }
+ cells.push('<section class="week-box"><h2>Anotações</h2><div class="lined"></div></section>');
+ return `<header class="week-header"><h1>Planejamento semanal</h1><p>${pad(start)}–${pad(end)} de ${link(monthID(m),MONTHS[m])} · ${YEAR}</p></header><div class="week-grid">${cells.join('')}</div>`;
 }
 function indexItem(id,label){return link(id,escapeHTML(label)+'<small>'+ (byId.get(id)+1) +'</small>');}
 function renderHTML(p){
  switch(p.type){
  case 'cover':return `<div class="cover-border"></div><div class="cover-inner"><span class="cover-mark" aria-hidden="true">✿</span><h1>${escapeHTML(cover.title).replace(/\s+(2027)$/,'<span class="cover-year">$1</span>')}</h1><p class="cover-owner">${escapeHTML(cover.owner)}</p>${link('menu','Abrir planner','class="cover-open"')}</div>`;
- case 'index':return header('Menu','Planner 2027')+`<div class="page-body"><section class="index-group"><h2>O ano</h2><div class="index-links">${indexItem('calendario-1','Janeiro – Junho')}${indexItem('calendario-2','Julho – Dezembro')}${[1,2,3,4].map(q=>indexItem('anual-'+q,'Planejamento · '+q+'º tri.')).join('')}</div></section><section class="index-group"><h2>Meu caderno</h2><div class="index-links">${['neste-ano','desejos','anotacoes','leituras','filmes','series','humor'].map(id=>indexItem(id,pages[byId.get(id)].title)).join('')}</div></section><section class="index-group"><h2>Os meses</h2><div class="month-links">${MONTHS.map((m,i)=>link(monthID(i)+'-capa',m)).join('')}</div></section></div>`;
+ case 'index':return header('Menu','Planner 2027')+`<div class="page-body"><section class="index-group"><h2>O ano</h2><div class="index-links">${indexItem('calendario-1','Janeiro – Junho')}${indexItem('calendario-2','Julho – Dezembro')}${indexItem('anual','Planejamento anual')}</div></section><section class="index-group"><h2>Meu caderno</h2><div class="index-links">${['neste-ano','desejos','anotacoes','leituras','filmes','series'].map(id=>indexItem(id,pages[byId.get(id)].title)).join('')}</div></section><section class="index-group"><h2>Os meses</h2><div class="month-links">${MONTHS.map((m,i)=>link(monthID(i),m)).join('')}</div></section></div>`;
  case 'calendar':return header('Calendário 2027',p.start===0?'Janeiro a junho':'Julho a dezembro')+`<div class="six-months">${Array.from({length:6},(_,i)=>mini(i+p.start)).join('')}</div>`;
- case 'quarter':return header('Planejamento anual',(p.q+1)+'º trimestre')+`<div class="page-body"><div class="quarter-grid">${MONTHS.slice(p.q*3,p.q*3+3).map((m,i)=>box(link(monthID(p.q*3+i),m))).join('')}</div>${box('Anotações','','short-box')}</div>`;
+ case 'annual':return `<header class="page-header annual-header"><p class="kicker">Planejamento</p><h1>ANUAL</h1></header><div class="annual-grid">${MONTHS.map((name,m)=>`<section class="annual-cell"><h2>${link(monthID(m),name)}</h2></section>`).join('')}</div>`;
  case 'intentions':return header('Neste ano eu preciso')+`<div class="page-body"><div class="two-col intention-top">${box('Valorizar',checkRows(10))}${box('Desapegar',checkRows(10))}</div>${box('Começar','<div class="two-col">'+checkRows(6)+checkRows(6)+'</div>','intention-bottom')}</div>`;
  case 'wish':return header('Lista de desejos')+`<div class="page-body"><div class="two-col">${box('Quero',checkRows(18))}${box('Preciso',checkRows(18))}</div></div>`;
  case 'notes':return header('Anotações')+'<div class="page-body"><div class="lined"></div></div>';
  case 'log':return header(p.title)+`<div class="page-body"><table class="log-table"><thead><tr>${p.cols.map(c=>'<th>'+c+'</th>').join('')}</tr></thead><tbody>${Array.from({length:23},()=>'<tr>'+p.cols.map(()=>'<td></td>').join('')+'</tr>').join('')}</tbody></table></div>`;
- case 'mood':return header('Controle de humor','2027')+`<div class="page-body"><div class="mood-key">${['Feliz','Tranquila','Cansada','Triste','Ansiosa'].map(t=>'<span><i></i>'+t+'</span>').join('')}</div><table class="mood-table"><thead><tr><th>Dia</th>${MONTHS.map(m=>'<th>'+m.slice(0,3)+'</th>').join('')}</tr></thead><tbody>${Array.from({length:31},(_,d)=>'<tr><th>'+(d+1)+'</th>'+MONTHS.map((_,m)=>'<td'+(daysIn(m)<d+1?' style="background:#eee7dc"':'')+'></td>').join('')+'</tr>').join('')}</tbody></table></div>`;
- case 'divider':return `<div class="divider-card"><h1>${MONTHS[p.m]}</h1><p>2027</p>${link(monthID(p.m),'Abrir mês','class="cover-open"')}</div>`;
- case 'monthly':return `<div class="month-overview"><div>${header(MONTHS[p.m],'Meu mês · 2027')}</div>${mini(p.m)}</div><div class="page-body">${box('Frase do mês / Inspiração','','month-quote')}<div class="two-col">${box('Prioridades do mês',checkRows(13),'priority-box')}${box('Planejamento')}</div></div>`;
- case 'daily':return `<header class="page-header"><div class="day-head"><span class="day-title">${pad(p.d)}</span><div class="day-meta">${link(monthID(p.m),MONTHS[p.m])}<span>${new Intl.DateTimeFormat('pt-BR',{weekday:'long'}).format(new Date(YEAR,p.m,p.d))} · 2027</span></div></div><div class="rule"></div></header><div class="page-body"><div class="lined"></div></div>`;
+ case 'monthly':return monthlyPage(p.m);
+ case 'weekly':return weeklyPage(p.m,p.w);
  }
 }
-function isWritable(p){return ['quarter','intentions','wish','notes','log','mood','monthly','daily'].includes(p.type)}
+function isWritable(p){return ['annual','intentions','wish','notes','log','monthly','weekly'].includes(p.type)}
 function fit(){
  const style=getComputedStyle(stage),w=stage.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),h=stage.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
  const scale=Math.max(.01,Math.min(w/W,h/H));frame.style.width=W*scale+'px';frame.style.height=H*scale+'px';sheet.style.transform='scale('+scale+')';
  if(canvas){const ratio=Math.max(1,Math.min(3,(window.devicePixelRatio||1)*scale));const cw=Math.round(W*ratio),ch=Math.round(H*ratio);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;ctx.setTransform(cw/W,0,0,ch/H,0,0);redraw();}}
 }
 function render(){
- active=null;const p=pages[index];sheet.className='sheet'+(isWritable(p)?' writable':'')+(p.type==='cover'?' cover':p.type==='divider'?' month-divider':'');
+ active=null;const p=pages[index];sheet.className='sheet'+(isWritable(p)?' writable':'')+(p.type==='cover'?' cover':['annual','monthly','weekly'].includes(p.type)?' '+p.type+'-page':'');
  sheet.setAttribute('aria-label',p.title);sheet.style.background='';sheet.innerHTML=renderHTML(p);
  if(p.type==='cover'){sheet.style.background=cover.color;if(cover.photo){const img=document.createElement('img');img.src=cover.photo;img.alt='';img.className='cover-photo';sheet.prepend(img);sheet.classList.add('has-photo');}}
  canvas=null;ctx=null;
@@ -241,7 +331,7 @@ function go(i){
  if(i<0||i>=pages.length||i===index)return;
  location.hash=pages[i].id;
 }
-function route(){const id=location.hash.slice(1);index=byId.get(id)??0;render();}
+function route(){let id=location.hash.slice(1);const old=id.match(/^dia-2027-(\d{2})-(\d{2})$/);if(old){const m=Number(old[1])-1,d=Number(old[2]);if(m>=0&&m<12&&d>=1&&d<=daysIn(m))id=weekForDay(m,d);}if(/^anual-[1-4]$/.test(id))id='anual';if(/^mes-\d{2}-capa$/.test(id))id=id.replace('-capa','');index=byId.get(id)??0;render();}
 window.addEventListener('hashchange',route);
 $('home').onclick=()=>go(0);$('menu').onclick=()=>go(1);$('prev').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1);
 document.addEventListener('keydown',e=>{if($('coverDialog').open||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft')go(index-1);if(e.key==='ArrowRight')go(index+1);});
