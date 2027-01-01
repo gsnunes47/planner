@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>Planner 2027</title>
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&amp;family=Pinyon+Script&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&amp;display=swap">
 <style>
 :root{--rose:#dc4f7c;--red:#c42b34;--vanilla:#fce9ab;--orange:#fc8a2d;--olive:#9e9820;--paper:#fffdf6;--ink:#50302d;--line:#e4d8c8;--serif:"Bodoni MT",Didot,"Times New Roman",Georgia,serif;--sans:system-ui,sans-serif;color:var(--ink);background:#ebdfc9;font-family:var(--sans)}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}button,input,select{font:inherit}button,a,input{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--olive);outline-offset:3px}[hidden]{display:none!important}
@@ -258,28 +258,32 @@ dialog .primary{background:var(--red)}
 .month-day.holiday .date-link,.mini-grid a.holiday{background:var(--olive);color:#282708!important}
 .month-day.holiday .holiday-name,.week-box.holiday .holiday-name{color:#625d0e}
 .week-box.holiday h2{background:#9e982038;color:#625d0e}
-/* Virada física de folha: a folha anterior gira sobre a próxima. */
-.turn-layer{position:absolute;inset:0;z-index:12;pointer-events:none;perspective:var(--turn-perspective,1350px);perspective-origin:50% 50%}
-.turn-next{--turn-angle:-180deg;--fold-direction:to right}
-.turn-prev{--turn-angle:180deg;--fold-direction:to left}
-.turn-cast{position:absolute;inset:0;background:linear-gradient(var(--fold-direction),#56263350,transparent 72%);animation:turn-cast .66s ease-in-out both}
-.turn-leaf{position:absolute;inset:0;transform-style:preserve-3d;animation:turn-leaf .66s cubic-bezier(.35,.04,.24,1) both}
-.turn-next .turn-leaf{transform-origin:left center}
-.turn-prev .turn-leaf{transform-origin:right center}
-.turn-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 4px 20px #59273533}
-.turn-front{background:var(--paper);transform:translateZ(.2px)}
+/* Papel flexível: uma malha de tiras que se enrola e desenrola. */
+.turn-layer{position:absolute;inset:0;z-index:12;pointer-events:none;perspective:var(--turn-perspective,1500px);perspective-origin:50% 50%;transform-style:preserve-3d}
+.turn-cast{position:absolute;inset:0;z-index:0;opacity:0}
+.turn-strip{position:absolute;top:0;bottom:0;transform-style:preserve-3d;will-change:transform}
+.turn-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.turn-front{background:var(--paper);transform:translateZ(.15px)}
 .turn-front .sheet{box-shadow:none;pointer-events:none}
 .turn-ink{position:absolute;inset:0;width:720px;height:1000px;pointer-events:none;z-index:4}
-.turn-shade{position:absolute;inset:0;z-index:8;background:linear-gradient(var(--fold-direction),#54233166,transparent 36%,#fff7 76%,#6d3a4e18);animation:turn-shade .66s ease both}
-.turn-back{transform:rotateY(180deg);background:linear-gradient(var(--fold-direction),#e8c6cd 0%,#fff9f5 20%,#fffaf8 76%,#f2dce0 100%);border:1px solid #ead5d9}
-@keyframes turn-leaf{0%{transform:rotateY(0deg)}100%{transform:rotateY(var(--turn-angle))}}
-@keyframes turn-shade{0%{opacity:0}42%{opacity:.8}100%{opacity:.22}}
-@keyframes turn-cast{0%,100%{opacity:0}30%{opacity:.85}75%{opacity:.35}}
+.turn-shade{position:absolute;inset:0;z-index:8;pointer-events:none;background:#6a3949;opacity:0}
+.turn-back{background:#fff9f5;transform:rotateY(180deg) translateZ(.15px)}
+.turn-back .turn-shade{background:#88606c}
+.toolbar .sound-toggle{min-width:34px;font-size:17px;line-height:1;padding:5px}
+.toolbar .sound-toggle[aria-pressed="false"]{opacity:.55}
+@media(max-width:420px){.toolbar .sound-toggle{min-width:27px;padding:3px;font-size:14px}.toolbar .pen-toggle{min-width:30px}.toolbar #undo{font-size:11px;padding:3px;min-width:32px}.toolbar #customize{font-size:11px;padding:3px}}
 /* Capa limpa, com foto inteira e sem moldura. */
 .sheet.cover{padding:0;box-shadow:none}
 .cover-inner,.cover.has-photo .cover-inner{background:transparent;padding:0;border-radius:0}
 .cover-photo{opacity:1}
 .cover-open,.cover-open:hover{background:transparent;border:0;padding:11px 30px}
+/* Fontes do caderno: Aniyah local quando disponível, Allura como alternativa aberta. */
+@font-face{font-family:"Aniyah local";src:local("Aniyah"),local("Aniyah Script"),local("Aniyah Personal Use Only");font-display:swap}
+:root{--script:"Aniyah local","Allura",cursive;--sans:"Source Serif 4","Source Serif Pro",Georgia,serif}
+.cover h1{font-family:var(--script);font-size:115px;text-transform:none;letter-spacing:0;line-height:1}
+.cover-year{font-family:var(--script);font-size:110px;font-style:normal;letter-spacing:0}
+.cover-owner{font-family:var(--sans);font-size:25px}
+.page-header h1,.annual-header h1,.month-heading h1,.week-header h1{line-height:1.05}
 </style>
 </head>
 <body>
@@ -287,7 +291,7 @@ dialog .primary{background:var(--red)}
 <header class="toolbar" aria-label="Navegação do caderno">
  <div class="toolbar-group"><button id="home" aria-label="Ir para a capa" title="Capa">Capa</button><button id="menu" aria-label="Abrir menu">Menu</button></div>
  <div class="toolbar-group"><button id="prev" class="nav-arrow" aria-label="Página anterior">‹</button><span id="counter" class="page-count" aria-live="polite"></span><button id="next" class="nav-arrow" aria-label="Próxima página">›</button></div>
- <div class="toolbar-group"><button id="customize" aria-label="Personalizar capa">Editar capa</button><button id="pen" class="pen-toggle" aria-label="Ativar caneta" aria-pressed="false" title="Caneta">✎</button><button id="undo" hidden aria-label="Desfazer último traço">Desfazer</button></div>
+ <div class="toolbar-group"><button id="customize" aria-label="Personalizar capa">Editar capa</button><button id="sound" class="sound-toggle" aria-label="Desativar som de página" aria-pressed="true" title="Som de página">🔊</button><button id="pen" class="pen-toggle" aria-label="Ativar caneta" aria-pressed="false" title="Caneta">✎</button><button id="undo" hidden aria-label="Desfazer último traço">Desfazer</button></div>
 </header>
 <main id="stage" aria-label="Caderno"><div id="frame"><article id="sheet" class="sheet" aria-label="Página"></article></div></main>
 </div>
@@ -296,7 +300,7 @@ dialog .primary{background:var(--red)}
 <label>Título<input id="coverTitle" maxlength="26" value="Planner 2027" required></label>
 <label>Nome (opcional)<input id="coverOwner" maxlength="40" placeholder="Seu nome"></label>
 <label>Cor da capa<input type="color" id="coverColor" value="#f8dce5"></label>
-<label>Imagem da capa (opcional)<input type="file" id="coverFile" accept="image/*"></label>
+<label>Imagem da capa (opcional)<input type="file" id="coverFile" accept="image/*"></label><label>Fonte Aniyah (arquivo local, opcional)<input type="file" id="titleFontFile" accept=".ttf,.otf,.woff,.woff2"></label>
 <div class="dialog-actions"><button type="button" id="removePhoto">Remover imagem</button><button type="button" id="cancel">Cancelar</button><button class="primary" type="submit">Aplicar</button></div>
 </form></dialog>
 <script>
@@ -330,7 +334,7 @@ add('neste-ano','Neste ano eu preciso','intentions');add('desejos','Lista de des
 add('anual','Planejamento anual','annual');
 for(let m=0;m<12;m++){add(monthID(m),MONTHS[m],'monthly',{m});for(let w=0;w<weeksIn(m);w++)add(weekID(m,w),MONTHS[m]+' · Semana '+(w+1),'weekly',{m,w});}
 add('carta-2028-1','Carta para 2028','letter');add('carta-2028-2','Carta para 2028','letter');
-const byId=new Map(pages.map((p,i)=>[p.id,i])),notes=new Map(),cover={title:'Planner 2027',owner:'',color:'#f8dce5',photo:null};let index=0,active=null,writeMode=false,canvas=null,ctx=null,swipe=null,suppressClickUntil=0,turnDirection=0,turnLayer=null;
+const byId=new Map(pages.map((p,i)=>[p.id,i])),notes=new Map(),cover={title:'Planner 2027',owner:'',color:'#f8dce5',photo:null};let index=0,active=null,writeMode=false,canvas=null,ctx=null,swipe=null,suppressClickUntil=0,turnDirection=0,turnLayer=null,turnFrame=0,soundEnabled=true,audioContext=null,paperBuffer=null,titleFont=null;
 const sheet=$('sheet'),stage=$('stage'),frame=$('frame');
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=(id,label,extra='')=>`<a href="#${id}" ${extra}>${label}</a>`;
@@ -384,29 +388,92 @@ function fit(){
  const scale=Math.max(.01,Math.min(w/W,h/H));frame.style.width=W*scale+'px';frame.style.height=H*scale+'px';sheet.style.transform='scale('+scale+')';
  if(canvas){const ratio=Math.max(1,Math.min(3,(window.devicePixelRatio||1)*scale));const cw=Math.round(W*ratio),ch=Math.round(H*ratio);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;ctx.setTransform(cw/W,0,0,ch/H,0,0);redraw();}}
 }
-function clearPageTurn(){if(turnLayer){turnLayer.remove();turnLayer=null;}}
+function clearPageTurn(){if(turnFrame){cancelAnimationFrame(turnFrame);turnFrame=0;}if(turnLayer){turnLayer.remove();turnLayer=null;}}
 function capturePage(){
  if(!sheet.firstElementChild)return null;
  const snapshot=sheet.cloneNode(true);snapshot.removeAttribute('id');snapshot.classList.remove('writing');
  snapshot.setAttribute('aria-hidden','true');snapshot.inert=true;
  snapshot.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
  const copiedCanvas=snapshot.querySelector('canvas');
- if(canvas&&copiedCanvas){copiedCanvas.classList.add('turn-ink');copiedCanvas.width=canvas.width;copiedCanvas.height=canvas.height;copiedCanvas.getContext('2d').drawImage(canvas,0,0);}
+ if(canvas&&copiedCanvas){
+   const ink=document.createElement('img');ink.className='turn-ink';ink.alt='';
+   ink.src=canvas.toDataURL('image/png');copiedCanvas.replaceWith(ink);
+ }
  return snapshot;
 }
+// A curva preserva o comprimento da folha: trecho plano, arco e verso estendido.
+function curlPoint(x,crease,radius){
+ const s=x-crease;if(s<=0)return{x,z:0};
+ const angle=Math.min(Math.PI,s/radius);
+ return{x:crease+radius*Math.sin(angle)-Math.max(0,s-Math.PI*radius),z:radius*(1-Math.cos(angle))};
+}
 function animatePageTurn(snapshot,direction){
- const layer=document.createElement('div');layer.className='turn-layer '+(direction>0?'turn-next':'turn-prev');
+ const width=frame.clientWidth,height=frame.clientHeight;
+ if(!width||!height)return;
+ const n=24,step=width/n,duration=720;
+ const layer=document.createElement('div');layer.className='turn-layer';
  layer.setAttribute('aria-hidden','true');layer.inert=true;
- layer.style.setProperty('--turn-perspective',Math.max(420,frame.clientWidth*2.2)+'px');
- const cast=document.createElement('div');cast.className='turn-cast';
- const leaf=document.createElement('div');leaf.className='turn-leaf';
- const front=document.createElement('div');front.className='turn-face turn-front';
- const back=document.createElement('div');back.className='turn-face turn-back';
- const shade=document.createElement('div');shade.className='turn-shade';
- front.append(snapshot,shade);leaf.append(front,back);layer.append(cast,leaf);
+ layer.style.setProperty('--turn-perspective',Math.max(520,width*2.7)+'px');
+ const cast=document.createElement('div');cast.className='turn-cast';layer.append(cast);
+ const strips=[];
+ for(let i=0;i<n;i++){
+   const strip=document.createElement('div');strip.className='turn-strip';
+   strip.style.width=(step+.65)+'px';
+   const offset=i*step,sourceX=direction>0?offset:width-offset-step;
+   strip.style[direction>0?'left':'right']=offset+'px';
+   strip.style.transformOrigin=direction>0?'left center':'right center';
+   const front=document.createElement('div');front.className='turn-face turn-front';
+   const back=document.createElement('div');back.className='turn-face turn-back';
+   const shade=document.createElement('div');shade.className='turn-shade';
+   const backShade=document.createElement('div');backShade.className='turn-shade';
+   const cut=snapshot.cloneNode(true);cut.style.left=-sourceX+'px';
+   front.append(cut,shade);back.append(backShade);strip.append(front,back);layer.append(strip);
+   strips.push({strip,shade,backShade});
+ }
  turnLayer=layer;frame.append(layer);
- const finish=()=>{if(turnLayer===layer)clearPageTurn();};
- leaf.addEventListener('animationend',e=>{if(e.target===leaf)finish();});setTimeout(finish,850);
+ const start=performance.now();
+ function draw(now){
+   if(turnLayer!==layer)return;
+   const t=Math.min(1,(now-start)/duration),p=t*t*(3-2*t);
+   const crease=width*(1-p),radius=width*(.045+.13*Math.sin(Math.PI*p));
+   const shadowX=direction>0?crease:width-crease;
+   cast.style.background='linear-gradient('+(direction>0?'to right':'to left')+',transparent 0%,#63314345 25%,transparent 100%)';
+   cast.style.width=Math.max(1,width*.24)+'px';cast.style.left=Math.max(0,shadowX-width*.12)+'px';
+   cast.style.opacity=String(Math.sin(Math.PI*p)*.83);
+   for(let i=0;i<n;i++){
+     const x=i*step,A=curlPoint(x,crease,radius),B=curlPoint(x+step,crease,radius);
+     const dx=B.x-A.x,dz=B.z-A.z,angle=Math.atan2(dz,dx),scale=Math.hypot(dx,dz)/step;
+     const {strip,shade,backShade}=strips[i];
+     strip.style.transform='translate3d('+((A.x-x)*direction)+'px,0,'+A.z+'px) rotateY('+(-angle*direction)+'rad) scaleX('+scale+')';
+     const light=Math.sin(angle);
+     shade.style.opacity=String(Math.max(0,light)*.17);
+     backShade.style.opacity=String(.03+Math.max(0,light)*.28);
+   }
+   if(t<1)turnFrame=requestAnimationFrame(draw);else clearPageTurn();
+ }
+ turnFrame=requestAnimationFrame(draw);
+}
+// Ruído filtrado com variações curtas, simulando o atrito de uma folha de papel.
+function playPageSound(){
+ if(!soundEnabled)return;
+ try{
+   const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+   audioContext ||= new Audio();
+   if(!paperBuffer){
+     const sr=audioContext.sampleRate,length=Math.floor(sr*.57);paperBuffer=audioContext.createBuffer(1,length,sr);
+     const data=paperBuffer.getChannelData(0);let slow=0,fast=0,grit=0;
+     for(let i=0;i<length;i++){
+       const t=i/sr,u=i/length,n=Math.random()*2-1;
+       slow+=.055*(n-slow);fast+=.48*(n-fast);grit+=.016*(Math.abs(n)-grit);
+       const env=Math.pow(Math.sin(Math.PI*u),1.55);
+       const flutter=.5+.5*Math.pow(Math.sin(2*Math.PI*(16*t+9*t*t)),2);
+       const flick=.65*Math.exp(-Math.pow((t-.13)/.032,2))+.45*Math.exp(-Math.pow((t-.37)/.045,2));
+       data[i]=(fast-slow)*env*(.28*flutter+flick*.38)*(1+grit*.25);
+     }
+   }
+   const play=()=>{if(!soundEnabled)return;const source=audioContext.createBufferSource(),gain=audioContext.createGain();source.buffer=paperBuffer;source.playbackRate.value=.94+Math.random()*.12;gain.gain.value=.42;source.connect(gain).connect(audioContext.destination);source.start();};
+   if(audioContext.state==='suspended')audioContext.resume().then(play).catch(()=>{});else play();
+ }catch{}
 }
 function render(){
  const direction=turnDirection;turnDirection=0;clearPageTurn();
@@ -422,17 +489,18 @@ function render(){
 }
 function go(i,animate=false){
  if(i<0||i>=pages.length||i===index)return;
- turnDirection=animate?Math.sign(i-index):0;location.hash=pages[i].id;
+ turnDirection=animate?Math.sign(i-index):0;if(animate)playPageSound();location.hash=pages[i].id;
 }
 function route(){let id=location.hash.slice(1);const old=id.match(/^dia-2027-(\d{2})-(\d{2})$/);if(old){const m=Number(old[1])-1,d=Number(old[2]);if(m>=0&&m<12&&d>=1&&d<=daysIn(m))id=weekForDay(m,d);}if(/^anual-[1-4]$/.test(id))id='anual';if(/^mes-\d{2}-capa$/.test(id))id=id.replace('-capa','');index=byId.get(id)??0;render();}
 window.addEventListener('hashchange',route);
+$('sound').onclick=()=>{soundEnabled=!soundEnabled;$('sound').textContent=soundEnabled?'🔊':'🔇';$('sound').setAttribute('aria-pressed',String(soundEnabled));$('sound').setAttribute('aria-label',soundEnabled?'Desativar som de página':'Ativar som de página');};
 $('home').onclick=()=>go(0);$('menu').onclick=()=>go(1);$('prev').onclick=()=>go(index-1,true);$('next').onclick=()=>go(index+1,true);
 document.addEventListener('keydown',e=>{if($('coverDialog').open||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft')go(index-1,true);if(e.key==='ArrowRight')go(index+1,true);});
 new ResizeObserver(fit).observe(stage);
-$('customize').onclick=()=>{$('coverTitle').value=cover.title;$('coverOwner').value=cover.owner;$('coverColor').value=cover.color;$('coverFile').value='';$('coverDialog').showModal();};
+$('customize').onclick=()=>{$('coverTitle').value=cover.title;$('coverOwner').value=cover.owner;$('coverColor').value=cover.color;$('coverFile').value='';$('titleFontFile').value='';$('coverDialog').showModal();};
 $('cancel').onclick=()=>$('coverDialog').close();
 $('removePhoto').onclick=()=>{if(cover.photo)URL.revokeObjectURL(cover.photo);cover.photo=null;render();$('coverFile').value='';};
-$('coverForm').onsubmit=e=>{e.preventDefault();cover.title=$('coverTitle').value.trim()||'Planner 2027';cover.owner=$('coverOwner').value.trim();cover.color=$('coverColor').value;const f=$('coverFile').files[0];if(f&&f.type.startsWith('image/')){if(cover.photo)URL.revokeObjectURL(cover.photo);cover.photo=URL.createObjectURL(f);} $('coverDialog').close();render();};
+$('coverForm').onsubmit=async e=>{e.preventDefault();const fontFile=$('titleFontFile').files[0];if(fontFile){try{const face=new FontFace('Aniyah Selecionada',await fontFile.arrayBuffer());await face.load();if(titleFont)document.fonts.delete(titleFont);titleFont=face;document.fonts.add(face);document.documentElement.style.setProperty('--script','"Aniyah Selecionada", "Aniyah local", Allura, cursive');}catch{alert('Não foi possível carregar a fonte escolhida.');return;}}cover.title=$('coverTitle').value.trim()||'Planner 2027';cover.owner=$('coverOwner').value.trim();cover.color=$('coverColor').value;const f=$('coverFile').files[0];if(f&&f.type.startsWith('image/')){if(cover.photo)URL.revokeObjectURL(cover.photo);cover.photo=URL.createObjectURL(f);} $('coverDialog').close();render();};
 function point(e){const r=sheet.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height,w:2.8};}
 function dab(p){ctx.fillStyle='#632b32';ctx.beginPath();ctx.arc(p.x,p.y,p.w/2,0,Math.PI*2);ctx.fill();}
 function seg(a,b){ctx.strokeStyle='#632b32';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=(a.w+b.w)/2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
