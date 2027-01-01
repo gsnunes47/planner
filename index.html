@@ -530,6 +530,23 @@ dialog .primary{background:var(--red)}
 .finished-observations{background:var(--tint-vanilla);border-color:var(--edge-vanilla)}
 .finished-observations .lined{background:repeating-linear-gradient(transparent 0 34px,var(--edge-vanilla) 34px 35px)}
 
+
+/* Warm cocoa typography, with the established olive rating accents. */
+:root{--brown:#70493d;--ink:var(--brown)}
+.sheet,.sheet :is(h1,h2,h3,h4,p,a,span,small,label,th,td,button,div,section){color:var(--brown)!important}
+.sheet .review-rating,.sheet .review-rating *{color:var(--olive)!important}
+.sheet .frame-deco,.sheet .frame-deco span{color:var(--red)!important}
+.sheet .mini-grid .current,.sheet .month-day .date-link.today,.sheet .month-tabs a.active{background:var(--band-rose);box-shadow:inset 0 0 0 1px var(--red)}
+.sheet .month-day.holiday .date-link,.sheet .mini-grid a.holiday{background:#e1dfaa;box-shadow:inset 0 0 0 1.5px var(--olive)}
+.sheet .month-day .date-link:hover{background:var(--band-rose)}
+.toolbar,.toolbar button,.page-count,dialog,dialog label,dialog h2{color:var(--brown)}
+.toolbar .pen-toggle[aria-pressed="true"]{color:white}
+.commission-checks{flex-direction:column;flex-wrap:nowrap;gap:3px;align-items:flex-start;justify-content:center;padding-left:4px;font-size:11px;line-height:1}
+.commission-check{gap:5px}
+.commission-check i{width:10px;height:10px;border-radius:3px}
+.commission-date{display:flex;align-items:baseline;justify-content:center;gap:3px;white-space:nowrap;font-size:15px}
+.commission-date i{display:inline-block;flex:1;min-width:0;max-width:26px;height:20px;border-bottom:1px solid #c79d87}
+
 </style>
 </head>
 <body>
@@ -639,8 +656,9 @@ const creativeHeader=(title,m)=>'<header class="page-header creative-header"><h1
 function commissionPage(m){
  const summary=[['Vagas','<span class="commission-blank"></span> / <span class="commission-blank"></span>'],['Em andamento','<span class="commission-blank wide"></span>'],['Finalizadas','<span class="commission-blank wide"></span>'],['Recebido','R$ <span class="commission-blank wide"></span>']];
  const check=labels=>'<div class="commission-checks">'+labels.map(label=>'<span class="commission-check"><i></i>'+label+'</span>').join('')+'</div>';
- const row='<tr><td></td><td></td><td></td><td></td><td></td><td>'+check(['Fila','Fazendo','Pronto'])+'</td></tr>';
- return creativeHeader('Comissões',m)+'<div class="commission-summary">'+summary.map(([name,value])=>'<section class="commission-stat"><h2>'+name+'</h2><div class="commission-value">'+value+'</div></section>').join('')+'</div><table class="commission-table"><colgroup><col style="width:19%"><col style="width:20%"><col style="width:9%"><col style="width:9%"><col style="width:16%"><col style="width:27%"></colgroup><thead><tr>'+['Cliente','Serviço','Início','Prazo','Pagamento','Status'].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+row.repeat(10)+'</tbody></table>';
+ const date='<span class="commission-date"><i></i><span>/</span><i></i></span>';
+ const row='<tr><td></td><td></td><td>'+date+'</td><td>'+date+'</td><td></td><td>'+check(['Fila','Fazendo','Pronto'])+'</td></tr>';
+ return creativeHeader('Comissões',m)+'<div class="commission-summary">'+summary.map(([name,value])=>'<section class="commission-stat"><h2>'+name+'</h2><div class="commission-value">'+value+'</div></section>').join('')+'</div><table class="commission-table"><colgroup><col style="width:17%"><col style="width:25%"><col style="width:13%"><col style="width:13%"><col style="width:14%"><col style="width:18%"></colgroup><thead><tr>'+['Cliente','Serviço','Início','Prazo','Pagamento','Status'].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+row.repeat(10)+'</tbody></table>';
 }
 function photoSlot(p,key,label,classes=''){
  const src=creativePhotos.get(p.id+':'+key);
