@@ -284,6 +284,14 @@ dialog .primary{background:var(--red)}
 .cover-year{font-family:var(--script);font-size:110px;font-style:normal;letter-spacing:0}
 .cover-owner{font-family:var(--sans);font-size:25px}
 .page-header h1,.annual-header h1,.month-heading h1,.week-header h1{line-height:1.05}
+/* Títulos centrados, sem riscos; textos secundários em Source Serif. */
+:root{--serif:var(--sans)}
+.page-header h1,.annual-header h1,.month-heading h1,.week-header h1{text-align:center}
+.month-heading{display:flex;flex-direction:column;align-items:center;gap:10px}
+.month-tabs{grid-template-columns:repeat(12,37px);gap:7px;justify-content:center}
+.month-heading h1{line-height:1}
+.cover-owner,.sheet h2,.sheet h3,.mini-title,.month-links a,.week-box h2,dialog h2{font-family:var(--sans)}
+.rule{display:none}
 </style>
 </head>
 <body>
@@ -334,11 +342,11 @@ add('neste-ano','Neste ano eu preciso','intentions');add('desejos','Lista de des
 add('anual','Planejamento anual','annual');
 for(let m=0;m<12;m++){add(monthID(m),MONTHS[m],'monthly',{m});for(let w=0;w<weeksIn(m);w++)add(weekID(m,w),MONTHS[m]+' · Semana '+(w+1),'weekly',{m,w});}
 add('carta-2028-1','Carta para 2028','letter');add('carta-2028-2','Carta para 2028','letter');
-const byId=new Map(pages.map((p,i)=>[p.id,i])),notes=new Map(),cover={title:'Planner 2027',owner:'',color:'#f8dce5',photo:null};let index=0,active=null,writeMode=false,canvas=null,ctx=null,swipe=null,suppressClickUntil=0,turnDirection=0,turnLayer=null,turnFrame=0,soundEnabled=true,audioContext=null,paperBuffer=null,titleFont=null;
+const byId=new Map(pages.map((p,i)=>[p.id,i])),notes=new Map(),cover={title:'Planner 2027',owner:'',color:'#f8dce5',photo:null};let index=0,active=null,writeMode=false,canvas=null,ctx=null,swipe=null,suppressClickUntil=0,turnDirection=0,turnCorner=1,turnLayer=null,turnFrame=0,soundEnabled=true,audioContext=null,paperBuffer=null,titleFont=null;
 const sheet=$('sheet'),stage=$('stage'),frame=$('frame');
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=(id,label,extra='')=>`<a href="#${id}" ${extra}>${label}</a>`;
-const header=title=>`<header class="page-header"><h1>${title}</h1><div class="rule"></div></header>`;
+const header=title=>`<header class="page-header"><h1>${title}</h1></header>`;
 const box=(title,body='',classes='')=>`<section class="box ${classes}"><h2>${title}</h2>${body}</section>`;
 const checkRows=n=>'<div class="checklist">'+Array.from({length:n},()=>'<div class="check-row"><span class="check-mark"></span></div>').join('')+'</div>';
 function mini(m){
@@ -358,18 +366,18 @@ function monthlyPage(m){
  return `<div class="month-heading"><div><h1>${MONTHS[m]}</h1></div><nav class="month-tabs" aria-label="Meses">${tabs}</nav></div><div class="month-weekdays">${DAYS.map(d=>'<span>'+d+'</span>').join('')}</div><div class="month-matrix" style="--month-rows:${weeksIn(m)}">${cells.join('')}</div><div class="month-bottom">${box('Anotações')}</div><div class="month-legend"><span>Feriados nacionais e de São Paulo (capital)</span><span>* Ponto facultativo</span></div>`;
 }
 function weeklyPage(m,w){
- const first=w*7-monthOffset(m)+1,start=Math.max(1,first),end=Math.min(daysIn(m),first+6),cells=[];
+ const first=w*7-monthOffset(m)+1,cells=[];
  for(let i=0;i<7;i++){
   const d=first+i,valid=d>=1&&d<=daysIn(m),date=new Date(YEAR,m,d),holiday=valid?holidays[dateKey(m,d)]:null;
   cells.push(`<section class="week-box${valid?'':' inactive'}${holiday?(holiday[1]?' optional':' holiday'):''}"><h2>${WEEKDAYS[i]}<span>${pad(date.getDate())}/${pad(date.getMonth()+1)}</span></h2>${valid?(holiday?`<span class="holiday-name">${holiday[0]}${holiday[1]?' · facultativo':''}</span>`:'')+checkRows(5):''}</section>`);
  }
  cells.push('<section class="week-box"><h2>Anotações</h2><div class="lined"></div></section>');
- return `<header class="week-header"><h1>Planejamento semanal</h1><p>${pad(start)}–${pad(end)} de ${link(monthID(m),MONTHS[m])} · ${YEAR}</p></header><div class="week-grid">${cells.join('')}</div>`;
+ return `<header class="week-header"><h1>Planejamento semanal</h1></header><div class="week-grid">${cells.join('')}</div>`;
 }
 function indexItem(id,label){return link(id,escapeHTML(label)+'<small>'+ (byId.get(id)+1) +'</small>');}
 function renderHTML(p){
  switch(p.type){
- case 'cover':return `<div class="cover-inner"><h1>${escapeHTML(cover.title).replace(/\s+(2027)$/,'<span class="cover-year">$1</span>')}</h1><p class="cover-owner">${escapeHTML(cover.owner)}</p>${link('menu','Abrir planner','class="cover-open"')}</div>`;
+ case 'cover':return `<div class="cover-inner"><h1>${escapeHTML(cover.title).replace(/\s+(2027)$/,'<span class="cover-year">$1</span>')}</h1><p class="cover-owner">${escapeHTML(cover.owner)}</p></div>`;
  case 'index':return header('Menu')+`<div class="page-body"><section class="index-group"><h2>Ano</h2><div class="index-links">${indexItem('calendario-1','Janeiro – Junho')}${indexItem('calendario-2','Julho – Dezembro')}${indexItem('anual','Planejamento anual')}</div></section><section class="index-group"><h2>Caderno</h2><div class="index-links">${['neste-ano','desejos','anotacoes','leituras','filmes','series','carta-2028-1'].map(id=>indexItem(id,pages[byId.get(id)].title)).join('')}</div></section><section class="index-group"><h2>Meses</h2><div class="month-links">${MONTHS.map((m,i)=>link(monthID(i),m)).join('')}</div></section></div>`;
  case 'calendar':return header('Calendário 2027')+`<div class="six-months">${Array.from({length:6},(_,i)=>mini(i+p.start)).join('')}</div>`;
  case 'annual':return `<header class="page-header annual-header"><h1>Planejamento anual</h1></header><div class="annual-grid">${MONTHS.map((name,m)=>`<section class="annual-cell"><h2>${link(monthID(m),name)}</h2></section>`).join('')}</div>`;
@@ -407,52 +415,61 @@ function curlPoint(x,crease,radius){
  const angle=Math.min(Math.PI,s/radius);
  return{x:crease+radius*Math.sin(angle)-Math.max(0,s-Math.PI*radius),z:radius*(1-Math.cos(angle))};
 }
-function animatePageTurn(snapshot,direction){
- const width=frame.clientWidth,height=frame.clientHeight;
- if(!width||!height)return;
- const n=28,step=width/n,overlap=1.8,duration=720;
- const layer=document.createElement('div');layer.className='turn-layer';
- layer.setAttribute('aria-hidden','true');layer.inert=true;
+// Projeta a folha em um eixo diagonal e recorta cada segmento à forma do papel.
+function clipStrip(poly,min,max){
+ const clip=(vertices,bound,keep)=>{const out=[];if(!vertices.length)return out;
+   for(let i=0;i<vertices.length;i++){const a=vertices[i],b=vertices[(i+1)%vertices.length],insideA=keep(a.x),insideB=keep(b.x);
+     if(insideA)out.push(a);
+     if(insideA!==insideB){const t=(bound-a.x)/(b.x-a.x);out.push({x:bound,y:a.y+(b.y-a.y)*t});}
+   }return out;};
+ return clip(clip(poly,min,x=>x>=min),max,x=>x<=max);
+}
+function animatePageTurn(snapshot,direction,corner=1){
+ const width=frame.clientWidth,height=frame.clientHeight;if(!width||!height)return;
+ const tilt=Math.PI/7,ux=direction*Math.cos(tilt),uy=corner*Math.sin(tilt),vx=-uy,vy=ux,alpha=Math.atan2(uy,ux);
+ const poly=[[0,0],[width,0],[width,height],[0,height]].map(([x,y])=>({x:x*ux+y*uy,y:x*vx+y*vy}));
+ const minU=Math.min(...poly.map(p=>p.x)),maxU=Math.max(...poly.map(p=>p.x));
+ const minV=Math.min(...poly.map(p=>p.y)),maxV=Math.max(...poly.map(p=>p.y));
+ const span=maxU-minU,length=maxV-minV,n=32,step=span/n,overlap=1.8,duration=740;
+ const layer=document.createElement('div');layer.className='turn-layer';layer.setAttribute('aria-hidden','true');layer.inert=true;
  layer.style.setProperty('--turn-perspective',Math.max(520,width*2.7)+'px');
  const cast=document.createElement('div');cast.className='turn-cast';layer.append(cast);
  const strips=[];
  for(let i=0;i<n;i++){
+   const offset=i*step,from=minU+offset,size=step+overlap,clipped=clipStrip(poly,from,from+size);
+   if(clipped.length<3)continue;
    const strip=document.createElement('div');strip.className='turn-strip';
-   strip.style.width=(step+overlap)+'px';
-   const offset=i*step,sourceX=direction>0?offset:width-offset-step-overlap;
-   strip.style[direction>0?'left':'right']=offset+'px';
-   strip.style.transformOrigin=direction>0?'left center':'right center';
+   Object.assign(strip.style,{left:'0',top:'0',bottom:'auto',width:size+'px',height:length+'px',transformOrigin:'0 0'});
    const front=document.createElement('div');front.className='turn-face turn-front';
    const back=document.createElement('div');back.className='turn-face turn-back';
+   const polygon=mirror=>'polygon('+clipped.map(p=>(mirror?size-(p.x-from):p.x-from)+'px '+(p.y-minV)+'px').join(',')+')';
+   front.style.clipPath=polygon(false);back.style.clipPath=polygon(true);
    const shade=document.createElement('div');shade.className='turn-shade';
    const backShade=document.createElement('div');backShade.className='turn-shade';
-   const cut=snapshot.cloneNode(true);cut.style.left=-sourceX+'px';
+   const cut=snapshot.cloneNode(true);
+   Object.assign(cut.style,{left:'0px',top:'0px',transform:'translate('+(-from)+'px,'+(-minV)+'px) rotate('+(-alpha)+'rad) scale('+(width/W)+')'});
    front.append(cut,shade);back.append(backShade);strip.append(front,back);layer.append(strip);
-   strips.push({strip,shade,backShade});
+   strips.push({offset,strip,shade,backShade});
  }
- turnLayer=layer;frame.append(layer);
- const start=performance.now();
+ turnLayer=layer;frame.append(layer);const start=performance.now();
  function draw(now){
    if(turnLayer!==layer)return;
    const t=Math.min(1,(now-start)/duration),p=t*t*(3-2*t);
-   const crease=width*(1-p),radius=width*(.045+.13*Math.sin(Math.PI*p));
-   const shadowX=direction>0?crease:width-crease;
-   cast.style.background='linear-gradient('+(direction>0?'to right':'to left')+',transparent 0%,#63314345 25%,transparent 100%)';
-   cast.style.width=Math.max(1,width*.24)+'px';cast.style.left=Math.max(0,shadowX-width*.12)+'px';
-   cast.style.opacity=String(Math.sin(Math.PI*p)*.83);
-   for(let i=0;i<n;i++){
-     const x=i*step,A=curlPoint(x,crease,radius),B=curlPoint(x+step,crease,radius);
-     const dx=B.x-A.x,dz=B.z-A.z,angle=Math.atan2(dz,dx),scale=Math.hypot(dx,dz)/step;
-     const {strip,shade,backShade}=strips[i];
-     strip.style.transform='translate3d('+((A.x-x)*direction)+'px,0,'+A.z+'px) rotateY('+(-angle*direction)+'rad) scaleX('+scale+')';
+   const crease=span*(1-p),radius=span*(.038+.13*Math.sin(Math.PI*p)),edge=(1-p)*100;
+   cast.style.background='linear-gradient('+(90+alpha*180/Math.PI)+'deg,transparent '+Math.max(0,edge-14)+'%,#63314345 '+Math.max(0,edge-3)+'%,transparent '+Math.min(100,edge+16)+'%)';
+   cast.style.opacity=String(Math.sin(Math.PI*p)*.85);
+   for(const {offset:x,strip,shade,backShade} of strips){
+     const A=curlPoint(x,crease,radius),B=curlPoint(x+step,crease,radius),dx=B.x-A.x,dz=B.z-A.z;
+     const angle=Math.atan2(dz,dx),scale=Math.hypot(dx,dz)/step;
+     const u=minU+A.x,X=u*ux+minV*vx,Y=u*uy+minV*vy;
+     strip.style.transform='translate3d('+X+'px,'+Y+'px,'+A.z+'px) rotateZ('+alpha+'rad) rotateY('+(-angle)+'rad) scaleX('+scale+')';
      const lightA=Math.sin(Math.max(0,Math.min(Math.PI,(x-crease)/radius))),lightB=Math.sin(Math.max(0,Math.min(Math.PI,(x+step-crease)/radius)));
-     const q=direction>0?'to right':'to left';
-     shade.style.opacity='1';shade.style.background='linear-gradient('+q+',rgba(106,57,73,'+(lightA*.13)+'),rgba(106,57,73,'+(lightB*.13)+'))';
-     backShade.style.opacity='1';backShade.style.background='linear-gradient('+q+',rgba(136,96,108,'+(.04+lightB*.23)+'),rgba(136,96,108,'+(.04+lightA*.23)+'))';
+     shade.style.opacity='1';shade.style.background='linear-gradient(to right,rgba(106,57,73,'+(lightA*.17)+'),rgba(106,57,73,'+(lightB*.17)+'))';
+     backShade.style.opacity='1';backShade.style.background='linear-gradient(to right,rgba(136,96,108,'+(.04+lightB*.27)+'),rgba(136,96,108,'+(.04+lightA*.27)+'))';
    }
    if(t<1)turnFrame=requestAnimationFrame(draw);else clearPageTurn();
  }
- turnFrame=requestAnimationFrame(draw);
+ draw(start);
 }
 // Ruído filtrado com variações curtas, simulando o atrito de uma folha de papel.
 function playPageSound(){
@@ -477,7 +494,7 @@ function playPageSound(){
  }catch{}
 }
 function render(){
- const direction=turnDirection;turnDirection=0;clearPageTurn();
+ const direction=turnDirection,corner=turnCorner;turnDirection=0;clearPageTurn();
  const outgoing=direction&&!matchMedia('(prefers-reduced-motion: reduce)').matches?capturePage():null;
  active=null;swipe=null;const p=pages[index];if(!isWritable(p))writeMode=false;sheet.className='sheet'+(isWritable(p)?' writable':'')+(p.type==='cover'?' cover':['annual','monthly','weekly'].includes(p.type)?' '+p.type+'-page':'');
  sheet.setAttribute('aria-label',p.title);sheet.style.background='';sheet.innerHTML=renderHTML(p);
@@ -486,11 +503,11 @@ function render(){
  if(isWritable(p)){canvas=document.createElement('canvas');canvas.id='ink';canvas.setAttribute('aria-label','Área de escrita');sheet.append(canvas);ctx=canvas.getContext('2d');if(!notes.has(p.id))notes.set(p.id,[]);}
  $('counter').textContent=(index+1)+' / '+pages.length;$('prev').disabled=index===0;$('next').disabled=index===pages.length-1;$('customize').hidden=p.type!=='cover';$('undo').hidden=!isWritable(p);$('undo').disabled=!notes.get(p.id)?.length;
  document.title=p.type==='cover'?'Planner 2027':p.title+' · Planner 2027';syncPenMode();fit();if(canvas)redraw();
- if(outgoing)animatePageTurn(outgoing,direction);
+ if(outgoing)animatePageTurn(outgoing,direction,corner);
 }
-function go(i,animate=false){
+function go(i,animate=false,corner=1){
  if(i<0||i>=pages.length||i===index)return;
- turnDirection=animate?Math.sign(i-index):0;if(animate)playPageSound();location.hash=pages[i].id;
+ turnDirection=animate?Math.sign(i-index):0;turnCorner=corner;if(animate)playPageSound();location.hash=pages[i].id;
 }
 function route(){let id=location.hash.slice(1);const old=id.match(/^dia-2027-(\d{2})-(\d{2})$/);if(old){const m=Number(old[1])-1,d=Number(old[2]);if(m>=0&&m<12&&d>=1&&d<=daysIn(m))id=weekForDay(m,d);}if(/^anual-[1-4]$/.test(id))id='anual';if(/^mes-\d{2}-capa$/.test(id))id=id.replace('-capa','');index=byId.get(id)??0;render();}
 window.addEventListener('hashchange',route);
@@ -536,11 +553,11 @@ stage.addEventListener('pointermove',e=>{
 });
 stage.addEventListener('pointerup',e=>{
  if(!swipe||swipe.id!==e.pointerId)return;
- const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y,captured=swipe.captured;
+ const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y,captured=swipe.captured,rect=sheet.getBoundingClientRect(),corner=swipe.y<rect.top+rect.height/2?-1:1;
  swipe=null;
  const threshold=Math.max(45,Math.min(90,stage.clientWidth*.12));
  if(Math.abs(dx)>=threshold&&Math.abs(dx)>Math.abs(dy)*1.3){
-   suppressClickUntil=performance.now()+450;e.preventDefault();go(index+(dx<0?1:-1),true);
+   suppressClickUntil=performance.now()+450;e.preventDefault();go(index+(dx<0?1:-1),true,corner);
  }else if(captured){suppressClickUntil=performance.now()+450;}
 });
 for(const event of ['pointercancel','lostpointercapture'])stage.addEventListener(event,e=>{if(swipe?.id===e.pointerId&&e.target===stage)swipe=null;else if(event==='pointercancel'&&swipe?.id===e.pointerId)swipe=null;});
