@@ -348,6 +348,8 @@ dialog .primary{background:var(--red)}
 :root{font-family:var(--sans)}
 /* Only the principal title retains the current calligraphic typeface. */
 .sheet h2,.sheet h3,.sheet p,.script-sub,.divider-card p,.cover-owner,.toolbar,.inkdesk,dialog,dialog h2{font-family:var(--sans)}
+/* Bold rounded type throughout; main calligraphic titles retain their original weight. */
+:where(.sheet,.toolbar,.inkdesk,dialog),:where(.sheet,.toolbar,.inkdesk,dialog) :not(h1):not(h1 *):not(.nav-arrow):not(.pen-toggle):not(svg):not(svg *){font-weight:700!important}
 </style>
 </head>
 <body>
