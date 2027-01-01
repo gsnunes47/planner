@@ -350,6 +350,7 @@ dialog .primary{background:var(--red)}
 .sheet h2,.sheet h3,.sheet p,.script-sub,.divider-card p,.cover-owner,.toolbar,.inkdesk,dialog,dialog h2{font-family:var(--sans)}
 /* Bold rounded type throughout; main calligraphic titles retain their original weight. */
 :where(.sheet,.toolbar,.inkdesk,dialog),:where(.sheet,.toolbar,.inkdesk,dialog) :not(h1):not(h1 *):not(.nav-arrow):not(.pen-toggle):not(svg):not(svg *){font-weight:700!important}
+.goals-list{flex:1;min-height:0;display:flex;flex-direction:column;gap:0}.goals-row{height:37px;flex:0 0 37px;display:flex;align-items:center;border-bottom:1px solid #e9c8d1}.goals-row .check-mark{border-radius:2px;width:17px;height:17px}
 </style>
 </head>
 <body>
@@ -415,7 +416,7 @@ const holidays={
  '12-25':['Natal',false]
 };
 const pages=[],add=(id,title,type,extra={})=>pages.push({id,title,type,...extra});
-add('capa','Capa','cover');add('menu','Menu','index');add('calendario-1','Calendário · Janeiro a junho','calendar',{start:0});add('calendario-2','Calendário · Julho a dezembro','calendar',{start:6});
+add('capa','Capa','cover');add('menu','Menu','index');add('calendario-1','Calendário · Janeiro a junho','calendar',{start:0});add('calendario-2','Calendário · Julho a dezembro','calendar',{start:6});add('metas','Metas','goals');
 add('neste-ano','Neste ano eu preciso','intentions');add('desejos','Lista de desejos','wish');add('anotacoes','Anotações','notes');add('ideias','Ideias','notes');add('leituras','Leituras','log',{cols:['Livro','Lido','Avaliação']});add('filmes','Filmes','log',{cols:['Filme','Avaliação']});add('series','Séries','log',{cols:['Série','Avaliação']});
 add('anual','Planejamento anual','annual');
 for(let m=0;m<12;m++){add(monthID(m),MONTHS[m],'monthly',{m});for(let w=0;w<weeksIn(m);w++)add(weekID(m,w),MONTHS[m]+' · Semana '+(w+1),'weekly',{m,w});}
@@ -456,11 +457,12 @@ function indexItem(id,label){return link(id,escapeHTML(label)+'<small>'+ (byId.g
 function renderHTML(p){
  switch(p.type){
  case 'cover':return `<div class="cover-inner"><h1>${escapeHTML(cover.title).replace(/\s+(2027)$/,'<span class="cover-year">$1</span>')}</h1><p class="cover-owner">${escapeHTML(cover.owner)}</p></div>`;
- case 'index':return header('Menu')+`<div class="page-body"><section class="index-group"><h2>Ano</h2><div class="index-links">${indexItem('calendario-1','Janeiro – Junho')}${indexItem('calendario-2','Julho – Dezembro')}${indexItem('anual','Planejamento anual')}</div></section><section class="index-group"><h2>Caderno</h2><div class="index-links">${['neste-ano','desejos','anotacoes','ideias','leituras','filmes','series','carta-2028-1'].map(id=>indexItem(id,pages[byId.get(id)].title)).join('')}</div></section><section class="index-group"><h2>Meses</h2><div class="month-links">${MONTHS.map((m,i)=>link(monthID(i),m)).join('')}</div></section></div>`;
+ case 'index':return header('Menu')+`<div class="page-body"><section class="index-group"><h2>Ano</h2><div class="index-links">${indexItem('calendario-1','Janeiro – Junho')}${indexItem('calendario-2','Julho – Dezembro')}${indexItem('anual','Planejamento anual')}</div></section><section class="index-group"><h2>Caderno</h2><div class="index-links">${['metas','neste-ano','desejos','anotacoes','ideias','leituras','filmes','series','carta-2028-1'].map(id=>indexItem(id,pages[byId.get(id)].title)).join('')}</div></section><section class="index-group"><h2>Meses</h2><div class="month-links">${MONTHS.map((m,i)=>link(monthID(i),m)).join('')}</div></section></div>`;
  case 'calendar':return header('Calendário 2027')+`<div class="six-months">${Array.from({length:6},(_,i)=>mini(i+p.start)).join('')}</div>`;
  case 'annual':return `<header class="page-header annual-header"><h1>Planejamento anual</h1></header><div class="annual-grid">${MONTHS.map((name,m)=>`<section class="annual-cell"><h2>${link(monthID(m),name)}</h2></section>`).join('')}</div>`;
  case 'intentions':return header('Neste ano eu preciso')+`<div class="page-body"><div class="two-col intention-top">${box('Valorizar',checkRows(10))}${box('Desapegar',checkRows(10))}</div>${box('Começar','<div class="two-col">'+checkRows(6)+checkRows(6)+'</div>','intention-bottom')}</div>`;
  case 'wish':return header('Lista de desejos')+`<div class="page-body"><div class="two-col">${box('Quero',checkRows(18))}${box('Preciso',checkRows(18))}</div></div>`;
+ case 'goals':return header(p.title)+`<div class="page-body"><div class="goals-list">${Array.from({length:21},()=>'<div class="goals-row"><span class="check-mark"></span></div>').join('')}</div></div>`;
  case 'notes':return header(p.title)+'<div class="page-body"><div class="lined"></div></div>';
  case 'log':return header(p.title)+`<div class="page-body"><table class="log-table"><thead><tr>${p.cols.map(c=>'<th>'+c+'</th>').join('')}</tr></thead><tbody>${Array.from({length:23},()=>'<tr>'+p.cols.map(()=>'<td></td>').join('')+'</tr>').join('')}</tbody></table></div>`;
  case 'letter':return '<header class="page-header letter-header"><h1>Carta para 2028</h1></header>';
@@ -468,7 +470,7 @@ function renderHTML(p){
  case 'weekly':return weeklyPage(p.m,p.w);
  }
 }
-function isWritable(p){return ['annual','intentions','wish','notes','log','monthly','weekly','letter'].includes(p.type)}
+function isWritable(p){return ['annual','intentions','wish','notes','goals','log','monthly','weekly','letter'].includes(p.type)}
 function fit(){
  const style=getComputedStyle(stage),w=stage.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),h=stage.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
  const scale=Math.max(.01,Math.min(w/W,h/H));frame.style.width=W*scale+'px';frame.style.height=H*scale+'px';sheet.style.transform='scale('+scale+')';
