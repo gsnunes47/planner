@@ -401,6 +401,26 @@ dialog .primary{background:var(--red)}
 .dump-area img{width:100%;height:100%;object-fit:contain;display:block;min-width:0;min-height:0;pointer-events:none}
 .dump-area:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 
+
+/* Art spaces on the two semester calendars and all monthly planners. */
+.six-months{gap:13px 22px;grid-template-rows:repeat(3,minmax(0,1fr))}
+.six-months .mini-month{padding:7px 10px 6px;gap:3px;min-height:0;align-items:center}
+.six-months .mini-art{width:96px;height:96px;flex:0 0 96px;background:var(--paper);border:1px solid #e2a7b8;border-radius:5px;overflow:hidden}
+.six-months .mini-title{font-size:19px;line-height:1.1;padding:0;text-align:center;flex:none}
+.six-months .mini-grid{width:100%;grid-auto-rows:17px;gap:0}
+.six-months .mini-grid span,.six-months .mini-grid a{font-size:14px;width:23px;height:17px;line-height:1}
+.six-months .mini-grid .weekday{font-size:10px;letter-spacing:.01em}
+.sheet.monthly-page{gap:10px}
+.monthly-page .month-art{height:220px;flex:0 0 220px;width:100%;border:1px solid #e2a7b8;border-radius:5px;background:var(--paper)}
+.monthly-page .month-heading{gap:7px}
+.monthly-page .month-heading h1{font-size:59px}
+.monthly-page .month-day{padding:4px;gap:2px}
+.monthly-page .month-day .date-link{width:25px;height:22px;font-size:13px}
+.monthly-page .month-day .outside-num{font-size:13px}
+.monthly-page .month-day .holiday-name{font-size:11px;line-height:1.12}
+.monthly-page .month-bottom{height:107px}
+.monthly-page .month-bottom .box h2{font-size:20px}
+
 </style>
 </head>
 <body>
@@ -481,7 +501,7 @@ const checkRows=n=>'<div class="checklist">'+Array.from({length:n},()=>'<div cla
 function mini(m){
  const start=monthOffset(m),today=new Date(),cells=DAYS.map(d=>'<span class="weekday">'+d+'</span>');
  for(let i=0;i<42;i++){const d=i-start+1;if(d<1||d>daysIn(m)){cells.push('<span></span>');continue;}const current=today.getFullYear()===YEAR&&today.getMonth()===m&&today.getDate()===d,holiday=holidays[dateKey(m,d)];cells.push(link(weekForDay(m,d),d,`class="${current?'current':''}${holiday&&!holiday[1]?' holiday':''}" aria-label="${fullDate.format(new Date(YEAR,m,d))}"`));}
- return `<section class="mini-month">${link(monthID(m),MONTHS[m],'class="mini-title"')}<div class="mini-grid">${cells.join('')}</div></section>`;
+ return `<section class="mini-month">${photoSlot({id:'calendario-'+(m<6?1:2)},'art-'+pad(m+1),'Adicionar arte de '+MONTHS[m],'mini-art')}${link(monthID(m),MONTHS[m],'class="mini-title"')}<div class="mini-grid">${cells.join('')}</div></section>`;
 }
 function monthlyPage(m){
  const tabs=MONTHS.map((name,i)=>link(monthID(i),name.slice(0,3),`aria-label="${name}" ${i===m?'class="active" aria-current="page"':''}`)).join('');
@@ -492,7 +512,7 @@ function monthlyPage(m){
   const holiday=holidays[dateKey(m,d)],current=today.getFullYear()===YEAR&&today.getMonth()===m&&today.getDate()===d;
   cells.push(`<div class="month-day${weekend}${holiday?(holiday[1]?' optional':' holiday'):''}">${link(weekForDay(m,d),pad(d),`class="date-link${current?' today':''}" aria-label="${fullDate.format(new Date(YEAR,m,d))}, abrir semana"`)}${holiday?`<span class="holiday-name">${holiday[0]}${holiday[1]?'*':''}</span>`:''}</div>`);
  }
- return `<div class="month-heading"><div><h1>${MONTHS[m]}</h1></div><nav class="month-tabs" aria-label="Meses">${tabs}</nav></div><div class="month-weekdays">${DAYS.map(d=>'<span>'+d+'</span>').join('')}</div><div class="month-matrix" style="--month-rows:${weeksIn(m)}">${cells.join('')}</div><div class="month-bottom">${box('Anotações')}</div><div class="month-legend"><span>Feriados nacionais e de São Paulo (capital)</span><span>* Ponto facultativo</span></div>`;
+ return `${photoSlot({id:monthID(m)},'art','Adicionar arte de '+MONTHS[m],'month-art')}<div class="month-heading"><div><h1>${MONTHS[m]}</h1></div><nav class="month-tabs" aria-label="Meses">${tabs}</nav></div><div class="month-weekdays">${DAYS.map(d=>'<span>'+d+'</span>').join('')}</div><div class="month-matrix" style="--month-rows:${weeksIn(m)}">${cells.join('')}</div><div class="month-bottom">${box('Anotações')}</div><div class="month-legend"><span>Feriados nacionais e de São Paulo (capital)</span><span>* Ponto facultativo</span></div>`;
 }
 function weeklyPage(m,w){
  const first=w*7-monthOffset(m)+1,cells=[];
@@ -555,7 +575,7 @@ sheet.addEventListener('click',e=>{
 document.addEventListener('paste',e=>{
  if(writeMode)return;
  if(pages[index].type==='dump'){const images=[...(e.clipboardData?.items||[])].filter(i=>i.kind==='file'&&i.type.startsWith('image/')).map(i=>i.getAsFile()).filter(Boolean);if(images.length){e.preventDefault();addDumpPhotos(pages[index].id,images);}return;}
- if(!['nails','drawing'].includes(pages[index].type))return;
+ if(!['nails','drawing','calendar','monthly'].includes(pages[index].type))return;
  const file=[...(e.clipboardData?.items||[])].find(i=>i.kind==='file'&&i.type.startsWith('image/'))?.getAsFile();if(!file)return;
  const slots=[...sheet.querySelectorAll('[data-photo-slot]')],slot=document.activeElement?.closest('[data-photo-slot]')||slots.find(s=>!s.querySelector('img'));if(!slot)return;
  e.preventDefault();addCreativePhoto(pages[index].id,slot.dataset.photoSlot,file);
