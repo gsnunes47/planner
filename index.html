@@ -4,176 +4,186 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fce9ab">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>Planner</title>
+<meta name="mobile-web-app-capable" content="yes">
+<title>Planner 2027</title>
 <style>
-:root {
-  --rose:#dc4f7c; --tomato:#c42b34; --custard:#fce9ab; --orange:#fc8a2d; --olive:#9e9820;
-  --paper:#fffaf0; --ink:#4c2927; --line:#e6c99e;
-  --serif:"Bodoni MT", "Didot", "Times New Roman", Georgia, serif;
-  color:var(--ink); font-family:Georgia,serif; background:var(--custard);
-  font-synthesis:none;
-}
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
-button,select,input{font:inherit;color:inherit}
-button{cursor:pointer;-webkit-tap-highlight-color:transparent}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
-button:disabled{cursor:default;opacity:.45}
-[hidden]{display:none!important}
-.app{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:0}
-.calendar{padding:max(12px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));gap:12px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--tomato);padding:2px 0 12px}
-.brand{font-family:var(--serif);font-size:clamp(20px,3vw,36px);color:var(--tomato);font-style:italic;letter-spacing:-.04em}
-.brand::after{content:"✿";font-style:normal;font-size:.6em;margin-left:.35em;color:var(--rose);vertical-align:middle}
-.today{border:1px solid var(--tomato);background:transparent;color:var(--tomato);border-radius:24px;padding:8px 20px;font-size:14px}
-.monthnav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:12px;position:relative}
-.arrow{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--tomato);border-radius:50%;background:transparent;color:var(--tomato);font-family:Arial,sans-serif;font-size:26px;line-height:1}
-.arrow:hover,.today:hover{background:#f9d797}
-.month-title{border:0;background:none;display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;color:var(--tomato);padding:0;white-space:nowrap}
-.month-name{font-family:var(--serif);font-size:clamp(31px,6vw,74px);line-height:.95;letter-spacing:-.045em;text-transform:capitalize;font-weight:500}
-.year{font-size:clamp(13px,2vw,20px);color:var(--ink);align-self:end;margin-bottom:3px}
-.chevron{font-family:Arial,sans-serif;font-size:14px;align-self:center}
-.month-picker{position:absolute;z-index:4;left:50%;top:100%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;background:var(--paper);border:1px solid var(--tomato);border-radius:12px;box-shadow:0 10px 30px #4c292722;padding:14px;min-width:245px;max-width:95vw}
-.month-picker select,.month-picker input{width:auto;min-width:82px;border:1px solid var(--line);border-radius:5px;background:#fffaf0;padding:8px;font-size:16px}
-.month-picker input{width:88px}
-.month-picker button{background:var(--tomato);color:white;border:0;border-radius:5px;padding:8px 14px}
-.weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;font-size:clamp(12px,1.7vw,17px);color:var(--tomato);font-weight:600}
-.weekdays span{padding:5px 0 0}
-.month-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(var(--weeks,6),minmax(0,1fr));gap:5px}
-.day{border:1px solid var(--line);border-radius:7px;background:var(--paper);display:flex;align-items:flex-start;justify-content:flex-start;padding:clamp(4px,1.1vw,12px);position:relative;min-width:0;min-height:0;transition:background .12s,border-color .12s}
-.day:hover{background:#fff2d4;border-color:var(--rose)}
-.day-number{display:grid;place-items:center;min-width:1.65em;height:1.65em;border-radius:50%;font-size:clamp(14px,2.3vw,25px);line-height:1;font-family:var(--serif);font-weight:600;color:var(--ink)}
-.day.outside{background:#f6e2acaa;border-color:#e4ce96}
-.day.outside .day-number{color:#8c7956;font-weight:400}
-.day.current{border:2px solid var(--rose);background:#fff2e4}
-.day.current .day-number{background:var(--tomato);color:white}
-.day.inked::after{content:"";width:7px;height:7px;background:var(--olive);border-radius:50%;position:absolute;right:9px;top:11px}
-.note{background:var(--paper)}
-.note-top{display:flex;align-items:center;gap:15px;padding:max(9px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 9px max(16px,env(safe-area-inset-left));background:var(--custard);border-bottom:1px solid var(--line);min-height:64px}
-.date-title{margin:0;font-family:var(--serif);font-size:clamp(23px,4vw,42px);font-weight:500;line-height:1.1;color:var(--tomato)}
-.canvas-wrap{flex:1;min-height:0;position:relative;overflow:hidden;background:var(--paper)}
-canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
-@media (max-width:480px){.calendar{padding:8px 8px max(8px,env(safe-area-inset-bottom));gap:8px}.top{padding-bottom:8px}.monthnav{gap:5px;grid-template-columns:38px 1fr 38px}.arrow{width:38px;height:38px}.month-grid,.weekdays{gap:3px}.day{border-radius:5px}.day-number{min-width:1.6em;height:1.6em}.year{margin-bottom:1px}.note-top{gap:10px}}
-@media (max-height:420px){.calendar{gap:5px;padding-top:5px;padding-bottom:5px}.top{padding-bottom:4px}.brand{font-size:20px}.today{padding:4px 15px}.month-name{font-size:34px}.monthnav .arrow{width:32px;height:32px}.weekdays span{padding:0}.day{padding:0 3px}.day-number{font-size:15px}}
+:root{--rose:#dc4f7c;--red:#c42b34;--vanilla:#fce9ab;--orange:#fc8a2d;--olive:#9e9820;--paper:#fffdf6;--ink:#50302d;--line:#e4d8c8;--serif:"Bodoni MT",Didot,"Times New Roman",Georgia,serif;--sans:system-ui,sans-serif;color:var(--ink);background:#ebdfc9;font-family:var(--sans)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}button,input,select{font:inherit}button,a,input{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--olive);outline-offset:3px}[hidden]{display:none!important}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:max(7px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 7px max(12px,env(safe-area-inset-left));background:var(--paper);border-bottom:1px solid #ddc8ad;flex:none;min-height:51px}
+.toolbar-group{display:flex;align-items:center;gap:5px}.toolbar button{display:grid;place-items:center;min-width:38px;height:38px;border:0;background:transparent;color:var(--red);border-radius:8px;font-weight:600;font-size:14px;padding:5px 9px}.toolbar button:hover{background:#f7e7d0}.toolbar button:disabled{opacity:.3;cursor:default}.toolbar .nav-arrow{font-size:27px;line-height:1;font-family:var(--sans);font-weight:400}.page-count{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums;color:#76554c}
+#stage{flex:1;min-height:0;display:grid;place-items:center;position:relative;overflow:hidden;padding:10px 12px max(10px,env(safe-area-inset-bottom));touch-action:pan-y}
+#frame{width:720px;height:1000px;position:relative;flex:none}
+.sheet{width:720px;height:1000px;background:var(--paper);position:absolute;inset:0;transform-origin:top left;overflow:hidden;box-shadow:0 6px 25px #6a4c3135, inset 5px 0 10px #7353380d;display:flex;flex-direction:column;padding:53px 49px 42px;gap:23px}
+.sheet.writable{touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+#ink{position:absolute;inset:0;width:720px;height:1000px;pointer-events:none;z-index:4}
+.sheet a{color:inherit;text-decoration:none;cursor:pointer;position:relative;z-index:5}
+.sheet a:hover{color:var(--red);text-decoration:underline}
+.sheet h1,.sheet h2,.sheet h3,.sheet p{margin:0}
+.page-header{display:flex;flex-direction:column;gap:11px}
+.page-header h1{font-family:var(--serif);font-weight:400;color:var(--red);font-size:53px;line-height:1.03;letter-spacing:-1.5px}
+.kicker{font-size:15px;text-transform:uppercase;letter-spacing:.14em;color:#89633d;font-weight:650}
+.rule{height:2px;background:var(--red);opacity:.65}
+.page-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:23px}
+.cover{padding:36px;background:var(--vanilla);gap:0;display:grid;place-items:center}
+.cover-border{position:absolute;inset:27px;border:2px solid var(--rose);pointer-events:none}
+.cover-inner{z-index:1;width:83%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:29px}
+.cover-mark{font-family:var(--serif);color:var(--red);font-size:72px;line-height:1}
+.cover h1{font:400 122px/.83 var(--serif);letter-spacing:-6px;color:var(--rose);white-space:pre-line;overflow-wrap:anywhere;max-width:100%;text-shadow:0 1px 0 #fff5;paint-order:stroke fill;-webkit-text-stroke:.5px #9b285321}
+.cover-owner{font:italic 30px var(--serif);color:var(--red);min-height:35px}
+.cover-photo{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;z-index:0;opacity:.65}
+.cover.has-photo .cover-inner{background:#fffaeac9;padding:35px 12px;border-radius:3px}
+.cover-open{font-size:18px;padding:12px 33px;border:1px solid var(--red);border-radius:40px;background:var(--paper);color:var(--red)!important;text-decoration:none!important}
+.index-group{display:flex;flex-direction:column;gap:10px}.index-group h2{font:italic 26px var(--serif);color:var(--red);margin-bottom:1px}
+.index-links{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}.index-links a{border-bottom:1px solid var(--line);padding:8px 0;display:flex;justify-content:space-between;align-items:center;font-size:20px;gap:7px}.index-links small{font-size:14px;color:#906c53}
+.month-links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.month-links a{font-size:22px;border:1px solid #dec8af;padding:13px 10px;text-align:center;border-radius:4px;background:#fcf2de}
+.six-months{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:15px 22px}
+.mini-month{min-width:0;display:flex;flex-direction:column;align-self:stretch;border-top:1px solid #d5be9d;padding:11px 0 0}
+.mini-title{font-family:var(--serif);font-size:31px;font-weight:500;color:var(--red);text-align:center;padding-bottom:10px}
+.mini-grid{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:27px;gap:2px;text-align:center;align-items:center}
+.mini-grid span,.mini-grid a{font-size:18px;font-variant-numeric:tabular-nums;border-radius:50%;width:29px;height:27px;display:grid;place-items:center;justify-self:center}
+.mini-grid .weekday{font-size:13px;color:#876441;font-weight:600;text-transform:uppercase}
+.mini-grid .current{background:var(--rose);color:#fff}
+.mini-grid .inked{box-shadow:inset 0 -3px var(--olive)}
+.quarter-grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:13px;min-height:0}
+.box{border:1px solid #d5bd9c;border-radius:5px;padding:16px;min-height:0;display:flex;flex-direction:column;gap:10px;background:transparent}
+.box h2{font:500 29px var(--serif);color:var(--red);line-height:1.1}
+.quarter-grid .box h2{font-size:25px;text-align:center}
+.short-box{height:150px;flex:none}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:19px;min-height:0;flex:1}
+.checklist{display:flex;flex-direction:column;gap:5px;flex:1;min-height:0}
+.check-row{flex:1;min-height:25px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.check-mark{width:17px;height:17px;border:1.4px solid #c6ad90;border-radius:3px;flex:none}
+.priority-box{background:#fdf0d3;border-color:#ecd7b1}
+.intention-top{flex:1.45}.intention-bottom{flex:1}
+.lined{flex:1;min-height:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 36px,#e7dccd 36px,#e7dccd 37px);background-position:0 0}
+.log-table{width:100%;border-collapse:collapse;table-layout:fixed;height:100%;flex:1}
+.log-table th{font-size:16px;font-weight:650;color:var(--red);padding:8px 4px;background:#faeacf;vertical-align:middle;border:1px solid #d9c6aa}
+.log-table td{border:1px solid #e1d3bd;height:32px}
+.log-table th:first-child{width:auto;text-align:left;padding-left:12px}
+.log-table th:not(:first-child){width:90px}
+.month-divider{padding:45px;background:var(--vanilla);display:grid;place-items:center}
+.divider-card{width:87%;border:1px solid var(--red);min-height:54%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:22px;text-align:center;padding:36px 15px;background:#fff4d1}
+.divider-card:before,.divider-card:after{content:"✿";font:60px var(--serif);color:var(--rose)}
+.divider-card h1{font:400 78px/.95 var(--serif);letter-spacing:-3px;color:var(--red)}
+.divider-card p{font:italic 30px var(--serif);color:#89633d}
+.month-overview{display:grid;grid-template-columns:1fr 266px;gap:17px;align-items:center}
+.month-overview .mini-title{display:none}.month-overview .mini-month{border:0;padding:0}.month-overview .mini-grid{grid-auto-rows:24px;gap:0}.month-overview .mini-grid a,.month-overview .mini-grid span{font-size:15px;width:25px;height:24px}.month-overview .mini-grid .weekday{font-size:11px}
+.month-quote{height:133px;flex:none}.month-quote h2{font-size:26px}
+.day-title{font:400 78px/.9 var(--serif);color:var(--red)}
+.day-head{display:flex;gap:25px;align-items:center}
+.day-head .day-meta{display:flex;flex-direction:column;gap:7px;font-size:23px;color:#755141}
+.day-head a{font:400 31px var(--serif);color:var(--red)}
+.mood-table{border-collapse:collapse;width:100%;table-layout:fixed;flex:1}
+.mood-table th,.mood-table td{border:1px solid #dfcfb8;text-align:center;font-size:14px;height:21px;font-weight:400}.mood-table th{font-weight:600;color:var(--red);background:#faeacf}.mood-table th:first-child{width:55px}
+.mood-key{display:flex;gap:16px;flex-wrap:wrap;font-size:17px}.mood-key span{display:flex;align-items:center;gap:6px}.mood-key i{width:16px;height:16px;border:1px solid #9f7b58;border-radius:50%}
+dialog{border:1px solid #d7b799;border-radius:15px;background:var(--paper);color:var(--ink);width:min(420px,92vw);padding:24px;box-shadow:0 10px 40px #4c292744}dialog::backdrop{background:#4c292755}dialog h2{margin:0 0 18px;font:32px var(--serif);color:var(--red)}dialog label{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-size:14px}dialog input:not([type=file]){width:100%;border:1px solid #d6c1a7;border-radius:6px;background:#fffaf0;padding:10px;color:var(--ink)}dialog input[type=color]{height:43px;padding:4px}dialog input[type=file]{max-width:100%}.dialog-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.dialog-actions button{padding:9px 15px;border-radius:8px;border:1px solid var(--red);background:transparent;color:var(--red)}.dialog-actions button.primary{background:var(--red);color:white}
+@media(max-width:420px){.toolbar{padding-left:5px;padding-right:5px;gap:3px}.toolbar button{min-width:34px;padding:5px;font-size:12px}.toolbar .nav-arrow{font-size:25px}.toolbar-group{gap:1px}#stage{padding:4px}.page-count{font-size:11px}}
 </style>
 </head>
 <body>
-<main id="calendar" class="app calendar">
-  <header class="top"><span class="brand">Planner</span><button id="today" class="today" type="button">Hoje</button></header>
-  <nav class="monthnav" aria-label="Navegar pelos meses">
-    <button id="previous" class="arrow" aria-label="Mês anterior" type="button">‹</button>
-    <button id="monthTitle" class="month-title" aria-label="Escolher mês e ano" aria-expanded="false" type="button"><span id="monthName" class="month-name"></span><span id="year" class="year"></span><span class="chevron" aria-hidden="true">⌄</span></button>
-    <button id="next" class="arrow" aria-label="Próximo mês" type="button">›</button>
-    <form id="monthPicker" class="month-picker" hidden><select id="pickMonth" aria-label="Mês"></select><input id="pickYear" aria-label="Ano" type="number" min="1900" max="9999" required><button type="submit">Ir</button></form>
-  </nav>
-  <div class="weekdays" aria-hidden="true"><span>dom.</span><span>seg.</span><span>ter.</span><span>qua.</span><span>qui.</span><span>sex.</span><span>sáb.</span></div>
-  <section id="monthGrid" class="month-grid" aria-label="Calendário mensal"></section>
-</main>
-<main id="note" class="app note" hidden>
-  <header class="note-top"><button id="back" class="arrow" aria-label="Voltar ao calendário" type="button">‹</button><h1 id="dateTitle" class="date-title"></h1></header>
-  <div class="canvas-wrap"><canvas id="paper" aria-label="Página livre para escrever e desenhar"></canvas></div>
-</main>
+<div id="app">
+<header class="toolbar" aria-label="Navegação do caderno">
+ <div class="toolbar-group"><button id="home" aria-label="Ir para a capa" title="Capa">Capa</button><button id="menu" aria-label="Abrir menu">Menu</button></div>
+ <div class="toolbar-group"><button id="prev" class="nav-arrow" aria-label="Página anterior">‹</button><span id="counter" class="page-count" aria-live="polite"></span><button id="next" class="nav-arrow" aria-label="Próxima página">›</button></div>
+ <div class="toolbar-group"><button id="customize" aria-label="Personalizar capa">Editar capa</button><button id="undo" hidden aria-label="Desfazer último traço">Desfazer</button></div>
+</header>
+<main id="stage" aria-label="Caderno"><div id="frame"><article id="sheet" class="sheet" aria-label="Página"></article></div></main>
+</div>
+<dialog id="coverDialog"><form id="coverForm">
+<h2>Minha capa</h2>
+<label>Título<input id="coverTitle" maxlength="26" value="Planner 2027" required></label>
+<label>Nome (opcional)<input id="coverOwner" maxlength="40" placeholder="Seu nome"></label>
+<label>Cor da capa<input type="color" id="coverColor" value="#fce9ab"></label>
+<label>Imagem da capa (opcional)<input type="file" id="coverFile" accept="image/*"></label>
+<div class="dialog-actions"><button type="button" id="removePhoto">Remover imagem</button><button type="button" id="cancel">Cancelar</button><button class="primary" type="submit">Aplicar</button></div>
+</form></dialog>
 <script>
 'use strict';
-const $ = id => document.getElementById(id);
-const months = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-const curr = new Date();
-let month = new Date(curr.getFullYear(), curr.getMonth(), 1);
-const dateLabel = new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-const keyOf = d => [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
-const notes = new Map(); // Somente memória da aba: sem storage, rede ou persistência.
-let selected = null;
-const canvas = $('paper'), ctx = canvas.getContext('2d');
-let active = null, penSeen = false;
-months.forEach((name,i)=>{ const opt=document.createElement('option');opt.value=i;opt.textContent=name; $('pickMonth').append(opt); });
-function renderMonth(){
-  $('monthName').textContent=months[month.getMonth()];
-  $('year').textContent=month.getFullYear();
-  const grid=$('monthGrid'), start=new Date(month.getFullYear(),month.getMonth(),1);
-  const days=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
-  const offset=start.getDay(),weeks=Math.ceil((offset+days)/7);
-  grid.style.setProperty('--weeks', weeks);grid.replaceChildren();
-  const today=keyOf(new Date());
-  for(let i=0;i<weeks*7;i++){
-    const d=new Date(month.getFullYear(),month.getMonth(),i-offset+1), key=keyOf(d);
-    const b=document.createElement('button');b.type='button';b.className='day';
-    if(d.getMonth()!==month.getMonth())b.classList.add('outside');
-    if(key===today){b.classList.add('current');b.setAttribute('aria-current','date');}
-    if(notes.get(key)?.length)b.classList.add('inked');
-    b.setAttribute('aria-label', dateLabel.format(d));
-    const s=document.createElement('span');s.className='day-number';s.textContent=d.getDate();b.append(s);
-    b.addEventListener('click',()=>openDay(d));grid.append(b);
-  }
+const $=id=>document.getElementById(id), YEAR=2027,W=720,H=1000;
+const MONTHS=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const DAYS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const fullDate=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const pad=n=>String(n).padStart(2,'0'),dayID=(m,d)=>`dia-${YEAR}-${pad(m+1)}-${pad(d)}`,monthID=m=>`mes-${pad(m+1)}`;
+const daysIn=m=>new Date(YEAR,m+1,0).getDate();
+const pages=[],add=(id,title,type,extra={})=>pages.push({id,title,type,...extra});
+add('capa','Capa','cover');add('menu','Menu','index');add('calendario-1','Calendário · Janeiro a junho','calendar',{start:0});add('calendario-2','Calendário · Julho a dezembro','calendar',{start:6});
+for(let q=0;q<4;q++)add('anual-'+(q+1),'Planejamento anual · '+(q+1)+'º trimestre','quarter',{q});
+add('neste-ano','Neste ano eu preciso','intentions');add('desejos','Lista de desejos','wish');add('anotacoes','Anotações','notes');add('leituras','Leituras','log',{cols:['Livro','Lido','Praticado','Avaliação']});add('filmes','Filmes','log',{cols:['Filme','Avaliação']});add('series','Séries','log',{cols:['Série','Temporadas','Avaliação']});add('humor','Controle de humor','mood');
+for(let m=0;m<12;m++){add(monthID(m)+'-capa',MONTHS[m]+' · abertura','divider',{m});add(monthID(m),MONTHS[m],'monthly',{m});for(let d=1;d<=daysIn(m);d++)add(dayID(m,d),fullDate.format(new Date(YEAR,m,d)),'daily',{m,d});}
+const byId=new Map(pages.map((p,i)=>[p.id,i])),notes=new Map(),cover={title:'Planner 2027',owner:'',color:'#fce9ab',photo:null};let index=0,active=null,penSeen=false,canvas=null,ctx=null;
+const sheet=$('sheet'),stage=$('stage'),frame=$('frame');
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link=(id,label,extra='')=>`<a href="#${id}" ${extra}>${label}</a>`;
+const header=(title,kicker='')=>`<header class="page-header">${kicker?'<p class="kicker">'+kicker+'</p>':''}<h1>${title}</h1><div class="rule"></div></header>`;
+const box=(title,body='',classes='')=>`<section class="box ${classes}"><h2>${title}</h2>${body}</section>`;
+const checkRows=n=>'<div class="checklist">'+Array.from({length:n},()=>'<div class="check-row"><span class="check-mark"></span></div>').join('')+'</div>';
+function mini(m){
+ const start=new Date(YEAR,m,1).getDay(),today=new Date(),cells=DAYS.map(d=>'<span class="weekday">'+d+'</span>');
+ for(let i=0;i<42;i++){const d=i-start+1;if(d<1||d>daysIn(m)){cells.push('<span></span>');continue;}const id=dayID(m,d),classes=[today.getFullYear()===YEAR&&today.getMonth()===m&&today.getDate()===d?'current':'',notes.get(id)?.length?'inked':''].join(' ');cells.push(link(id,d,`class="${classes}" aria-label="${fullDate.format(new Date(YEAR,m,d))}"`));}
+ return `<section class="mini-month">${link(monthID(m),MONTHS[m],'class="mini-title"')}<div class="mini-grid">${cells.join('')}</div></section>`;
 }
-function moveMonth(n){month=new Date(month.getFullYear(),month.getMonth()+n,1);closePicker();renderMonth();}
-function closePicker(){$('monthPicker').hidden=true;$('monthTitle').setAttribute('aria-expanded','false');}
-$('previous').addEventListener('click',()=>moveMonth(-1));
-$('next').addEventListener('click',()=>moveMonth(1));
-$('today').addEventListener('click',()=>{const n=new Date();month=new Date(n.getFullYear(),n.getMonth(),1);closePicker();renderMonth();});
-$('monthTitle').addEventListener('click',()=>{
-  if(!$('monthPicker').hidden){closePicker();return;}
-  $('pickMonth').value=month.getMonth();$('pickYear').value=month.getFullYear();
-  $('monthPicker').hidden=false;$('monthTitle').setAttribute('aria-expanded','true');$('pickMonth').focus();
+function indexItem(id,label){return link(id,escapeHTML(label)+'<small>'+ (byId.get(id)+1) +'</small>');}
+function renderHTML(p){
+ switch(p.type){
+ case 'cover':return `<div class="cover-border"></div><div class="cover-inner"><span class="cover-mark" aria-hidden="true">✿</span><h1>${escapeHTML(cover.title).replace(/\s+(2027)$/,'<br>$1')}</h1><p class="cover-owner">${escapeHTML(cover.owner)}</p>${link('menu','Abrir planner','class="cover-open"')}</div>`;
+ case 'index':return header('Menu','Planner 2027')+`<div class="page-body"><section class="index-group"><h2>O ano</h2><div class="index-links">${indexItem('calendario-1','Janeiro – Junho')}${indexItem('calendario-2','Julho – Dezembro')}${[1,2,3,4].map(q=>indexItem('anual-'+q,'Planejamento · '+q+'º tri.')).join('')}</div></section><section class="index-group"><h2>Meu caderno</h2><div class="index-links">${['neste-ano','desejos','anotacoes','leituras','filmes','series','humor'].map(id=>indexItem(id,pages[byId.get(id)].title)).join('')}</div></section><section class="index-group"><h2>Os meses</h2><div class="month-links">${MONTHS.map((m,i)=>link(monthID(i)+'-capa',m)).join('')}</div></section></div>`;
+ case 'calendar':return header('Calendário 2027',p.start===0?'Janeiro a junho':'Julho a dezembro')+`<div class="six-months">${Array.from({length:6},(_,i)=>mini(i+p.start)).join('')}</div>`;
+ case 'quarter':return header('Planejamento anual',(p.q+1)+'º trimestre')+`<div class="page-body"><div class="quarter-grid">${MONTHS.slice(p.q*3,p.q*3+3).map((m,i)=>box(link(monthID(p.q*3+i),m))).join('')}</div>${box('Anotações','','short-box')}</div>`;
+ case 'intentions':return header('Neste ano eu preciso')+`<div class="page-body"><div class="two-col intention-top">${box('Valorizar',checkRows(10))}${box('Desapegar',checkRows(10))}</div>${box('Começar','<div class="two-col">'+checkRows(6)+checkRows(6)+'</div>','intention-bottom')}</div>`;
+ case 'wish':return header('Lista de desejos')+`<div class="page-body"><div class="two-col">${box('Quero',checkRows(18))}${box('Preciso',checkRows(18))}</div></div>`;
+ case 'notes':return header('Anotações')+'<div class="page-body"><div class="lined"></div></div>';
+ case 'log':return header(p.title)+`<div class="page-body"><table class="log-table"><thead><tr>${p.cols.map(c=>'<th>'+c+'</th>').join('')}</tr></thead><tbody>${Array.from({length:23},()=>'<tr>'+p.cols.map(()=>'<td></td>').join('')+'</tr>').join('')}</tbody></table></div>`;
+ case 'mood':return header('Controle de humor','2027')+`<div class="page-body"><div class="mood-key">${['Feliz','Tranquila','Cansada','Triste','Ansiosa'].map(t=>'<span><i></i>'+t+'</span>').join('')}</div><table class="mood-table"><thead><tr><th>Dia</th>${MONTHS.map(m=>'<th>'+m.slice(0,3)+'</th>').join('')}</tr></thead><tbody>${Array.from({length:31},(_,d)=>'<tr><th>'+(d+1)+'</th>'+MONTHS.map((_,m)=>'<td'+(daysIn(m)<d+1?' style="background:#eee7dc"':'')+'></td>').join('')+'</tr>').join('')}</tbody></table></div>`;
+ case 'divider':return `<div class="divider-card"><h1>${MONTHS[p.m]}</h1><p>2027</p>${link(monthID(p.m),'Abrir mês','class="cover-open"')}</div>`;
+ case 'monthly':return `<div class="month-overview"><div>${header(MONTHS[p.m],'Meu mês · 2027')}</div>${mini(p.m)}</div><div class="page-body">${box('Frase do mês / Inspiração','','month-quote')}<div class="two-col">${box('Prioridades do mês',checkRows(13),'priority-box')}${box('Planejamento')}</div></div>`;
+ case 'daily':return `<header class="page-header"><div class="day-head"><span class="day-title">${pad(p.d)}</span><div class="day-meta">${link(monthID(p.m),MONTHS[p.m])}<span>${new Intl.DateTimeFormat('pt-BR',{weekday:'long'}).format(new Date(YEAR,p.m,p.d))} · 2027</span></div></div><div class="rule"></div></header><div class="page-body"><div class="lined"></div></div>`;
+ }
+}
+function isWritable(p){return ['quarter','intentions','wish','notes','log','mood','monthly','daily'].includes(p.type)}
+function fit(){
+ const style=getComputedStyle(stage),w=stage.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),h=stage.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
+ const scale=Math.max(.01,Math.min(w/W,h/H));frame.style.width=W*scale+'px';frame.style.height=H*scale+'px';sheet.style.transform='scale('+scale+')';
+ if(canvas){const ratio=Math.max(1,Math.min(3,(window.devicePixelRatio||1)*scale));const cw=Math.round(W*ratio),ch=Math.round(H*ratio);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;ctx.setTransform(cw/W,0,0,ch/H,0,0);redraw();}}
+}
+function render(){
+ active=null;const p=pages[index];sheet.className='sheet'+(isWritable(p)?' writable':'')+(p.type==='cover'?' cover':p.type==='divider'?' month-divider':'');
+ sheet.setAttribute('aria-label',p.title);sheet.style.background='';sheet.innerHTML=renderHTML(p);
+ if(p.type==='cover'){sheet.style.background=cover.color;if(cover.photo){const img=document.createElement('img');img.src=cover.photo;img.alt='';img.className='cover-photo';sheet.prepend(img);sheet.classList.add('has-photo');}}
+ canvas=null;ctx=null;
+ if(isWritable(p)){canvas=document.createElement('canvas');canvas.id='ink';canvas.setAttribute('aria-label','Área de escrita');sheet.append(canvas);ctx=canvas.getContext('2d');if(!notes.has(p.id))notes.set(p.id,[]);}
+ $('counter').textContent=(index+1)+' / '+pages.length;$('prev').disabled=index===0;$('next').disabled=index===pages.length-1;$('customize').hidden=p.type!=='cover';$('undo').hidden=!isWritable(p);$('undo').disabled=!notes.get(p.id)?.length;
+ document.title=p.type==='cover'?'Planner 2027':p.title+' · Planner 2027';fit();if(canvas)redraw();
+}
+function go(i){
+ if(i<0||i>=pages.length||i===index)return;
+ location.hash=pages[i].id;
+}
+function route(){const id=location.hash.slice(1);index=byId.get(id)??0;render();}
+window.addEventListener('hashchange',route);
+$('home').onclick=()=>go(0);$('menu').onclick=()=>go(1);$('prev').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1);
+document.addEventListener('keydown',e=>{if($('coverDialog').open||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft')go(index-1);if(e.key==='ArrowRight')go(index+1);});
+new ResizeObserver(fit).observe(stage);
+$('customize').onclick=()=>{$('coverTitle').value=cover.title;$('coverOwner').value=cover.owner;$('coverColor').value=cover.color;$('coverFile').value='';$('coverDialog').showModal();};
+$('cancel').onclick=()=>$('coverDialog').close();
+$('removePhoto').onclick=()=>{if(cover.photo)URL.revokeObjectURL(cover.photo);cover.photo=null;render();$('coverFile').value='';};
+$('coverForm').onsubmit=e=>{e.preventDefault();cover.title=$('coverTitle').value.trim()||'Planner 2027';cover.owner=$('coverOwner').value.trim();cover.color=$('coverColor').value;const f=$('coverFile').files[0];if(f&&f.type.startsWith('image/')){if(cover.photo)URL.revokeObjectURL(cover.photo);cover.photo=URL.createObjectURL(f);} $('coverDialog').close();render();};
+function point(e){const r=sheet.getBoundingClientRect(),p=e.pointerType==='pen'?(e.pressure>0?e.pressure:.35):.5;return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height,w:1.0+p*3.6};}
+function dab(p){ctx.fillStyle='#50302d';ctx.beginPath();ctx.arc(p.x,p.y,p.w/2,0,Math.PI*2);ctx.fill();}
+function seg(a,b){ctx.strokeStyle='#50302d';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=(a.w+b.w)/2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+function redraw(){if(!ctx)return;ctx.clearRect(0,0,W,H);for(const s of notes.get(pages[index].id)||[]){if(!s.length)continue;dab(s[0]);for(let i=1;i<s.length;i++)seg(s[i-1],s[i]);}}
+function updateUndo(){$('undo').disabled=!notes.get(pages[index].id)?.length;}
+sheet.addEventListener('pointerover',e=>{if(e.pointerType==='pen')penSeen=true;});
+sheet.addEventListener('pointerdown',e=>{
+ if(!canvas||e.target.closest('a,button,input'))return;
+ if(e.pointerType==='pen'){penSeen=true;if(active?.type==='touch'){const list=notes.get(pages[index].id),i=list.indexOf(active.stroke);if(i>=0)list.splice(i,1);active=null;redraw();}}
+ if(active||e.pointerType==='touch'&&penSeen||e.pointerType==='mouse'&&e.button!==0)return;
+ e.preventDefault();const p=point(e),s=[p];notes.get(pages[index].id).push(s);active={id:e.pointerId,type:e.pointerType,stroke:s};sheet.setPointerCapture(e.pointerId);dab(p);updateUndo();
 });
-$('monthPicker').addEventListener('submit',e=>{e.preventDefault();month=new Date(Number($('pickYear').value),Number($('pickMonth').value),1);closePicker();renderMonth();});
-document.addEventListener('click',e=>{if(!e.target.closest('.monthnav'))closePicker();});
-function openDay(d){
-  selected=keyOf(d);if(!notes.has(selected))notes.set(selected,[]);
-  month=new Date(d.getFullYear(),d.getMonth(),1);
-  $('dateTitle').textContent=dateLabel.format(d);
-  $('calendar').hidden=true;$('note').hidden=false;closePicker();
-  history.pushState({day:selected},'',location.pathname+location.search+'#'+selected);
-  resize();$('back').focus({preventScroll:true});
-}
-function showCalendar(){
-  active=null;selected=null;$('note').hidden=true;$('calendar').hidden=false;renderMonth();
-}
-$('back').addEventListener('click',()=>{if(history.state?.day)history.back();else showCalendar();});
-window.addEventListener('popstate',()=>{
-  if(history.state?.day){const [y,m,d]=history.state.day.split('-').map(Number);selected=history.state.day;if(!notes.has(selected))notes.set(selected,[]);$('dateTitle').textContent=dateLabel.format(new Date(y,m-1,d));month=new Date(y,m-1,1);$('calendar').hidden=true;$('note').hidden=false;resize();}
-  else showCalendar();
-});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('monthPicker').hidden)closePicker();else if(selected)$('back').click();}});
-function resize(){
-  if(!selected)return;
-  const r=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
-  if(!r.width||!r.height)return;
-  canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);
-  ctx.setTransform(canvas.width/r.width,0,0,canvas.height/r.height,0,0);redraw();
-}
-new ResizeObserver(resize).observe(canvas);
-function point(e){
-  const r=canvas.getBoundingClientRect();
-  const pressure=e.pointerType==='pen'?(e.pressure>0?e.pressure:0.35):0.5;
-  return {x:e.clientX-r.left,y:e.clientY-r.top,w:1.0+pressure*3.2};
-}
-function dab(p){ctx.fillStyle='#4c2927';ctx.beginPath();ctx.arc(p.x,p.y,p.w/2,0,Math.PI*2);ctx.fill();}
-function segment(a,b){
-  ctx.strokeStyle='#4c2927';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=(a.w+b.w)/2;
-  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
-}
-function redraw(){
-  const r=canvas.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);
-  for(const stroke of notes.get(selected)||[]){if(!stroke.length)continue;dab(stroke[0]);for(let i=1;i<stroke.length;i++)segment(stroke[i-1],stroke[i]);}
-}
-canvas.addEventListener('pointerover',e=>{if(e.pointerType==='pen')penSeen=true;});
-canvas.addEventListener('pointerdown',e=>{
-  if(e.pointerType==='pen'){penSeen=true;if(active?.type==='touch'){const list=notes.get(selected);list.splice(list.indexOf(active.stroke),1);active=null;redraw();}}
-  if(!selected||active||(e.pointerType==='touch'&&penSeen)||(e.pointerType==='mouse'&&e.button!==0))return;
-  e.preventDefault();const p=point(e),stroke=[p];notes.get(selected).push(stroke);
-  active={id:e.pointerId,type:e.pointerType,stroke};canvas.setPointerCapture(e.pointerId);dab(p);
-});
-canvas.addEventListener('pointermove',e=>{
-  if(!active||active.id!==e.pointerId)return;
-  e.preventDefault();
-  const samples=e.getCoalescedEvents?.()||[];
-  for(const sample of samples.length?samples:[e]){const p=point(sample),s=active.stroke;segment(s[s.length-1],p);s.push(p);}
-});
-function stop(e){if(active?.id===e.pointerId){active=null;}}
-canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
-if(location.hash){history.replaceState(null,'',location.pathname+location.search);}
-renderMonth();
+sheet.addEventListener('pointermove',e=>{if(!active||active.id!==e.pointerId||!ctx)return;e.preventDefault();const samples=e.getCoalescedEvents?.()||[];for(const sample of samples.length?samples:[e]){const p=point(sample),s=active.stroke;seg(s[s.length-1],p);s.push(p);}});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])sheet.addEventListener(event,e=>{if(active?.id===e.pointerId)active=null;});
+$('undo').onclick=()=>{active=null;notes.get(pages[index].id)?.pop();redraw();updateUndo();};
+route();
 </script>
 </body>
 </html>
