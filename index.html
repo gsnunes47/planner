@@ -258,6 +258,23 @@ dialog .primary{background:var(--red)}
 .month-day.holiday .date-link,.mini-grid a.holiday{background:var(--olive);color:#282708!important}
 .month-day.holiday .holiday-name,.week-box.holiday .holiday-name{color:#625d0e}
 .week-box.holiday h2{background:#9e982038;color:#625d0e}
+/* Virada física de folha: a folha anterior gira sobre a próxima. */
+.turn-layer{position:absolute;inset:0;z-index:12;pointer-events:none;perspective:var(--turn-perspective,1350px);perspective-origin:50% 50%}
+.turn-next{--turn-angle:-180deg;--fold-direction:to right}
+.turn-prev{--turn-angle:180deg;--fold-direction:to left}
+.turn-cast{position:absolute;inset:0;background:linear-gradient(var(--fold-direction),#56263350,transparent 72%);animation:turn-cast .66s ease-in-out both}
+.turn-leaf{position:absolute;inset:0;transform-style:preserve-3d;animation:turn-leaf .66s cubic-bezier(.35,.04,.24,1) both}
+.turn-next .turn-leaf{transform-origin:left center}
+.turn-prev .turn-leaf{transform-origin:right center}
+.turn-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 4px 20px #59273533}
+.turn-front{background:var(--paper);transform:translateZ(.2px)}
+.turn-front .sheet{box-shadow:none;pointer-events:none}
+.turn-ink{position:absolute;inset:0;width:720px;height:1000px;pointer-events:none;z-index:4}
+.turn-shade{position:absolute;inset:0;z-index:8;background:linear-gradient(var(--fold-direction),#54233166,transparent 36%,#fff7 76%,#6d3a4e18);animation:turn-shade .66s ease both}
+.turn-back{transform:rotateY(180deg);background:linear-gradient(var(--fold-direction),#e8c6cd 0%,#fff9f5 20%,#fffaf8 76%,#f2dce0 100%);border:1px solid #ead5d9}
+@keyframes turn-leaf{0%{transform:rotateY(0deg)}85%{opacity:1}100%{transform:rotateY(var(--turn-angle));opacity:0}}
+@keyframes turn-shade{0%{opacity:0}42%{opacity:.8}100%{opacity:.22}}
+@keyframes turn-cast{0%,100%{opacity:0}30%{opacity:.85}75%{opacity:.35}}
 </style>
 </head>
 <body>
@@ -308,7 +325,7 @@ add('neste-ano','Neste ano eu preciso','intentions');add('desejos','Lista de des
 add('anual','Planejamento anual','annual');
 for(let m=0;m<12;m++){add(monthID(m),MONTHS[m],'monthly',{m});for(let w=0;w<weeksIn(m);w++)add(weekID(m,w),MONTHS[m]+' · Semana '+(w+1),'weekly',{m,w});}
 add('carta-2028-1','Carta para 2028','letter');add('carta-2028-2','Carta para 2028','letter');
-const byId=new Map(pages.map((p,i)=>[p.id,i])),notes=new Map(),cover={title:'Planner 2027',owner:'',color:'#f8dce5',photo:null};let index=0,active=null,writeMode=false,canvas=null,ctx=null,swipe=null,suppressClickUntil=0,turnDirection=0;
+const byId=new Map(pages.map((p,i)=>[p.id,i])),notes=new Map(),cover={title:'Planner 2027',owner:'',color:'#f8dce5',photo:null};let index=0,active=null,writeMode=false,canvas=null,ctx=null,swipe=null,suppressClickUntil=0,turnDirection=0,turnLayer=null;
 const sheet=$('sheet'),stage=$('stage'),frame=$('frame');
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=(id,label,extra='')=>`<a href="#${id}" ${extra}>${label}</a>`;
@@ -362,7 +379,33 @@ function fit(){
  const scale=Math.max(.01,Math.min(w/W,h/H));frame.style.width=W*scale+'px';frame.style.height=H*scale+'px';sheet.style.transform='scale('+scale+')';
  if(canvas){const ratio=Math.max(1,Math.min(3,(window.devicePixelRatio||1)*scale));const cw=Math.round(W*ratio),ch=Math.round(H*ratio);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;ctx.setTransform(cw/W,0,0,ch/H,0,0);redraw();}}
 }
+function clearPageTurn(){if(turnLayer){turnLayer.remove();turnLayer=null;}}
+function capturePage(){
+ if(!sheet.firstElementChild)return null;
+ const snapshot=sheet.cloneNode(true);snapshot.removeAttribute('id');snapshot.classList.remove('writing');
+ snapshot.setAttribute('aria-hidden','true');snapshot.inert=true;
+ snapshot.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+ const copiedCanvas=snapshot.querySelector('canvas');
+ if(canvas&&copiedCanvas){copiedCanvas.classList.add('turn-ink');copiedCanvas.width=canvas.width;copiedCanvas.height=canvas.height;copiedCanvas.getContext('2d').drawImage(canvas,0,0);}
+ return snapshot;
+}
+function animatePageTurn(snapshot,direction){
+ const layer=document.createElement('div');layer.className='turn-layer '+(direction>0?'turn-next':'turn-prev');
+ layer.setAttribute('aria-hidden','true');layer.inert=true;
+ layer.style.setProperty('--turn-perspective',Math.max(420,frame.clientWidth*2.2)+'px');
+ const cast=document.createElement('div');cast.className='turn-cast';
+ const leaf=document.createElement('div');leaf.className='turn-leaf';
+ const front=document.createElement('div');front.className='turn-face turn-front';
+ const back=document.createElement('div');back.className='turn-face turn-back';
+ const shade=document.createElement('div');shade.className='turn-shade';
+ front.append(snapshot,shade);leaf.append(front,back);layer.append(cast,leaf);
+ turnLayer=layer;frame.append(layer);
+ const finish=()=>{if(turnLayer===layer)clearPageTurn();};
+ leaf.addEventListener('animationend',finish,{once:true});setTimeout(finish,850);
+}
 function render(){
+ const direction=turnDirection;turnDirection=0;clearPageTurn();
+ const outgoing=direction&&!matchMedia('(prefers-reduced-motion: reduce)').matches?capturePage():null;
  active=null;swipe=null;const p=pages[index];if(!isWritable(p))writeMode=false;sheet.className='sheet'+(isWritable(p)?' writable':'')+(p.type==='cover'?' cover':['annual','monthly','weekly'].includes(p.type)?' '+p.type+'-page':'');
  sheet.setAttribute('aria-label',p.title);sheet.style.background='';sheet.innerHTML=renderHTML(p);
  if(p.type==='cover'){sheet.style.background=cover.color;if(cover.photo){const img=document.createElement('img');img.src=cover.photo;img.alt='';img.className='cover-photo';sheet.prepend(img);sheet.classList.add('has-photo');}}
@@ -370,7 +413,7 @@ function render(){
  if(isWritable(p)){canvas=document.createElement('canvas');canvas.id='ink';canvas.setAttribute('aria-label','Área de escrita');sheet.append(canvas);ctx=canvas.getContext('2d');if(!notes.has(p.id))notes.set(p.id,[]);}
  $('counter').textContent=(index+1)+' / '+pages.length;$('prev').disabled=index===0;$('next').disabled=index===pages.length-1;$('customize').hidden=p.type!=='cover';$('undo').hidden=!isWritable(p);$('undo').disabled=!notes.get(p.id)?.length;
  document.title=p.type==='cover'?'Planner 2027':p.title+' · Planner 2027';syncPenMode();fit();if(canvas)redraw();
- if(turnDirection&&!matchMedia('(prefers-reduced-motion: reduce)').matches){frame.animate([{transform:`translateX(${turnDirection*45}px)`,opacity:.65},{transform:'translateX(0)',opacity:1}],{duration:210,easing:'ease-out'});}turnDirection=0;
+ if(outgoing)animatePageTurn(outgoing,direction);
 }
 function go(i,animate=false){
  if(i<0||i>=pages.length||i===index)return;
@@ -378,8 +421,8 @@ function go(i,animate=false){
 }
 function route(){let id=location.hash.slice(1);const old=id.match(/^dia-2027-(\d{2})-(\d{2})$/);if(old){const m=Number(old[1])-1,d=Number(old[2]);if(m>=0&&m<12&&d>=1&&d<=daysIn(m))id=weekForDay(m,d);}if(/^anual-[1-4]$/.test(id))id='anual';if(/^mes-\d{2}-capa$/.test(id))id=id.replace('-capa','');index=byId.get(id)??0;render();}
 window.addEventListener('hashchange',route);
-$('home').onclick=()=>go(0);$('menu').onclick=()=>go(1);$('prev').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1);
-document.addEventListener('keydown',e=>{if($('coverDialog').open||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft')go(index-1);if(e.key==='ArrowRight')go(index+1);});
+$('home').onclick=()=>go(0);$('menu').onclick=()=>go(1);$('prev').onclick=()=>go(index-1,true);$('next').onclick=()=>go(index+1,true);
+document.addEventListener('keydown',e=>{if($('coverDialog').open||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft')go(index-1,true);if(e.key==='ArrowRight')go(index+1,true);});
 new ResizeObserver(fit).observe(stage);
 $('customize').onclick=()=>{$('coverTitle').value=cover.title;$('coverOwner').value=cover.owner;$('coverColor').value=cover.color;$('coverFile').value='';$('coverDialog').showModal();};
 $('cancel').onclick=()=>$('coverDialog').close();
