@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>Planner 2027</title>
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&amp;family=Nunito:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&amp;family=Josefin+Sans:wght@300;400;500;600;700&amp;display=swap">
 <style>
 :root{--rose:#dc4f7c;--red:#c42b34;--vanilla:#fce9ab;--orange:#fc8a2d;--olive:#9e9820;--paper:#fffdf6;--ink:#50302d;--line:#e4d8c8;--serif:"Bodoni MT",Didot,"Times New Roman",Georgia,serif;--sans:system-ui,sans-serif;color:var(--ink);background:#ebdfc9;font-family:var(--sans)}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}button,input,select{font:inherit}button,a,input{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--olive);outline-offset:3px}[hidden]{display:none!important}
@@ -561,6 +561,25 @@ dialog .primary{background:var(--red)}
 .sheet.pattern-spiral{background-image:var(--planner-spiral);background-size:cover;background-position:center;background-repeat:no-repeat}
 .sheet.pattern-spiral::before{content:"";position:absolute;inset:32px;border-radius:48px;background:var(--paper);pointer-events:none}
 .sheet.pattern-spiral>:not(canvas):not(.turn-ink){position:relative;z-index:1}
+
+
+/* Josefin Sans experiment: restrained, airy uppercase labels; keep calligraphy titles. */
+:root{--sans:"Josefin Sans","Trebuchet MS",system-ui,sans-serif;--caps-ink:#87545a}
+.sheet :is(.index-group h2,.box h2,.month-links a,.mini-title,.annual-cell h2,.week-box h2,.creative-month,.creative-sub,.finished-observations h3,.drawing-details h2,.drawing-reference-panel h2,.mini-grid .weekday,.month-weekdays,.month-tabs a,.kicker){font-weight:400!important;letter-spacing:.15em}
+.sheet :is(.index-group h2,.box h2,.month-links a,.mini-title,.annual-cell h2,.creative-month,.creative-sub,.finished-observations h3,.drawing-details h2,.drawing-reference-panel h2,.mini-grid .weekday,.month-weekdays,.kicker){color:var(--caps-ink)!important}
+.sheet .week-box:not(.holiday):not(.inactive) h2,.sheet .month-tabs a:not(.active){color:var(--caps-ink)}
+.sheet .index-group h2,.sheet .box h2{font-size:20px;letter-spacing:.19em}
+.sheet .month-links a:nth-child(n){font-size:16px;letter-spacing:.14em}
+.sheet .six-months .mini-title,.sheet .annual-cell h2{font-size:17px;letter-spacing:.16em}
+.sheet .week-box h2{font-size:16px;letter-spacing:.12em}
+.sheet .week-box h2 span{letter-spacing:0}
+.sheet .creative-month{font-size:15px;letter-spacing:.20em}
+.sheet .creative-sub{font-size:21px;letter-spacing:.16em}
+.sheet .finished-photo .creative-sub,.sheet .finished-observations h3,.sheet .drawing-details h2,.sheet .drawing-reference-panel h2{font-size:17px;letter-spacing:.13em}
+.sheet .monthly-page .month-bottom .box h2,.sheet.monthly-page .month-bottom .box h2{font-size:18px;letter-spacing:.15em}
+.sheet .six-months .mini-grid .weekday{font-size:9px;letter-spacing:.12em}
+.sheet .month-weekdays{font-size:12px;letter-spacing:.12em}
+.sheet .month-tabs a{font-size:10px;letter-spacing:.12em}
 
 </style>
 </head>
