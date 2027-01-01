@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>Planner 2027</title>
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&amp;family=Pinyon+Script&amp;display=swap">
 <style>
 :root{--rose:#dc4f7c;--red:#c42b34;--vanilla:#fce9ab;--orange:#fc8a2d;--olive:#9e9820;--paper:#fffdf6;--ink:#50302d;--line:#e4d8c8;--serif:"Bodoni MT",Didot,"Times New Roman",Georgia,serif;--sans:system-ui,sans-serif;color:var(--ink);background:#ebdfc9;font-family:var(--sans)}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}button,input,select{font:inherit}button,a,input{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--olive);outline-offset:3px}[hidden]{display:none!important}
@@ -225,6 +225,28 @@ dialog .primary{background:var(--red)}
 .month-links a,.mini-title{font:400 23px/1.15 var(--serif);text-transform:uppercase;letter-spacing:.025em}
 .mini-title{font-size:28px}
 .week-box h2{font:400 18px/1.2 var(--serif);text-transform:uppercase;letter-spacing:.015em}
+/* Tipografia arredondada e navegação por mês */
+:root{--sans:"Nunito",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;font-family:var(--sans)}
+.sheet:not(.cover){--serif:var(--sans)}
+.index-group{gap:6px}
+.index-group h2{font-weight:600;font-size:23px;letter-spacing:.06em;margin-bottom:0}
+.index-links{grid-template-columns:1fr;gap:3px}
+.index-links a{font-size:18px;line-height:1.18;padding:5px 10px;background:transparent}
+.index-links a:nth-child(odd){background:#f9e1e9}
+.index-links a:nth-child(even){background:transparent}
+.sheet:has(.index-group){gap:14px;padding-top:40px;padding-bottom:38px}
+.sheet:has(.index-group) .page-body{gap:13px}
+.month-links{grid-template-columns:repeat(3,1fr);gap:6px}
+.month-links a:nth-child(n){background:#f8dce5;border-color:#e9b9c8;color:#9d344b;font:600 17px/1.2 var(--sans);letter-spacing:.025em;padding:9px 4px}
+.month-links a:nth-child(even){background:#fffaf8}
+.month-tabs{border:0;gap:7px;grid-template-columns:repeat(6,1fr);justify-items:center;align-items:center}
+.month-tabs a{border:0;border-radius:50%;width:37px;height:37px;display:grid;place-items:center;padding:0;background:var(--vanilla);color:#7b442e;font:700 11px/1 var(--sans)}
+.month-tabs a.active{background:var(--rose);color:white}
+.month-tabs a:hover{outline:1px solid var(--red);text-decoration:none}
+.month-heading{align-items:center}
+.annual-cell h2{font-weight:600;font-size:19px}
+.week-box h2{font-weight:600}
+.letter-header{text-align:center}
 </style>
 </head>
 <body>
@@ -271,9 +293,10 @@ const holidays={
 };
 const pages=[],add=(id,title,type,extra={})=>pages.push({id,title,type,...extra});
 add('capa','Capa','cover');add('menu','Menu','index');add('calendario-1','Calendário · Janeiro a junho','calendar',{start:0});add('calendario-2','Calendário · Julho a dezembro','calendar',{start:6});
-add('neste-ano','Neste ano eu preciso','intentions');add('desejos','Lista de desejos','wish');add('anotacoes','Anotações','notes');add('leituras','Leituras','log',{cols:['Livro','Lido','Praticado','Avaliação']});add('filmes','Filmes','log',{cols:['Filme','Avaliação']});add('series','Séries','log',{cols:['Série','Temporadas','Avaliação']});
+add('neste-ano','Neste ano eu preciso','intentions');add('desejos','Lista de desejos','wish');add('anotacoes','Anotações','notes');add('leituras','Leituras','log',{cols:['Livro','Lido','Avaliação']});add('filmes','Filmes','log',{cols:['Filme','Avaliação']});add('series','Séries','log',{cols:['Série','Avaliação']});
 add('anual','Planejamento anual','annual');
 for(let m=0;m<12;m++){add(monthID(m),MONTHS[m],'monthly',{m});for(let w=0;w<weeksIn(m);w++)add(weekID(m,w),MONTHS[m]+' · Semana '+(w+1),'weekly',{m,w});}
+add('carta-2028-1','Carta para 2028','letter');add('carta-2028-2','Carta para 2028','letter');
 const byId=new Map(pages.map((p,i)=>[p.id,i])),notes=new Map(),cover={title:'Planner 2027',owner:'',color:'#f8dce5',photo:null};let index=0,active=null,penSeen=false,canvas=null,ctx=null;
 const sheet=$('sheet'),stage=$('stage'),frame=$('frame');
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -287,7 +310,7 @@ function mini(m){
  return `<section class="mini-month">${link(monthID(m),MONTHS[m],'class="mini-title"')}<div class="mini-grid">${cells.join('')}</div></section>`;
 }
 function monthlyPage(m){
- const tabs=MONTHS.map((name,i)=>link(monthID(i),name.slice(0,3),i===m?'class="active" aria-current="page"':'')).join('');
+ const tabs=MONTHS.map((name,i)=>link(monthID(i),name.slice(0,3),`aria-label="${name}" ${i===m?'class="active" aria-current="page"':''}`)).join('');
  const cells=[],today=new Date();
  for(let i=0;i<weeksIn(m)*7;i++){
   const d=i-monthOffset(m)+1,weekend=i%7>=5?' weekend':'';
@@ -310,18 +333,19 @@ function indexItem(id,label){return link(id,escapeHTML(label)+'<small>'+ (byId.g
 function renderHTML(p){
  switch(p.type){
  case 'cover':return `<div class="cover-border"></div><div class="cover-inner"><span class="cover-mark" aria-hidden="true">✿</span><h1>${escapeHTML(cover.title).replace(/\s+(2027)$/,'<span class="cover-year">$1</span>')}</h1><p class="cover-owner">${escapeHTML(cover.owner)}</p>${link('menu','Abrir planner','class="cover-open"')}</div>`;
- case 'index':return header('Menu')+`<div class="page-body"><section class="index-group"><h2>O ano</h2><div class="index-links">${indexItem('calendario-1','Janeiro – Junho')}${indexItem('calendario-2','Julho – Dezembro')}${indexItem('anual','Planejamento anual')}</div></section><section class="index-group"><h2>Meu caderno</h2><div class="index-links">${['neste-ano','desejos','anotacoes','leituras','filmes','series'].map(id=>indexItem(id,pages[byId.get(id)].title)).join('')}</div></section><section class="index-group"><h2>Os meses</h2><div class="month-links">${MONTHS.map((m,i)=>link(monthID(i),m)).join('')}</div></section></div>`;
+ case 'index':return header('Menu')+`<div class="page-body"><section class="index-group"><h2>Ano</h2><div class="index-links">${indexItem('calendario-1','Janeiro – Junho')}${indexItem('calendario-2','Julho – Dezembro')}${indexItem('anual','Planejamento anual')}</div></section><section class="index-group"><h2>Caderno</h2><div class="index-links">${['neste-ano','desejos','anotacoes','leituras','filmes','series','carta-2028-1'].map(id=>indexItem(id,pages[byId.get(id)].title)).join('')}</div></section><section class="index-group"><h2>Meses</h2><div class="month-links">${MONTHS.map((m,i)=>link(monthID(i),m)).join('')}</div></section></div>`;
  case 'calendar':return header('Calendário 2027')+`<div class="six-months">${Array.from({length:6},(_,i)=>mini(i+p.start)).join('')}</div>`;
  case 'annual':return `<header class="page-header annual-header"><h1>Planejamento anual</h1></header><div class="annual-grid">${MONTHS.map((name,m)=>`<section class="annual-cell"><h2>${link(monthID(m),name)}</h2></section>`).join('')}</div>`;
  case 'intentions':return header('Neste ano eu preciso')+`<div class="page-body"><div class="two-col intention-top">${box('Valorizar',checkRows(10))}${box('Desapegar',checkRows(10))}</div>${box('Começar','<div class="two-col">'+checkRows(6)+checkRows(6)+'</div>','intention-bottom')}</div>`;
  case 'wish':return header('Lista de desejos')+`<div class="page-body"><div class="two-col">${box('Quero',checkRows(18))}${box('Preciso',checkRows(18))}</div></div>`;
  case 'notes':return header('Anotações')+'<div class="page-body"><div class="lined"></div></div>';
  case 'log':return header(p.title)+`<div class="page-body"><table class="log-table"><thead><tr>${p.cols.map(c=>'<th>'+c+'</th>').join('')}</tr></thead><tbody>${Array.from({length:23},()=>'<tr>'+p.cols.map(()=>'<td></td>').join('')+'</tr>').join('')}</tbody></table></div>`;
+ case 'letter':return '<header class="page-header letter-header"><h1>Carta para 2028</h1></header>';
  case 'monthly':return monthlyPage(p.m);
  case 'weekly':return weeklyPage(p.m,p.w);
  }
 }
-function isWritable(p){return ['annual','intentions','wish','notes','log','monthly','weekly'].includes(p.type)}
+function isWritable(p){return ['annual','intentions','wish','notes','log','monthly','weekly','letter'].includes(p.type)}
 function fit(){
  const style=getComputedStyle(stage),w=stage.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),h=stage.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
  const scale=Math.max(.01,Math.min(w/W,h/H));frame.style.width=W*scale+'px';frame.style.height=H*scale+'px';sheet.style.transform='scale('+scale+')';
