@@ -385,14 +385,14 @@ dialog .primary{background:var(--red)}
 .frame-deco.side{flex-direction:column}.frame-deco.top,.frame-deco.bottom{grid-column:1 / -1}
 .nail-frame .photo-slot{background:var(--paper);border-radius:5px;border:1px solid #e5a5b6;padding:0}
 
-.drawing-grid{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:17px;flex:1;min-height:0}
-.drawing-row{display:grid;grid-template-columns:1.12fr 1fr;gap:17px;min-height:0}
+.drawing-grid{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:24px;flex:1;min-height:0}
+.drawing-row{display:grid;grid-template-columns:1.10fr 1fr;gap:20px;min-height:0}
 .drawing-box{border:1.5px solid #d5839a;border-radius:12px;background:var(--paper);padding:13px}
 .drawing-box .photo-slot{border-radius:7px}
-.drawing-details{display:flex;flex-direction:column;gap:5px;min-height:0}
-.drawing-details h2{font-size:17px;text-transform:uppercase;color:var(--red);margin:0;letter-spacing:.045em}
-.drawing-reference{flex:1;border-bottom:1px dashed #e9c8d1}
-.drawing-observations{height:65px;background:repeating-linear-gradient(transparent 0 30px,#e9c8d1 30px 31px)}
+.drawing-details,.drawing-reference-panel{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.drawing-details h2,.drawing-reference-panel h2{font-size:20px;text-transform:uppercase;color:var(--red);margin:0;letter-spacing:.045em}
+.drawing-reference-panel .drawing-box{width:100%;aspect-ratio:1;max-height:calc(100% - 34px);padding:8px;min-height:0;overflow:hidden}
+.drawing-observations{flex:1;min-height:0;background:repeating-linear-gradient(transparent 0 33px,#e9c8d1 33px 34px)}
 
 
 .dump-frame{position:relative;isolation:isolate;flex:1;min-height:0;margin:10px;padding:14px;background:#f4c5d4;border-radius:8px}
@@ -616,7 +616,7 @@ function nailsPage(p){
  return creativeHeader('Nails do mês',p.m)+'<div class="creative-body"><section><h2 class="creative-sub">Inspirações</h2><div class="inspo-grid">'+Array.from({length:4},(_,i)=>photoSlot(p,'inspiration'+i,'Adicionar referência de unha '+(i+1),'inspo-slot')).join('')+'</div></section><section class="finished-grid">'+frames+'</section></div>';
 }
 function drawingPage(p){
- return creativeHeader('Ideias de desenhos',p.m)+'<div class="drawing-grid">'+Array.from({length:3},(_,i)=>'<section class="drawing-row"><div class="drawing-box">'+photoSlot(p,'drawing'+i,'Adicionar desenho '+(i+1))+'</div><div class="drawing-details"><h2>Referências</h2>'+photoSlot(p,'reference'+i,'Adicionar referência do desenho '+(i+1),'drawing-reference')+'<h2>Observações</h2><div class="drawing-observations"></div></div></section>').join('')+'</div>';
+ return creativeHeader('Ideias de desenhos',p.m)+'<div class="drawing-grid">'+Array.from({length:2},(_,i)=>'<section class="drawing-row"><div class="drawing-reference-panel"><h2>Referência</h2><div class="drawing-box">'+photoSlot(p,'reference'+i,'Adicionar referência do desenho '+(i+1))+'</div></div><div class="drawing-details"><h2>Observações</h2><div class="drawing-observations"></div></div></section>').join('')+'</div>';
 }
 
 const dumpPhotos=new Map();
