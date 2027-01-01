@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fce9ab">
+<meta name="theme-color" content="#f8dce5">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Planner 2027</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap">
 <style>
 :root{--rose:#dc4f7c;--red:#c42b34;--vanilla:#fce9ab;--orange:#fc8a2d;--olive:#9e9820;--paper:#fffdf6;--ink:#50302d;--line:#e4d8c8;--serif:"Bodoni MT",Didot,"Times New Roman",Georgia,serif;--sans:system-ui,sans-serif;color:var(--ink);background:#ebdfc9;font-family:var(--sans)}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}button,input,select{font:inherit}button,a,input{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--olive);outline-offset:3px}[hidden]{display:none!important}
@@ -79,6 +81,86 @@
 .mood-key{display:flex;gap:16px;flex-wrap:wrap;font-size:17px}.mood-key span{display:flex;align-items:center;gap:6px}.mood-key i{width:16px;height:16px;border:1px solid #9f7b58;border-radius:50%}
 dialog{border:1px solid #d7b799;border-radius:15px;background:var(--paper);color:var(--ink);width:min(420px,92vw);padding:24px;box-shadow:0 10px 40px #4c292744}dialog::backdrop{background:#4c292755}dialog h2{margin:0 0 18px;font:32px var(--serif);color:var(--red)}dialog label{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-size:14px}dialog input:not([type=file]){width:100%;border:1px solid #d6c1a7;border-radius:6px;background:#fffaf0;padding:10px;color:var(--ink)}dialog input[type=color]{height:43px;padding:4px}dialog input[type=file]{max-width:100%}.dialog-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.dialog-actions button{padding:9px 15px;border-radius:8px;border:1px solid var(--red);background:transparent;color:var(--red)}.dialog-actions button.primary{background:var(--red);color:white}
 @media(max-width:420px){.toolbar{padding-left:5px;padding-right:5px;gap:3px}.toolbar button{min-width:34px;padding:5px;font-size:12px}.toolbar .nav-arrow{font-size:25px}.toolbar-group{gap:1px}#stage{padding:4px}.page-count{font-size:11px}}
+/* Pink editorial stationery theme */
+:root{
+ --rose:#dc4f7c;--red:#c42b34;--vanilla:#fce9ab;--orange:#fc8a2d;--olive:#9e9820;
+ --blush:#f8dce5;--blush-light:#fff1f5;--petal:#f0b5c9;--cream:#fffaf2;
+ --paper:#fffaf8;--ink:#632b32;--line:#ebc5ce;
+ --serif:"Planner Bodoni","Bodoni MT",Didot,Georgia,serif;
+ --script:"Pinyon Script","Planner Bodoni","Bodoni MT",Georgia,serif;
+ background:#f1dce2;color:var(--ink);
+}
+button:focus-visible,a:focus-visible,input:focus-visible{outline-color:var(--rose)}
+.toolbar{background:var(--paper);border-color:#e9bdca}
+.toolbar button{color:var(--red);border-radius:4px}
+.toolbar button:hover{background:var(--blush)}
+.page-count{color:#86414c}
+.sheet{background:var(--paper);box-shadow:0 5px 22px #843b4929,inset 4px 0 8px #c42b3407}
+.sheet h1,.sheet h2,.sheet h3{font-weight:400}
+.page-header{gap:10px}
+.page-header h1{font:400 51px/.99 var(--serif);text-transform:uppercase;letter-spacing:-1.4px;color:var(--red)}
+.kicker{color:#a23a56;font-weight:500;letter-spacing:.15em}
+.rule{height:1px;background:var(--rose);opacity:.75}
+.cover{background:#f8dce5}
+.cover-border{inset:28px;border:1.5px solid var(--red);outline:1px solid #dc4f7c75;outline-offset:7px}
+.cover-inner{gap:16px;width:86%}
+.cover-mark{font-size:65px;color:var(--red);margin-bottom:12px}
+.cover h1{font:400 111px/.88 var(--serif);letter-spacing:-5px;text-transform:uppercase;color:var(--rose);text-shadow:none;-webkit-text-stroke:0}
+.cover-year{display:block;font:italic 104px/.92 var(--serif);letter-spacing:-3px;color:var(--red);margin-top:10px}
+.cover-owner{font:400 42px/1.1 var(--script);font-style:normal;color:var(--red);min-height:32px}
+.cover.has-photo .cover-inner{background:#fff1f5dd}
+.cover-open{color:var(--red)!important;background:#fffaf8;border:1px solid var(--rose);border-radius:0;padding:11px 30px;font-size:17px}
+.cover-open:hover{background:var(--blush)}
+.index-group h2{font:400 35px/.93 var(--script);color:var(--red);margin-bottom:3px}
+.index-links a{border-bottom-color:#edcbd3;color:var(--ink);font-size:19px;padding:8px 10px}
+.index-links a:nth-child(4n+1),.index-links a:nth-child(4n+4){background:#f9e1e9}
+.index-links small{color:#a33b56}
+.month-links a{font:italic 25px/1.1 var(--serif);background:#f7dce5;border-color:#edc1cf;border-radius:1px;color:var(--red)}
+.month-links a:nth-child(3n+2){background:#fff1f5}
+.month-links a:nth-child(3n+3){background:#fce9ab45}
+.mini-month{border:0;border-radius:1px;background:#fff1f5;padding:10px 11px 5px}
+.six-months .mini-month:nth-child(3n+1){background:#f7d6e1}
+.six-months .mini-month:nth-child(3n+2){background:#fff8f8}
+.six-months .mini-month:nth-child(3n+3){background:#fce9ab38}
+.mini-title{font:italic 33px/.95 var(--serif);color:var(--red)!important;padding-bottom:9px}
+.mini-grid .weekday{font-weight:500;color:#a34c61}
+.mini-grid a{color:var(--ink);font-size:17px}
+.mini-grid .current{color:white!important;background:var(--red)}
+.mini-grid .inked{box-shadow:inset 0 -3px var(--rose)}
+.box{border:1px solid #e5bac7;border-radius:1px;background:#fff8fa;padding:16px;gap:10px}
+.box h2{font:italic 29px/1.08 var(--serif);color:var(--red)}
+.quarter-grid .box:nth-child(1),.two-col>.box:nth-child(1){background:#f9e1e9}
+.quarter-grid .box:nth-child(2),.two-col>.box:nth-child(2){background:#fff4f7}
+.quarter-grid .box:nth-child(3){background:#fce9ab2b}
+.short-box{background:#fff1f5}
+.check-row{border-color:#e9c8d1}
+.check-mark{border-color:#ce8297;border-radius:50%}
+.checklist .check-row:nth-child(4n+1){background:#f4c5d42b}
+.priority-box{background:#f8d5e1!important;border-color:#ecaec3}
+.intention-bottom{background:#fff1f5}
+.lined{background:repeating-linear-gradient(to bottom,transparent 0,transparent 36px,#e9c8d1 36px,#e9c8d1 37px);background-position:0 0}
+.log-table th{color:var(--red);background:#f2bdcd;border-color:#e7b4c3}
+.log-table td{border-color:#ebccd4}
+.log-table tbody tr:nth-child(4n+1),.log-table tbody tr:nth-child(4n+2){background:#fff1f5}
+.month-divider{background:#f5cbd9}
+.divider-card{background:#fff1f5;border-color:var(--rose);outline:1px solid #dc4f7c55;outline-offset:7px}
+.divider-card h1{font:italic 83px/1 var(--serif);color:var(--red);letter-spacing:-3px}
+.divider-card p{font:400 38px/1 var(--script);color:var(--rose)}
+.divider-card:before,.divider-card:after{color:var(--rose);font-size:45px}
+.month-overview .page-header h1{font:italic 59px/1 var(--serif);text-transform:none;letter-spacing:-2px;color:var(--red)}
+.month-overview .mini-month{background:#f8dce5;padding:10px}
+.month-quote{background:#fff1f5}
+.month-quote h2{font:italic 26px/1.1 var(--serif)}
+.day-title{font:400 84px/.83 var(--serif);color:var(--rose)}
+.day-head a{font:italic 37px/.95 var(--serif);color:var(--red)}
+.day-head .day-meta{color:#a34861}
+.mood-table th,.mood-table td{border-color:#ebc8d1}
+.mood-table th{background:#f8dce5;color:var(--red)}
+.mood-key i{border-color:var(--rose)}
+dialog{background:var(--paper);border-color:#e8b7c6}
+dialog h2{font:400 34px/1 var(--serif);color:var(--red)}
+dialog input:not([type=file]){background:#fff4f7;border-color:#e9b9c8}
+dialog .primary{background:var(--red)}
 </style>
 </head>
 <body>
@@ -94,7 +176,7 @@ dialog{border:1px solid #d7b799;border-radius:15px;background:var(--paper);color
 <h2>Minha capa</h2>
 <label>Título<input id="coverTitle" maxlength="26" value="Planner 2027" required></label>
 <label>Nome (opcional)<input id="coverOwner" maxlength="40" placeholder="Seu nome"></label>
-<label>Cor da capa<input type="color" id="coverColor" value="#fce9ab"></label>
+<label>Cor da capa<input type="color" id="coverColor" value="#f8dce5"></label>
 <label>Imagem da capa (opcional)<input type="file" id="coverFile" accept="image/*"></label>
 <div class="dialog-actions"><button type="button" id="removePhoto">Remover imagem</button><button type="button" id="cancel">Cancelar</button><button class="primary" type="submit">Aplicar</button></div>
 </form></dialog>
@@ -111,7 +193,7 @@ add('capa','Capa','cover');add('menu','Menu','index');add('calendario-1','Calend
 for(let q=0;q<4;q++)add('anual-'+(q+1),'Planejamento anual · '+(q+1)+'º trimestre','quarter',{q});
 add('neste-ano','Neste ano eu preciso','intentions');add('desejos','Lista de desejos','wish');add('anotacoes','Anotações','notes');add('leituras','Leituras','log',{cols:['Livro','Lido','Praticado','Avaliação']});add('filmes','Filmes','log',{cols:['Filme','Avaliação']});add('series','Séries','log',{cols:['Série','Temporadas','Avaliação']});add('humor','Controle de humor','mood');
 for(let m=0;m<12;m++){add(monthID(m)+'-capa',MONTHS[m]+' · abertura','divider',{m});add(monthID(m),MONTHS[m],'monthly',{m});for(let d=1;d<=daysIn(m);d++)add(dayID(m,d),fullDate.format(new Date(YEAR,m,d)),'daily',{m,d});}
-const byId=new Map(pages.map((p,i)=>[p.id,i])),notes=new Map(),cover={title:'Planner 2027',owner:'',color:'#fce9ab',photo:null};let index=0,active=null,penSeen=false,canvas=null,ctx=null;
+const byId=new Map(pages.map((p,i)=>[p.id,i])),notes=new Map(),cover={title:'Planner 2027',owner:'',color:'#f8dce5',photo:null};let index=0,active=null,penSeen=false,canvas=null,ctx=null;
 const sheet=$('sheet'),stage=$('stage'),frame=$('frame');
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=(id,label,extra='')=>`<a href="#${id}" ${extra}>${label}</a>`;
@@ -126,7 +208,7 @@ function mini(m){
 function indexItem(id,label){return link(id,escapeHTML(label)+'<small>'+ (byId.get(id)+1) +'</small>');}
 function renderHTML(p){
  switch(p.type){
- case 'cover':return `<div class="cover-border"></div><div class="cover-inner"><span class="cover-mark" aria-hidden="true">✿</span><h1>${escapeHTML(cover.title).replace(/\s+(2027)$/,'<br>$1')}</h1><p class="cover-owner">${escapeHTML(cover.owner)}</p>${link('menu','Abrir planner','class="cover-open"')}</div>`;
+ case 'cover':return `<div class="cover-border"></div><div class="cover-inner"><span class="cover-mark" aria-hidden="true">✿</span><h1>${escapeHTML(cover.title).replace(/\s+(2027)$/,'<span class="cover-year">$1</span>')}</h1><p class="cover-owner">${escapeHTML(cover.owner)}</p>${link('menu','Abrir planner','class="cover-open"')}</div>`;
  case 'index':return header('Menu','Planner 2027')+`<div class="page-body"><section class="index-group"><h2>O ano</h2><div class="index-links">${indexItem('calendario-1','Janeiro – Junho')}${indexItem('calendario-2','Julho – Dezembro')}${[1,2,3,4].map(q=>indexItem('anual-'+q,'Planejamento · '+q+'º tri.')).join('')}</div></section><section class="index-group"><h2>Meu caderno</h2><div class="index-links">${['neste-ano','desejos','anotacoes','leituras','filmes','series','humor'].map(id=>indexItem(id,pages[byId.get(id)].title)).join('')}</div></section><section class="index-group"><h2>Os meses</h2><div class="month-links">${MONTHS.map((m,i)=>link(monthID(i)+'-capa',m)).join('')}</div></section></div>`;
  case 'calendar':return header('Calendário 2027',p.start===0?'Janeiro a junho':'Julho a dezembro')+`<div class="six-months">${Array.from({length:6},(_,i)=>mini(i+p.start)).join('')}</div>`;
  case 'quarter':return header('Planejamento anual',(p.q+1)+'º trimestre')+`<div class="page-body"><div class="quarter-grid">${MONTHS.slice(p.q*3,p.q*3+3).map((m,i)=>box(link(monthID(p.q*3+i),m))).join('')}</div>${box('Anotações','','short-box')}</div>`;
@@ -169,8 +251,8 @@ $('cancel').onclick=()=>$('coverDialog').close();
 $('removePhoto').onclick=()=>{if(cover.photo)URL.revokeObjectURL(cover.photo);cover.photo=null;render();$('coverFile').value='';};
 $('coverForm').onsubmit=e=>{e.preventDefault();cover.title=$('coverTitle').value.trim()||'Planner 2027';cover.owner=$('coverOwner').value.trim();cover.color=$('coverColor').value;const f=$('coverFile').files[0];if(f&&f.type.startsWith('image/')){if(cover.photo)URL.revokeObjectURL(cover.photo);cover.photo=URL.createObjectURL(f);} $('coverDialog').close();render();};
 function point(e){const r=sheet.getBoundingClientRect(),p=e.pointerType==='pen'?(e.pressure>0?e.pressure:.35):.5;return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height,w:1.0+p*3.6};}
-function dab(p){ctx.fillStyle='#50302d';ctx.beginPath();ctx.arc(p.x,p.y,p.w/2,0,Math.PI*2);ctx.fill();}
-function seg(a,b){ctx.strokeStyle='#50302d';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=(a.w+b.w)/2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+function dab(p){ctx.fillStyle='#632b32';ctx.beginPath();ctx.arc(p.x,p.y,p.w/2,0,Math.PI*2);ctx.fill();}
+function seg(a,b){ctx.strokeStyle='#632b32';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=(a.w+b.w)/2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
 function redraw(){if(!ctx)return;ctx.clearRect(0,0,W,H);for(const s of notes.get(pages[index].id)||[]){if(!s.length)continue;dab(s[0]);for(let i=1;i<s.length;i++)seg(s[i-1],s[i]);}}
 function updateUndo(){$('undo').disabled=!notes.get(pages[index].id)?.length;}
 sheet.addEventListener('pointerover',e=>{if(e.pointerType==='pen')penSeen=true;});
